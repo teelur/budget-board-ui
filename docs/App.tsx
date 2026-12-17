@@ -18,6 +18,7 @@ import { AutocompletePage } from "./pages/AutocompletePage/AutocompletePage";
 import { BadgePage } from "./pages/BadgePage/BadgePage";
 import { ButtonPage } from "./pages/ButtonPage/ButtonPage";
 import { CardPage } from "./pages/CardPage/CardPage";
+import { SpotlightCardsPage } from "./pages/SpotlightCardsPage/SpotlightCardsPage";
 import { CheckboxPage } from "./pages/CheckboxPage/CheckboxPage";
 import { CategorySelectPage } from "./pages/CategorySelectPage/CategorySelectPage";
 import { CategoryMultiSelectPage } from "./pages/CategoryMultiSelectPage/CategoryMultiSelectPage";
@@ -230,6 +231,7 @@ export function App() {
                 </a>
                 <a href="#app-shell">AppShell</a>
                 <a href="#card">Card</a>
+                <a href="#spotlight-cards">Spotlight Cards</a>
                 <a href="#collapsible-card">CollapsibleCard</a>
                 <a href="#divider">Divider</a>
                 <a href="#drawer">Drawer</a>
@@ -429,6 +431,7 @@ export function App() {
                 </div>
                 <AppShellPage />
                 <CardPage />
+                <SpotlightCardsPage />
                 <CollapsibleCardPage />
                 <DividerPage />
                 <DrawerPage />
