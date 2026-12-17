@@ -1,0 +1,24 @@
+.root {
+  background-image:
+    radial-gradient(
+      circle at 90% 8%,
+      color-mix(in srgb, var(--bbui-spotlight-primary) 45%, transparent),
+      transparent 42%
+    ),
+    linear-gradient(
+      135deg,
+      var(--bbui-spotlight-primary),
+      var(--bbui-spotlight-secondary)
+    );
+  min-height: 22rem;
+}
+
+.content,
+.header {
+  min-width: 0;
+}
+
+.description {
+  max-width: 46rem;
+  opacity: 0.82;
+}

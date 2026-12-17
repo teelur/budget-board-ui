@@ -101,11 +101,7 @@ export {
 
 export { Modal, type ModalProps } from "./Modal/Modal";
 
-export {
-  Menu,
-  type MenuProps,
-  type MenuStylesNames,
-} from "./Menu/Menu";
+export { Menu, type MenuProps, type MenuStylesNames } from "./Menu/Menu";
 
 export { Drawer, type DrawerProps } from "./Drawer/Drawer";
 
@@ -116,6 +112,17 @@ export {
   type CardProps,
   type CardSectionProps,
 } from "./Card/Card";
+
+export {
+  MetricTile,
+  type MetricTileProps,
+  type MetricTileVariant,
+} from "./MetricTile/MetricTile";
+
+export {
+  SpotlightCard,
+  type SpotlightCardProps,
+} from "./SpotlightCard/SpotlightCard";
 
 export {
   CollapsibleCard,

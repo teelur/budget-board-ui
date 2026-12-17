@@ -1,0 +1,22 @@
+.root {
+  display: grid;
+  gap: 0.25rem;
+  min-width: 0;
+  min-height: 7rem;
+  margin: 0;
+  border: 1px solid var(--bbui-metric-tile-border);
+  border-radius: var(--mantine-radius-md);
+  padding: var(--mantine-spacing-md);
+  background: var(--bbui-metric-tile-surface);
+  color: var(--bbui-metric-tile-text);
+}
+
+.label,
+.detail {
+  margin: 0;
+}
+
+.value {
+  overflow-wrap: anywhere;
+  margin: 0;
+}
