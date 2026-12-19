@@ -35,7 +35,7 @@ describe("MonthPickerInput", () => {
     const dropdown = await screen.findByRole("dialog");
     expect(dropdown).toHaveClass(popoverClasses.dropdown);
     expect(dropdown.style.getPropertyValue("--bbui-calendar-primary")).toBe(
-      "var(--bb-color-primary, #4263eb)",
+      "var(--bb-color-primary, #2f5d4a)",
     );
     expect(selectedMonth).toHaveClass("mantine-MonthPickerInput-pickerControl");
     await user.click(selectedMonth);

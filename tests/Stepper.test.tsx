@@ -27,7 +27,7 @@ describe("Stepper", () => {
     expect(Stepper.Completed).toBe(MantineStepper.Completed);
     expect(root).toHaveClass(classes.root);
     expect(root.style.getPropertyValue("--stepper-color")).toBe(
-      "var(--bb-color-primary, #4263eb)",
+      "var(--bb-color-primary, #2f5d4a)",
     );
     expect(root.style.getPropertyValue("--stepper-outline-color")).toBe(
       "var(--bbui-stepper-border)",
@@ -60,10 +60,10 @@ describe("Stepper", () => {
     const root = screen.getByTestId("dark-stepper");
 
     expect(root.style.getPropertyValue("--stepper-color")).toBe(
-      "var(--bb-color-primary, #91a7ff)",
+      "var(--bb-color-primary, #9dccb3)",
     );
     expect(root.style.getPropertyValue("--stepper-icon-color")).toBe(
-      "var(--bb-color-primary-content, #1e2450)",
+      "var(--bb-color-primary-content, #1c3b2f)",
     );
     expect(root.style.getPropertyValue("--stepper-outline-color")).toBe(
       "var(--bbui-stepper-border)",
@@ -119,7 +119,7 @@ describe("Stepper", () => {
     expect(root).toHaveClass(classes.root, "consumer-root");
     expect(root).toHaveStyle({ opacity: "0.8" });
     expect(root.style.getPropertyValue("--stepper-color")).toBe(
-      "var(--bb-color-primary, #4263eb)",
+      "var(--bb-color-primary, #2f5d4a)",
     );
     expect(
       screen.getByRole("button", { name: /Account/ }),

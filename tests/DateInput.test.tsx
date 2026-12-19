@@ -97,7 +97,7 @@ describe("DateInput", () => {
       "var(--bb-color-surface-hover, #d8d5ce)",
     );
     expect(dropdown?.style.getPropertyValue("--bbui-calendar-selection")).toBe(
-      "var(--bb-color-selection, #c7d4ff)",
+      "var(--bb-color-selection, #dcece2)",
     );
     expect(
       dropdown?.style.getPropertyValue("--bbui-calendar-selection-foreground"),
@@ -150,7 +150,7 @@ describe("DateInput", () => {
     );
 
     expect(dropdown?.style.getPropertyValue("--bbui-calendar-selection")).toBe(
-      "var(--bb-color-selection, #414b85)",
+      "var(--bb-color-selection, #284c3d)",
     );
     expect(
       dropdown?.style.getPropertyValue("--bbui-calendar-selection-foreground"),

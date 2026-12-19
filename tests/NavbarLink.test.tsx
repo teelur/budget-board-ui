@@ -66,9 +66,9 @@ describe("NavbarLink", () => {
     ).toBe("var(--mantine-spacing-md)");
     expect(
       link.style.getPropertyValue("--bbui-navbar-link-text"),
-    ).toBe("var(--bb-color-navigation-text-primary, #f7f6f2)");
+    ).toBe("var(--bb-color-navigation-text-primary, #f4f1e8)");
     expect(link.style.getPropertyValue("--bbui-navbar-link-hover")).toBe(
-      "var(--bb-color-navigation-surface-hover, #3b4962)",
+      "var(--bb-color-navigation-surface-hover, #24493a)",
     );
     expect(navbarLinkStyles).toContain(
       '&:hover:not(:disabled):not([data-active="true"]) {',
@@ -99,10 +99,10 @@ describe("NavbarLink", () => {
       "var(--bb-color-surface-hover, #d8d5ce)",
     );
     expect(link.style.getPropertyValue("--bbui-navbar-link-active")).toBe(
-      "var(--bb-color-selection, #c7d4ff)",
+      "var(--bb-color-selection, #dcece2)",
     );
     expect(link.style.getPropertyValue("--bbui-navbar-link-focus")).toBe(
-      "var(--bb-color-focus-ring, #4c6ef5)",
+      "var(--bb-color-focus-ring, #2f5d4a)",
     );
     expect(link).not.toHaveAttribute("mode");
   });
@@ -312,7 +312,7 @@ describe("NavbarLink", () => {
       screen
         .getByRole("button", { name: "Accounts" })
         .style.getPropertyValue("--bbui-navbar-link-active"),
-    ).toBe("var(--bb-color-navigation-selection, #414b85)");
+    ).toBe("var(--bb-color-navigation-selection, #284c3d)");
     expect(
       screen
         .getByRole("button", { name: "Accounts" })
@@ -337,10 +337,10 @@ describe("NavbarLink", () => {
       "var(--bb-color-text-primary, #d8d5ce)",
     );
     expect(link.style.getPropertyValue("--bbui-navbar-link-active")).toBe(
-      "var(--bb-color-selection, #414b85)",
+      "var(--bb-color-selection, #284c3d)",
     );
     expect(link.style.getPropertyValue("--bbui-navbar-link-focus")).toBe(
-      "var(--bb-color-focus-ring, #91a7ff)",
+      "var(--bb-color-focus-ring, #9dccb3)",
     );
   });
 });

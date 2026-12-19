@@ -60,7 +60,7 @@ describe("Button", () => {
     expect(button).toHaveAttribute("aria-pressed", "true");
     expect(button.className).toContain("selected");
     expect(button.style.getPropertyValue("--bbui-button-selected")).toBe(
-      "var(--bb-color-selection, #c7d4ff)",
+      "var(--bb-color-selection, #dcece2)",
     );
     expect(buttonStyles).toContain("background: var(--bbui-button-selected);");
 
@@ -180,7 +180,7 @@ describe("Button", () => {
         .getByRole("button", { name: "Primary" })
         .style.getPropertyValue("--bbui-button-bg"),
     ).toBe(
-      "var(--budget-board-button-primary-background, var(--bb-color-primary, #4263eb))",
+      "var(--budget-board-button-primary-background, var(--bb-color-primary, #2f5d4a))",
     );
     expect(
       screen
@@ -233,7 +233,7 @@ describe("Button", () => {
         .getByRole("button", { name: "Primary" })
         .style.getPropertyValue("--bbui-button-bg"),
     ).toBe(
-      "var(--budget-board-button-primary-background, var(--bb-color-primary, #91a7ff))",
+      "var(--budget-board-button-primary-background, var(--bb-color-primary, #9dccb3))",
     );
     expect(
       screen
@@ -261,18 +261,18 @@ describe("Button", () => {
         .getByRole("button", { name: "Primary" })
         .style.getPropertyValue("--bbui-button-focus"),
     ).toBe(
-      "var(--budget-board-button-focus-ring, var(--bb-color-focus-ring, #91a7ff))",
+      "var(--budget-board-button-focus-ring, var(--bb-color-focus-ring, #9dccb3))",
     );
     expect(
       screen
         .getByRole("button", { name: "Primary" })
         .style.getPropertyValue("--bbui-button-hover-border"),
-    ).toBe("var(--bb-color-button-hover-border, #91a7ff)");
+    ).toBe("var(--bb-color-button-hover-border, #9dccb3)");
     expect(
       screen
         .getByRole("button", { name: "Selected" })
         .style.getPropertyValue("--bbui-button-selected"),
-    ).toBe("var(--bb-color-selection, #414b85)");
+    ).toBe("var(--bb-color-selection, #284c3d)");
     expect(
       screen
         .getByRole("button", { name: "Selected" })
@@ -307,7 +307,7 @@ describe("Button", () => {
           .getByRole("button", { name: "System dark" })
           .style.getPropertyValue("--bbui-button-bg"),
       ).toBe(
-        "var(--budget-board-button-primary-background, var(--bb-color-primary, #91a7ff))",
+        "var(--budget-board-button-primary-background, var(--bb-color-primary, #9dccb3))",
       );
     } finally {
       window.matchMedia = originalMatchMedia;
@@ -353,7 +353,7 @@ describe("Button", () => {
         .getByRole("button", { name: "Fallback" })
         .style.getPropertyValue("--bbui-button-bg"),
     ).toBe(
-      "var(--budget-board-button-primary-background, var(--bb-color-primary, #4263eb))",
+      "var(--budget-board-button-primary-background, var(--bb-color-primary, #2f5d4a))",
     );
   });
 

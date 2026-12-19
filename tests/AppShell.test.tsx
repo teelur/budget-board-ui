@@ -62,14 +62,14 @@ describe("AppShell", () => {
       "pink",
     );
     expect(appShell.style.getPropertyValue("--bbui-app-shell-navigation")).toBe(
-      "var(--bb-color-app-shell-navigation, var(--bb-color-navigation, #2f3a4d))",
+      "var(--bb-color-app-shell-navigation, var(--bb-color-navigation, #1c3b2f))",
     );
     expect(
       appShell.style.getPropertyValue("--bbui-app-shell-navigation-border"),
     ).toBe("var(--bb-color-navigation-border, #47536b)");
     expect(
       appShell.style.getPropertyValue("--bbui-app-shell-navigation-text"),
-    ).toBe("var(--bb-color-navigation-text-primary, #f7f6f2)");
+    ).toBe("var(--bb-color-navigation-text-primary, #f4f1e8)");
     expect(appShell.style.getPropertyValue("--bbui-app-shell-header")).toBe(
       "var(--bb-color-app-shell-header, var(--bb-color-surface-sunken, #ffffff))",
     );
