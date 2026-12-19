@@ -29,7 +29,7 @@
 }
 
 .field input[type="range"] {
-  accent-color: var(--bb-color-primary, #4263eb);
+  accent-color: var(--bb-color-primary, #2f5d4a);
   min-height: auto;
   padding: 0;
   width: 100%;

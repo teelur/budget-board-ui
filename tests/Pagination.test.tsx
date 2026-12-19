@@ -63,7 +63,7 @@ describe("Pagination", () => {
       );
     }
     expect(currentPage.style.getPropertyValue("--bbui-button-bg")).toBe(
-      "var(--budget-board-button-primary-background, var(--bb-color-primary, #4263eb))",
+      "var(--budget-board-button-primary-background, var(--bb-color-primary, #2f5d4a))",
     );
     const otherPage = screen.getByRole("button", { name: "1" });
     expect(otherPage).toHaveAttribute("data-budget-board-selected", "false");
@@ -167,7 +167,7 @@ describe("Pagination", () => {
     expect(lightRoot).toHaveAttribute("data-bbui-pagination-color", "default");
     expect(lightRoot).toHaveClass(classes.root);
     expect(lightRoot.style.getPropertyValue("--bbui-pagination-active")).toBe(
-      "var(--bb-color-primary, #4263eb)",
+      "var(--bb-color-primary, #2f5d4a)",
     );
     expect(lightRoot.style.getPropertyValue("--bbui-pagination-hover")).toBe(
       "var(--bb-color-surface-hover, #d8d5ce)",
@@ -181,7 +181,7 @@ describe("Pagination", () => {
 
     const darkRoot = screen.getByTestId("dark-pagination");
     expect(darkRoot.style.getPropertyValue("--bbui-pagination-active")).toBe(
-      "var(--bb-color-primary, #91a7ff)",
+      "var(--bb-color-primary, #9dccb3)",
     );
     expect(darkRoot.style.getPropertyValue("--bbui-pagination-hover")).toBe(
       "var(--bb-color-surface-hover, #34373a)",
@@ -204,7 +204,7 @@ describe("Pagination", () => {
       screen
         .getByTestId("compound-pagination")
         .style.getPropertyValue("--bbui-pagination-active"),
-    ).toBe("var(--bb-color-primary, #4263eb)");
+    ).toBe("var(--bb-color-primary, #2f5d4a)");
     expect(screen.getByRole("button", { name: "1" })).toHaveAttribute(
       "aria-current",
       "page",

@@ -86,9 +86,9 @@ describe("Badge", () => {
 
     expectInlineStyles(screen.getByText("Filled").parentElement, {
       "--bbui-badge-bg":
-        "var(--budget-board-badge-primary-background, var(--bb-color-primary, #4263eb))",
+        "var(--budget-board-badge-primary-background, var(--bb-color-primary, #2f5d4a))",
       "--bbui-badge-color":
-        "var(--budget-board-badge-primary-color, var(--bb-color-primary-content, #fffaf2))",
+        "var(--budget-board-badge-primary-color, var(--bb-color-primary-content, #f4f1e8))",
     });
     expectInlineStyles(screen.getByText("Light").parentElement, {
       "--bbui-badge-bg":

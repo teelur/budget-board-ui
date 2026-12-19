@@ -150,7 +150,7 @@ describe("ActionIcon", () => {
     expect(actionIcon).toHaveAttribute("aria-pressed", "true");
     expect(actionIcon).toHaveAttribute("data-budget-board-selected", "true");
     expect(actionIcon.style.getPropertyValue("--bbui-button-selected")).toBe(
-      "var(--bb-color-selection, #c7d4ff)",
+      "var(--bb-color-selection, #dcece2)",
     );
     expect(actionIconStyles).toContain(
       "background: var(--bbui-button-selected);",
@@ -264,7 +264,7 @@ describe("ActionIcon", () => {
         .getByRole("button", { name: "Primary" })
         .style.getPropertyValue("--bbui-button-bg"),
     ).toBe(
-      "var(--budget-board-button-primary-background, var(--bb-color-primary, #91a7ff))",
+      "var(--budget-board-button-primary-background, var(--bb-color-primary, #9dccb3))",
     );
   });
 
@@ -293,7 +293,7 @@ describe("ActionIcon", () => {
           .getByRole("button", { name: "System dark" })
           .style.getPropertyValue("--bbui-button-bg"),
       ).toBe(
-        "var(--budget-board-button-primary-background, var(--bb-color-primary, #91a7ff))",
+        "var(--budget-board-button-primary-background, var(--bb-color-primary, #9dccb3))",
       );
     } finally {
       window.matchMedia = originalMatchMedia;

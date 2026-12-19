@@ -226,7 +226,7 @@ export function NavbarLinkPage() {
           values.mode === "navigation"
             ? {
                 background:
-                  "var(--bb-color-app-shell-navigation, var(--bb-color-navigation, #2f3a4d))",
+                  "var(--bb-color-app-shell-navigation, var(--bb-color-navigation, #1c3b2f))",
               }
             : undefined
         }

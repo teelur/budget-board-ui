@@ -103,7 +103,7 @@ describe("Autocomplete", () => {
     expectInlineStyles(dropdown, {
       "--bbui-combobox-background": "var(--bb-color-surface-elevated, #2A2D33)",
       "--bbui-combobox-hover": "var(--bb-color-surface-hover, #34373a)",
-      "--bbui-combobox-selected": "var(--bb-color-selection, #414b85)",
+      "--bbui-combobox-selected": "var(--bb-color-selection, #284c3d)",
     });
     expect(option).toHaveClass(classes.option, "consumer-option");
   });

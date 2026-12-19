@@ -474,9 +474,9 @@ export function ColorThemePage({ colorMode }: { colorMode: ColorMode }) {
 
         <BodyText component="p" className={styles.themeSubheading} ff="var(--bb-font-data)" fz="0.72rem" m="2.5rem 0 1rem">Theme roles</BodyText>
         <BodyText component="p" className={styles.themeSubheadingCopy} tone="secondary" fz="0.82rem" lh={1.55} m="-0.3rem 0 1rem">
-          Indigo, emerald, and orange bring consistent energy to actions and
-          emphasis in both modes without overwhelming the foundation. Each light
-          and dark value is paired with deliberate content colors for clear
+          Forest green anchors primary actions, while purple secondary actions
+          and restrained brown accents remain supporting roles. Each light and
+          dark value is paired with deliberate content colors for clear
           contrast.
         </BodyText>
         <div className={styles.themeRoleGrid}>
@@ -522,9 +522,10 @@ export function ColorThemePage({ colorMode }: { colorMode: ColorMode }) {
         <BodyText component="p" className={styles.themeSubheading} ff="var(--bb-font-data)" fz="0.72rem" m="2.5rem 0 1rem">Semantic roles</BodyText>
         <BodyText component="p" className={styles.themeSubheadingCopy} tone="secondary" fz="0.82rem" lh={1.55} m="-0.3rem 0 1rem">
           Structural roles establish separation, interaction states guide
-          attention and input, and feedback states communicate system status
-          with neighboring hues that stay harmonious with the theme roles.
-          Content pairings keep each role readable in both modes.
+          attention and input, and feedback states retain their system meaning
+          independently of the brand palette. Content pairings keep each role
+          readable in both modes; status and financial meaning should never rely
+          on color alone.
         </BodyText>
         <div className={styles.semanticColorGroups}>
           {semanticColorGroups.map((group) => (

@@ -17,13 +17,13 @@ describe("Checkbox", () => {
     expect(checkbox).toHaveAttribute("value", "accepted");
     expect(checkbox).toHaveClass(classes.input);
     expectInlineStyles(checkbox.closest(".mantine-Checkbox-root"), {
-      "--checkbox-color": "var(--bb-color-primary, #4263eb)",
-      "--checkbox-icon-color": "var(--bb-color-primary-content, #fffaf2)",
+      "--checkbox-color": "var(--bb-color-primary, #2f5d4a)",
+      "--checkbox-icon-color": "var(--bb-color-primary-content, #f4f1e8)",
       "--bbui-checkbox-surface-input":
         "var(--bb-color-surface-input, #f2f3f1)",
       "--bbui-checkbox-border-subtle":
         "var(--bb-color-border-subtle, #d8d5ce)",
-      "--bbui-checkbox-focus-ring": "var(--bb-color-focus-ring, #4c6ef5)",
+      "--bbui-checkbox-focus-ring":       "var(--bb-color-focus-ring, #2f5d4a)",
       "--bbui-checkbox-surface-sunken":
         "var(--bb-color-surface-sunken, #ebe8df)",
       "--bbui-checkbox-text-primary":
@@ -108,13 +108,13 @@ describe("Checkbox", () => {
 
     expect(checkbox.closest("[data-mantine-color-scheme='dark']")).toBeTruthy();
     expectInlineStyles(checkbox.closest(".mantine-Checkbox-root"), {
-      "--checkbox-color": "var(--bb-color-primary, #91a7ff)",
-      "--checkbox-icon-color": "var(--bb-color-primary-content, #1e2450)",
+      "--checkbox-color": "var(--bb-color-primary, #9dccb3)",
+      "--checkbox-icon-color": "var(--bb-color-primary-content, #1c3b2f)",
       "--bbui-checkbox-surface-input":
         "var(--bb-color-surface-input, #1c1e21)",
       "--bbui-checkbox-border-subtle":
         "var(--bb-color-border-subtle, #3a3d42)",
-      "--bbui-checkbox-focus-ring": "var(--bb-color-focus-ring, #91a7ff)",
+      "--bbui-checkbox-focus-ring":       "var(--bb-color-focus-ring, #9dccb3)",
       "--bbui-checkbox-surface-sunken":
         "var(--bb-color-surface-sunken, #0d0f12)",
       "--bbui-checkbox-text-primary":
