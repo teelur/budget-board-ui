@@ -155,6 +155,7 @@ export function CategorySelect({
   const control = (
     <Combobox
       {...comboboxProps}
+      keepMounted={comboboxProps?.keepMounted ?? false}
       classNames={
         dropdownClassNames as NonNullable<ComboboxProps["classNames"]>
       }

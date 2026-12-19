@@ -60,6 +60,7 @@ export function TagsInput(props: TagsInputProps) {
       className={className}
       classNames={componentClassNames}
       comboboxProps={{
+        keepMounted: false,
         ...comboboxProps,
         classNames: comboboxClassNames as NonNullable<
           NonNullable<typeof comboboxProps>["classNames"]
