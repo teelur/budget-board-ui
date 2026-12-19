@@ -197,6 +197,7 @@ export function MultiSelect(props: MultiSelectProps) {
       className={className}
       classNames={componentClassNames}
       comboboxProps={{
+        keepMounted: false,
         ...comboboxProps,
         classNames: comboboxClassNames as NonNullable<
           NonNullable<typeof comboboxProps>["classNames"]

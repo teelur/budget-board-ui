@@ -39,6 +39,7 @@ function ComboboxRoot({
       {...props}
       classNames={componentClassNames}
       styles={componentStyles}
+      keepMounted={props.keepMounted ?? false}
     />
   );
 
