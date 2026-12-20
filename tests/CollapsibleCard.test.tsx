@@ -167,7 +167,7 @@ describe("CollapsibleCard", () => {
       screen.getByTestId("dark-card").style.getPropertyValue(
         "--bbui-card-surface",
       ),
-    ).toBe("var(--bb-color-page, #1e1a15)");
+    ).toBe("var(--bb-color-page, #1a1612)");
   });
 
   it("animates expansion and disables motion when requested by the user", () => {

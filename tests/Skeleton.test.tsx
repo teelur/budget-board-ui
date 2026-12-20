@@ -57,7 +57,7 @@ describe("Skeleton", () => {
     const skeleton = screen.getByTestId("dark-skeleton");
 
     expect(skeleton.style.getPropertyValue("--bbui-skeleton-surface")).toBe(
-      "var(--bb-color-surface, #29241e)",
+      "var(--bb-color-surface, #25201a)",
     );
     expect(skeleton.style.getPropertyValue("--bbui-skeleton-highlight")).toBe(
       "tomato",

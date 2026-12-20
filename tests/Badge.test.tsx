@@ -117,7 +117,7 @@ describe("Badge", () => {
       "--bbui-badge-bg":
         "var(--budget-board-badge-contrast-background, var(--bb-color-contrast, #f2f0eb))",
       "--bbui-badge-color":
-        "var(--budget-board-badge-contrast-color, var(--bb-color-contrast-content, #1e1a15))",
+        "var(--budget-board-badge-contrast-color, var(--bb-color-contrast-content, #1a1612))",
     });
   });
 

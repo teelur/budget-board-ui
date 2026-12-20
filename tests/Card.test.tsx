@@ -36,7 +36,7 @@ describe("Card", () => {
       "var(--bb-color-surface, #f8f1e8)",
     );
     expect(darkCard.style.getPropertyValue("--bbui-card-surface")).toBe(
-      "var(--bb-color-surface, #29241e)",
+      "var(--bb-color-surface, #25201a)",
     );
     expect(lightCard.style.getPropertyValue("--bbui-card-border")).toBe(
       "var(--bb-color-border-subtle, #d6c6b4)",
@@ -134,7 +134,7 @@ describe("Card", () => {
       screen.getByTestId("dark-card").style.getPropertyValue(
         "--bbui-card-surface",
       ),
-    ).toBe("var(--bb-color-page, #1e1a15)");
+    ).toBe("var(--bb-color-page, #1a1612)");
     expect(
       screen.getByTestId("light-card").style.getPropertyValue(
         "--bbui-card-border",
@@ -394,7 +394,7 @@ describe("Card", () => {
     const card = screen.getByTestId("card");
 
     expect(card.style.getPropertyValue("--bbui-card-surface")).toBe(
-      "var(--bb-color-surface, #29241e)",
+      "var(--bb-color-surface, #25201a)",
     );
     expect(card.style.getPropertyValue("--bbui-card-border")).toBe(
       "var(--bb-color-border-subtle, #514038)",
