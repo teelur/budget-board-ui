@@ -240,7 +240,7 @@ const themeRoles = [
     lightContent: budgetBoardColors.light.secondaryContent.toUpperCase(),
     darkContent: budgetBoardColors.dark.secondaryContent.toUpperCase(),
     description:
-      "Supporting actions and complementary surfaces that stay behind the primary call to action.",
+      "Steel-blue supporting actions provide a cool counterpoint to the forest-green primary.",
     lightClassName: "theme-role-light-secondary",
     darkClassName: "theme-role-dark-secondary",
   },
@@ -252,7 +252,7 @@ const themeRoles = [
     lightContent: budgetBoardColors.light.accentContent.toUpperCase(),
     darkContent: budgetBoardColors.dark.accentContent.toUpperCase(),
     description:
-      "Rare emphasis for highlights and memorable moments, rather than everyday actions.",
+      "A warm wood tone drawn from the logo for restrained highlights, rather than everyday actions.",
     lightClassName: "theme-role-light-accent",
     darkClassName: "theme-role-dark-accent",
   },
@@ -476,7 +476,7 @@ export function ColorThemePage({ colorMode }: { colorMode: ColorMode }) {
 
         <BodyText component="p" className={styles.themeSubheading} ff="var(--bb-font-data)" fz="0.72rem" m="2.5rem 0 1rem">Theme roles</BodyText>
         <BodyText component="p" className={styles.themeSubheadingCopy} tone="secondary" fz="0.82rem" lh={1.55} m="-0.3rem 0 1rem">
-          Forest green anchors primary actions, while purple secondary actions
+          Forest green anchors primary actions, while steel-blue secondary actions
           and restrained brown accents remain supporting roles. Each light and
           dark value is paired with deliberate content colors for clear
           contrast.

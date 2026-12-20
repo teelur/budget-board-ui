@@ -183,16 +183,16 @@ describe("budgetBoardColors", () => {
 
   it("keeps primary visually dominant over supporting theme roles", () => {
     expect(budgetBoardColors.light.primary).toBe("#2f5d4a");
-    expect(budgetBoardColors.light.secondary).toBe("#6e5184");
+    expect(budgetBoardColors.light.secondary).toBe("#4d6591");
     expect(budgetBoardColors.light.secondaryContent).toBe("#fffaf2");
-    expect(budgetBoardColors.light.accent).toBe("#87543d");
+    expect(budgetBoardColors.light.accent).toBe("#9a6837");
     expect(budgetBoardColors.light.accentContent).toBe("#fffaf2");
     expect(budgetBoardColors.light.success).toBe("#27803d");
 
     expect(budgetBoardColors.dark.primary).toBe("#9dccb3");
-    expect(budgetBoardColors.dark.secondary).toBe("#b69bcb");
-    expect(budgetBoardColors.dark.secondaryContent).toBe("#30203f");
-    expect(budgetBoardColors.dark.accent).toBe("#d0a07f");
+    expect(budgetBoardColors.dark.secondary).toBe("#a9bde0");
+    expect(budgetBoardColors.dark.secondaryContent).toBe("#25344c");
+    expect(budgetBoardColors.dark.accent).toBe("#c9955e");
     expect(budgetBoardColors.dark.accentContent).toBe("#38251a");
   });
 
