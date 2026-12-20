@@ -79,7 +79,7 @@ describe("Modal", () => {
     const dialog = screen.getByRole("dialog", { name: "Dark modal" });
 
     expect(dialog.style.getPropertyValue("--bbui-modal-background")).toBe(
-      "var(--bb-color-page, #221f1a)",
+      "var(--bb-color-page, #1e1a15)",
     );
     expect(dialog.style.getPropertyValue("--bbui-modal-title")).toBe(
       "var(--bb-color-text-heading, #f2f0eb)",

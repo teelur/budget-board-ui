@@ -57,12 +57,12 @@ export type BudgetBoardContentColorKey = Extract<
 >;
 
 const darkColors = {
-  page: "#221f1a",
-  surface: "#302a24",
+  page: "#1e1a15",
+  surface: "#29241e",
   surfaceElevated: "#46362f",
   navigation: "#2f241f",
   appShellNavigation: "#192d24",
-  appShellHeader: "#302a24",
+  appShellHeader: "#29241e",
   navigationTextPrimary: "#e7e1d8",
   navigationTextSecondary: "#c9c1b6",
   navigationSurfaceHover: "#254136",
@@ -81,7 +81,7 @@ const darkColors = {
   textDisabled: "#756b61",
   textInverse: "#242321",
   contrast: "#f2f0eb",
-  contrastContent: "#221f1a",
+  contrastContent: "#1e1a15",
   primary: "#9dccb3",
   primaryContent: "#1c3b2f",
   secondary: "#a9bde0",

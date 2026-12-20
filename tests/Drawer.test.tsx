@@ -70,7 +70,7 @@ describe("Drawer", () => {
     const dialog = screen.getByRole("dialog", { name: "Dark drawer" });
 
     expect(dialog.style.getPropertyValue("--bbui-drawer-background")).toBe(
-      "var(--bb-color-page, #221f1a)",
+      "var(--bb-color-page, #1e1a15)",
     );
     expect(dialog.style.getPropertyValue("--bbui-drawer-title")).toBe(
       "var(--bb-color-text-heading, #f2f0eb)",
