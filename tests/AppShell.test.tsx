@@ -89,13 +89,13 @@ describe("AppShell", () => {
       screen
         .getByTestId("app-shell")
         .style.getPropertyValue("--bbui-app-shell-page"),
-    ).toBe("var(--bb-color-page, #211a17)");
+    ).toBe("var(--bb-color-page, #221f1a)");
     expect(
       screen
         .getByTestId("app-shell")
         .style.getPropertyValue("--bbui-app-shell-header"),
     ).toBe(
-      "var(--bb-color-app-shell-header, var(--bb-color-surface-sunken, #382b25))",
+      "var(--bb-color-app-shell-header, var(--bb-color-surface-sunken, #302a24))",
     );
     expect(
       screen

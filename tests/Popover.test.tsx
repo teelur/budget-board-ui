@@ -60,7 +60,7 @@ describe("Popover", () => {
 
     expect(
       dropdown.style.getPropertyValue("--bbui-popover-background"),
-    ).toBe("var(--bb-color-page, #211a17)");
+    ).toBe("var(--bb-color-page, #221f1a)");
     expect(dropdown.style.getPropertyValue("--bbui-popover-border")).toBe(
       "var(--bb-color-border-subtle, #514038)",
     );

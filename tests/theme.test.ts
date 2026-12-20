@@ -320,8 +320,8 @@ describe("budgetBoardColors", () => {
     expect(budgetBoardColors.light.border).toBe(
       "color-mix(in srgb, #242321 18%, transparent)",
     );
-    expect(budgetBoardColors.dark.page).toBe("#211a17");
-    expect(budgetBoardColors.dark.surface).toBe("#382b25");
+    expect(budgetBoardColors.dark.page).toBe("#221f1a");
+    expect(budgetBoardColors.dark.surface).toBe("#302a24");
     expect(budgetBoardColors.dark.textPrimary).toBe("#f2f0eb");
     expect(budgetBoardColors.dark.textMetadata).toBe("#c9c1b6");
     expect(budgetBoardColors.dark.textMuted).toBe("#c5bdb2");
@@ -333,10 +333,10 @@ describe("budgetBoardColors", () => {
     expect(budgetBoardColors.dark.selection).toBe("#315345");
     expect(budgetBoardColors.dark.focusRing).toBe("#9dccb3");
     expect(budgetBoardColors.dark.navigationFocusRing).toBe("#9dccb3");
-    expect(budgetBoardColors.dark.appShellHeader).toBe("#382b25");
+    expect(budgetBoardColors.dark.appShellHeader).toBe("#302a24");
     expect(budgetBoardColors.dark.textHeading).toBe("#f2f0eb");
     expect(budgetBoardColors.dark.contrast).toBe("#f2f0eb");
-    expect(budgetBoardColors.dark.contrastContent).toBe("#211a17");
+    expect(budgetBoardColors.dark.contrastContent).toBe("#221f1a");
     expect(budgetBoardColors.light.success).toBe("#27803d");
     expect(budgetBoardColors.dark.success).toBe("#69db7c");
   });
