@@ -36,7 +36,7 @@ describe("Card", () => {
       "var(--bb-color-surface, #f8f1e8)",
     );
     expect(darkCard.style.getPropertyValue("--bbui-card-surface")).toBe(
-      "var(--bb-color-surface, #25201a)",
+      "var(--bb-color-surface, #24211d)",
     );
     expect(lightCard.style.getPropertyValue("--bbui-card-border")).toBe(
       "var(--bb-color-border-subtle, #d6c6b4)",
@@ -89,7 +89,7 @@ describe("Card", () => {
       screen.getByTestId("dark-card").style.getPropertyValue(
         "--bbui-card-surface",
       ),
-    ).toBe("var(--bb-color-surface-elevated, #46362f)");
+    ).toBe("var(--bb-color-surface-elevated, #302b25)");
   });
 
   it("uses the sunken semantic surface for recessed cards in both color schemes", () => {
@@ -111,7 +111,7 @@ describe("Card", () => {
       screen.getByTestId("dark-card").style.getPropertyValue(
         "--bbui-card-surface",
       ),
-    ).toBe("var(--bb-color-surface-sunken, #2b211d)");
+    ).toBe("var(--bb-color-surface-sunken, #211d18)");
     expect(screen.getByTestId("light-card")).not.toHaveAttribute("surface");
   });
 
@@ -394,7 +394,7 @@ describe("Card", () => {
     const card = screen.getByTestId("card");
 
     expect(card.style.getPropertyValue("--bbui-card-surface")).toBe(
-      "var(--bb-color-surface, #25201a)",
+      "var(--bb-color-surface, #24211d)",
     );
     expect(card.style.getPropertyValue("--bbui-card-border")).toBe(
       "var(--bb-color-border-subtle, #514038)",

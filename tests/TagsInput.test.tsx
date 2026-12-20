@@ -76,7 +76,7 @@ describe("TagsInput", () => {
 
     expectInlineStyles(root, {
       "--bbui-tags-pill-background":
-        "var(--bb-color-surface-elevated, #46362f)",
+        "var(--bb-color-surface-elevated, #302b25)",
       "--bbui-tags-pill-border": "var(--bb-color-border-subtle, #514038)",
     });
   });

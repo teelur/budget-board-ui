@@ -170,7 +170,7 @@ describe("TextInput", () => {
 
     expect(root).toHaveAttribute("data-budget-board-color-scheme", "dark");
     expect(root?.style.getPropertyValue("--bbui-input-background")).toBe(
-      "var(--bb-color-surface-input, #2d241f)",
+      "var(--bb-color-surface-input, #29251f)",
     );
   });
 });

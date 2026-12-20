@@ -133,7 +133,7 @@ describe("CollapsibleCard", () => {
       screen.getByTestId("dark-card").style.getPropertyValue(
         "--bbui-card-surface",
       ),
-    ).toBe("var(--bb-color-surface-sunken, #2b211d)");
+    ).toBe("var(--bb-color-surface-sunken, #211d18)");
   });
 
   it("supports the outline surface using the app page color", () => {

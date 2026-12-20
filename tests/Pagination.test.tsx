@@ -184,7 +184,7 @@ describe("Pagination", () => {
       "var(--bb-color-primary, #9dccb3)",
     );
     expect(darkRoot.style.getPropertyValue("--bbui-pagination-hover")).toBe(
-      "var(--bb-color-surface-hover, #49372f)",
+      "var(--bb-color-surface-hover, #35312b)",
     );
   });
 

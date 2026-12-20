@@ -63,7 +63,7 @@ describe("LoadingOverlay", () => {
         "rgba(170, 187, 204, 0.5)",
       );
     }
-    expect(budgetBoardColors.dark.surfaceOverlay).toBe("#46362f");
+    expect(budgetBoardColors.dark.surfaceOverlay).toBe("#302b25");
   });
 
   it("forwards Mantine props and refs and renders nothing when hidden", () => {

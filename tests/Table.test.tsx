@@ -91,17 +91,17 @@ describe("Table", () => {
     const table = screen.getByTestId("dark-table");
 
     expect(table.style.getPropertyValue("--bbui-table-surface")).toBe(
-      "var(--bb-color-surface, #25201a)",
+      "var(--bb-color-surface, #24211d)",
     );
     expect(table.style.getPropertyValue("--table-border-color")).toBe(
       "var(--bb-color-border-subtle, #514038)",
     );
     expect(table.style.getPropertyValue("--table-striped-color")).toBe(
-      "var(--bb-color-surface-sunken, #2b211d)",
+      "var(--bb-color-surface-sunken, #211d18)",
     );
     expect(
       table.style.getPropertyValue("--table-highlight-on-hover-color"),
-    ).toBe("var(--bb-color-surface-hover, #49372f)");
+    ).toBe("var(--bb-color-surface-hover, #35312b)");
     expect(table.style.getPropertyValue("--bbui-table-text")).toBe(
       "var(--bb-color-text-primary, #f2f0eb)",
     );

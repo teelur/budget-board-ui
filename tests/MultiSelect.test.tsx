@@ -241,7 +241,7 @@ describe("MultiSelect", () => {
       document.querySelector(".mantine-MultiSelect-dropdown"),
       {
         "--bbui-combobox-background":
-          "var(--bb-color-surface-elevated, #46362f)",
+          "var(--bb-color-surface-elevated, #302b25)",
       },
     );
   });

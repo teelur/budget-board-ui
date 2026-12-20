@@ -71,7 +71,7 @@ describe("Code", () => {
     const code = screen.getByTestId("dark-code");
 
     expect(code.style.getPropertyValue("--bbui-code-background")).toBe(
-      "var(--bb-color-surface-sunken, #2b211d)",
+      "var(--bb-color-surface-sunken, #211d18)",
     );
     expect(code.style.getPropertyValue("--bbui-code-border")).toBe(
       "var(--bb-color-border-subtle, #514038)",

@@ -78,7 +78,7 @@ const darkColors = [
     token: "--bb-color-surface",
     value: budgetBoardColors.dark.surface.toUpperCase(),
     description:
-      "The deep walnut surface for dark-mode cards and content panels.",
+      "A muted walnut surface for dark-mode cards and content panels.",
     className: "color-dark-surface",
   },
   {
@@ -86,7 +86,7 @@ const darkColors = [
     token: "--bb-color-surface-elevated",
     value: budgetBoardColors.dark.surfaceElevated.toUpperCase(),
     description:
-      "A lighter layer for menus, controls, dialogs, and temporary focus.",
+      "A muted walnut layer for menus, controls, dialogs, and temporary focus.",
     className: "color-dark-elevated",
   },
   {
@@ -110,7 +110,7 @@ const darkColors = [
     token: "--bb-color-app-shell-header",
     value: budgetBoardColors.dark.appShellHeader.toUpperCase(),
     description:
-      "The deep walnut header surface used by the application shell.",
+      "The muted walnut header surface used by the application shell.",
     className: "color-dark-app-shell-header",
   },
 ] as const;

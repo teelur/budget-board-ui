@@ -138,7 +138,7 @@ describe("Notification", () => {
       "var(--bb-color-info, #74c0fc)",
     );
     expect(notification.style.backgroundColor).toBe(
-      "color-mix(in srgb, var(--notification-color) 15%, var(--bb-color-surface-elevated, #46362f))",
+      "color-mix(in srgb, var(--notification-color) 15%, var(--bb-color-surface-elevated, #302b25))",
     );
     expectInlineStyles(screen.getByText("Dark notification"), {
       color: "var(--bb-color-text-heading, #f2f0eb)",

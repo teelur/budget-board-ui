@@ -241,7 +241,7 @@ describe("CategorySelect", () => {
     await screen.findByRole("option", { hidden: true, name: "Food" });
 
     expectInlineStyles(document.querySelector(`.${comboboxClasses.dropdown}`), {
-      "--bbui-combobox-background": "var(--bb-color-surface-elevated, #46362f)",
+      "--bbui-combobox-background": "var(--bb-color-surface-elevated, #302b25)",
       "--bbui-combobox-secondary-foreground":
         "var(--bb-color-text-secondary, #cec7bc)",
     });

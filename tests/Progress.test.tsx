@@ -306,7 +306,7 @@ describe("Progress", () => {
     const root = screen.getByTestId("progress");
 
     expect(root.style.getPropertyValue("--bbui-progress-track-bg")).toBe(
-      "var(--bb-color-surface-sunken, #2b211d)",
+      "var(--bb-color-surface-sunken, #211d18)",
     );
     expect(root.style.backgroundColor).toBe("tomato");
     expect(
