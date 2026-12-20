@@ -153,7 +153,7 @@ describe("text role components", () => {
     expect(screen.getByTestId("custom-display").tagName).toBe("DIV");
     const customDisplay = screen.getByTestId("custom-display");
     expect(customDisplay.style.color).toBe(
-      "var(--bb-color-text-metadata, #807a70)",
+      "var(--bb-color-text-metadata, #585249)",
     );
     expect(customDisplay.style.fontSize).toBe("2rem");
     expect(customDisplay.style.fontWeight).toBe("600");
@@ -580,14 +580,14 @@ describe("text role components", () => {
       color: "var(--bb-color-text-heading, #242321)",
     });
     expectInlineStyles(screen.getByTestId("body"), {
-      color: "var(--bb-color-text-metadata, #807a70)",
+      color: "var(--bb-color-text-metadata, #585249)",
     });
     expectInlineStyles(screen.getByTestId("heading"), {
       color: "var(--bb-color-text-heading, #242321)",
     });
     expect(screen.getByTestId("caption").tagName).toBe("SPAN");
     expectInlineStyles(screen.getByTestId("caption"), {
-      color: "var(--bb-color-text-secondary, #68645d)",
+      color: "var(--bb-color-text-secondary, #4f4a43)",
     });
   });
 
@@ -649,7 +649,7 @@ describe("text role components", () => {
     );
 
     expectInlineStyles(screen.getByTestId("dark-display"), {
-      color: "var(--bb-color-text-muted, #716f6b)",
+      color: "var(--bb-color-text-muted, #c5bdb2)",
     });
   });
 });

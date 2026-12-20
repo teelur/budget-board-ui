@@ -116,7 +116,7 @@ describe("MonthToolcards", () => {
 
     expect(statusStrip).toHaveAttribute("data-month-status", "pending");
     expectInlineStyles(statusStrip, {
-      backgroundColor: "var(--bb-color-surface-sunken, #ebe8df)",
+      backgroundColor: "var(--bb-color-surface-sunken, #e0d1c0)",
     });
     expect(getMonthStatus).not.toHaveBeenCalled();
   });

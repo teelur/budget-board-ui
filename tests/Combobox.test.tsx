@@ -104,9 +104,9 @@ describe("Combobox", () => {
     );
     expect(
       dropdown?.style.getPropertyValue("--bbui-combobox-background"),
-    ).toBe("var(--bb-color-surface-elevated, #2A2D33)");
+    ).toBe("var(--bb-color-surface-elevated, #46362f)");
     expect(dropdown?.style.getPropertyValue("--bbui-combobox-selected")).toBe(
-      "var(--bb-color-selection, #284c3d)",
+      "var(--bb-color-selection, #315345)",
     );
     expect(option).toHaveClass(classes.option, "consumer-option");
   });

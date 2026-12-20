@@ -23,10 +23,10 @@ describe("Skeleton", () => {
     expect(skeleton).toHaveAttribute("data-visible");
     expect(skeleton).toHaveAttribute("data-animate");
     expect(skeleton.style.getPropertyValue("--bbui-skeleton-surface")).toBe(
-      "var(--bb-color-surface, #ffffff)",
+      "var(--bb-color-surface, #f8f1e8)",
     );
     expect(skeleton.style.getPropertyValue("--bbui-skeleton-highlight")).toBe(
-      "var(--bb-color-surface-hover, #d8d5ce)",
+      "var(--bb-color-surface-hover, #e6d9c9)",
     );
     expect(skeletonStyles).toContain(
       "background-color: var(--bbui-skeleton-surface);",
@@ -57,7 +57,7 @@ describe("Skeleton", () => {
     const skeleton = screen.getByTestId("dark-skeleton");
 
     expect(skeleton.style.getPropertyValue("--bbui-skeleton-surface")).toBe(
-      "var(--bb-color-surface, #191b1f)",
+      "var(--bb-color-surface, #382b25)",
     );
     expect(skeleton.style.getPropertyValue("--bbui-skeleton-highlight")).toBe(
       "tomato",

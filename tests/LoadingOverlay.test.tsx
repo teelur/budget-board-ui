@@ -27,7 +27,7 @@ describe("LoadingOverlay", () => {
     expect(overlays).toHaveLength(2);
     for (const overlay of overlays) {
       expect(overlay.style.getPropertyValue("--overlay-bg")).toBe(
-        "color-mix(in srgb, var(--bb-color-surface-overlay, #fffaf2), transparent 25%)",
+        "color-mix(in srgb, var(--bb-color-surface-overlay, #fff9f1), transparent 25%)",
       );
     }
   });
@@ -63,7 +63,7 @@ describe("LoadingOverlay", () => {
         "rgba(170, 187, 204, 0.5)",
       );
     }
-    expect(budgetBoardColors.dark.surfaceOverlay).toBe("#292c31");
+    expect(budgetBoardColors.dark.surfaceOverlay).toBe("#46362f");
   });
 
   it("forwards Mantine props and refs and renders nothing when hidden", () => {

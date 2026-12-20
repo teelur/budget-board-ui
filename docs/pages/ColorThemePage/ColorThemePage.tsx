@@ -43,14 +43,15 @@ const lightColors = [
     token: "--bb-color-navigation",
     value: budgetBoardColors.light.navigation.toUpperCase(),
     description:
-      "A shared neutral surface used by documentation chrome and component examples.",
+      "A shared warm neutral surface used by documentation chrome and component examples.",
     className: "color-light-navigation",
   },
   {
     name: "App shell navigation",
     token: "--bb-color-app-shell-navigation",
     value: budgetBoardColors.light.appShellNavigation.toUpperCase(),
-    description: "The light-mode sidebar surface used by the application shell.",
+    description:
+      "The forest-green light-mode sidebar used by the application shell.",
     className: "color-light-app-shell-navigation",
   },
   {
@@ -58,7 +59,7 @@ const lightColors = [
     token: "--bb-color-app-shell-header",
     value: budgetBoardColors.light.appShellHeader.toUpperCase(),
     description:
-      "The white light-mode header surface, lifted from the canvas with a subtle shadow.",
+      "The warm light-mode header surface, lifted from the canvas with a subtle shadow.",
     className: "color-light-app-shell-header",
   },
 ] as const;
@@ -100,7 +101,8 @@ const darkColors = [
     name: "App shell navigation",
     token: "--bb-color-app-shell-navigation",
     value: budgetBoardColors.dark.appShellNavigation.toUpperCase(),
-    description: "The dark-mode sidebar surface used by the application shell.",
+    description:
+      "The deep green dark-mode sidebar used by the application shell.",
     className: "color-dark-app-shell-navigation",
   },
   {
@@ -431,18 +433,18 @@ export function ColorThemePage({ colorMode }: { colorMode: ColorMode }) {
         <code>{colorMode} mode</code>
       </div>
       <BodyText component="p" className={pageStyles.sectionCopy} tone="muted" m="1em 0">
-        A restrained background system keeps the canvas, working surfaces, and
-        application chrome distinct without relying on heavy shadows. Surfaces,
-        text, and theme roles establish the visual foundation for the rest of
-        the interface. Toggle the mode control in the header to preview both
-        palettes.
+        Warm paper surfaces and forest-green application chrome keep the canvas,
+        working areas, and navigation distinct without relying on heavy shadows.
+        Component colors use these semantic roles; feedback and chart palettes
+        remain separate. Toggle the mode control in the header to preview both
+        modes.
       </BodyText>
       <div className={styles.colorThemeSection}>
         <BodyText component="p" className={styles.themeSubheading} ff="var(--bb-font-data)" fz="0.72rem" m="2.5rem 0 1rem">Surfaces</BodyText>
         <BodyText component="p" className={styles.themeSubheadingCopy} tone="secondary" fz="0.82rem" lh={1.55} m="-0.3rem 0 1rem">
-          Light and dark surfaces use the same quiet, grounded hierarchy while
-          adapting their values to the surrounding mode. Small shifts in value
-          and restrained elevation create depth without heavy shadows.
+          Light and dark surfaces use a warm, grounded hierarchy while adapting
+          their values to the surrounding mode. Small shifts in value and
+          restrained elevation create depth without heavy shadows.
         </BodyText>
         <div className={styles.colorGrid}>
           {colors.map((color) => (
@@ -462,7 +464,7 @@ export function ColorThemePage({ colorMode }: { colorMode: ColorMode }) {
 
         <BodyText component="p" className={styles.themeSubheading} ff="var(--bb-font-data)" fz="0.72rem" m="2.5rem 0 1rem">Text roles</BodyText>
         <BodyText component="p" className={styles.themeSubheadingCopy} tone="secondary" fz="0.82rem" lh={1.55} m="-0.3rem 0 1rem">
-          Both modes use a measured neutral scale to keep financial information
+          Both modes use warm neutral text to keep financial information
           readable at a glance. Stronger values establish hierarchy while muted
           roles recede when attention should move elsewhere.
         </BodyText>

@@ -27,10 +27,10 @@ describe("Notification", () => {
       "var(--bb-color-info, #1971c2)",
     );
     expect(notification.style.backgroundColor).toBe(
-      "color-mix(in srgb, var(--notification-color) 15%, var(--bb-color-surface-elevated, #F6F6F3))",
+      "color-mix(in srgb, var(--notification-color) 15%, var(--bb-color-surface-elevated, #fff9f1))",
     );
     expect(notification.style.borderColor).toBe(
-      "color-mix(in srgb, var(--notification-color) 35%, var(--bb-color-border-subtle, #d8d5ce))",
+      "color-mix(in srgb, var(--notification-color) 35%, var(--bb-color-border-subtle, #d6c6b4))",
     );
     expect(notification.style.padding).toBe("0.5rem");
     expect(screen.getByText("Your transactions are ready.")).toBeInTheDocument();
@@ -38,7 +38,7 @@ describe("Notification", () => {
       color: "var(--bb-color-text-heading, #242321)",
     });
     expectInlineStyles(screen.getByText("Your transactions are ready."), {
-      color: "var(--bb-color-text-secondary, #68645d)",
+      color: "var(--bb-color-text-secondary, #4f4a43)",
     });
   });
 
@@ -107,7 +107,7 @@ describe("Notification", () => {
     expect(notification).toHaveStyle({ opacity: "0.8" });
     expectInlineStyles(
       screen.getByRole("button", { name: "Dismiss notification" }),
-      { color: "var(--bb-color-text-muted, #969087)" },
+      { color: "var(--bb-color-text-muted, #5e574f)" },
     );
     expect(
       notification.style.getPropertyValue("--notification-color"),
@@ -138,13 +138,13 @@ describe("Notification", () => {
       "var(--bb-color-info, #74c0fc)",
     );
     expect(notification.style.backgroundColor).toBe(
-      "color-mix(in srgb, var(--notification-color) 15%, var(--bb-color-surface-elevated, #2A2D33))",
+      "color-mix(in srgb, var(--notification-color) 15%, var(--bb-color-surface-elevated, #46362f))",
     );
     expectInlineStyles(screen.getByText("Dark notification"), {
       color: "var(--bb-color-text-heading, #f2f0eb)",
     });
     expectInlineStyles(screen.getByText("Dark theme content"), {
-      color: "var(--bb-color-text-secondary, #aaa69e)",
+      color: "var(--bb-color-text-secondary, #cec7bc)",
     });
   });
 

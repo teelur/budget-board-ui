@@ -32,7 +32,7 @@ describe("TextInput", () => {
     expect(input).toHaveClass(classes.input);
     expect(root).toHaveAttribute("data-budget-board-color-scheme", "light");
     expect(root?.style.getPropertyValue("--bbui-input-background")).toBe(
-      "var(--bb-color-surface-input, #f2f3f1)",
+      "var(--bb-color-surface-input, #f1e7db)",
     );
   });
 
@@ -130,7 +130,7 @@ describe("TextInput", () => {
   it("uses the same explicit fill on page and card surfaces", () => {
     render(
       <>
-        <div style={{ backgroundColor: "#f7f6f2" }}>
+        <div style={{ backgroundColor: "#e8dac9" }}>
           <TextInput aria-label="Page name" data-testid="page-name" />
         </div>
         <div style={{ backgroundColor: "#fffcf7" }}>
@@ -151,10 +151,10 @@ describe("TextInput", () => {
     expect(pageRoot).toHaveAttribute("data-budget-board-color-scheme", "light");
     expect(cardRoot).toHaveAttribute("data-budget-board-color-scheme", "light");
     expect(pageRoot?.style.getPropertyValue("--bbui-input-background")).toBe(
-      "var(--bb-color-surface-input, #f2f3f1)",
+      "var(--bb-color-surface-input, #f1e7db)",
     );
     expect(cardRoot?.style.getPropertyValue("--bbui-input-background")).toBe(
-      "var(--bb-color-surface-input, #f2f3f1)",
+      "var(--bb-color-surface-input, #f1e7db)",
     );
   });
 
@@ -170,7 +170,7 @@ describe("TextInput", () => {
 
     expect(root).toHaveAttribute("data-budget-board-color-scheme", "dark");
     expect(root?.style.getPropertyValue("--bbui-input-background")).toBe(
-      "var(--bb-color-surface-input, #1c1e21)",
+      "var(--bb-color-surface-input, #2d241f)",
     );
   });
 });

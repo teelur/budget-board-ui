@@ -66,12 +66,12 @@ describe("AppShell", () => {
     );
     expect(
       appShell.style.getPropertyValue("--bbui-app-shell-navigation-border"),
-    ).toBe("var(--bb-color-navigation-border, #47536b)");
+    ).toBe("var(--bb-color-navigation-border, #52645a)");
     expect(
       appShell.style.getPropertyValue("--bbui-app-shell-navigation-text"),
     ).toBe("var(--bb-color-navigation-text-primary, #f4f1e8)");
     expect(appShell.style.getPropertyValue("--bbui-app-shell-header")).toBe(
-      "var(--bb-color-app-shell-header, var(--bb-color-surface-sunken, #ffffff))",
+      "var(--bb-color-app-shell-header, var(--bb-color-surface-sunken, #f8f1e8))",
     );
     expect(
       appShell.style.getPropertyValue("--bbui-app-shell-header-shadow"),
@@ -89,13 +89,13 @@ describe("AppShell", () => {
       screen
         .getByTestId("app-shell")
         .style.getPropertyValue("--bbui-app-shell-page"),
-    ).toBe("var(--bb-color-page, #111214)");
+    ).toBe("var(--bb-color-page, #211a17)");
     expect(
       screen
         .getByTestId("app-shell")
         .style.getPropertyValue("--bbui-app-shell-header"),
     ).toBe(
-      "var(--bb-color-app-shell-header, var(--bb-color-surface-sunken, #0d0f12))",
+      "var(--bb-color-app-shell-header, var(--bb-color-surface-sunken, #382b25))",
     );
     expect(
       screen
@@ -107,12 +107,12 @@ describe("AppShell", () => {
         .getByTestId("app-shell")
         .style.getPropertyValue("--bbui-app-shell-navigation"),
     ).toBe(
-      "var(--bb-color-app-shell-navigation, var(--bb-color-navigation, #191b1f))",
+      "var(--bb-color-app-shell-navigation, var(--bb-color-navigation, #192d24))",
     );
     expect(
       screen
         .getByTestId("app-shell")
         .style.getPropertyValue("--bbui-app-shell-navigation-text"),
-    ).toBe("var(--bb-color-navigation-text-primary, #d8d5ce)");
+    ).toBe("var(--bb-color-navigation-text-primary, #e7e1d8)");
   });
 });

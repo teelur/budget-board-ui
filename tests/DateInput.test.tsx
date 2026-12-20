@@ -34,7 +34,7 @@ describe("DateInput", () => {
     expect(input).toHaveClass(classes.input);
     expect(root).toHaveAttribute("data-budget-board-color-scheme", "light");
     expect(root?.style.getPropertyValue("--bbui-input-background")).toBe(
-      "var(--bb-color-surface-input, #f2f3f1)",
+      "var(--bb-color-surface-input, #f1e7db)",
     );
     const wrapper = screen.getByTestId("date-input-wrapper");
     expect(root?.style.paddingLeft).toBe("2rem");
@@ -91,17 +91,17 @@ describe("DateInput", () => {
       "var(--bbui-calendar-background)",
     );
     expect(dropdown?.style.getPropertyValue("--bbui-calendar-background")).toBe(
-      "var(--bb-color-surface-elevated, #F6F6F3)",
+      "var(--bb-color-surface-elevated, #fff9f1)",
     );
     expect(dropdown?.style.getPropertyValue("--bbui-calendar-hover")).toBe(
-      "var(--bb-color-surface-hover, #d8d5ce)",
+      "var(--bb-color-surface-hover, #e6d9c9)",
     );
     expect(dropdown?.style.getPropertyValue("--bbui-calendar-selection")).toBe(
       "var(--bb-color-selection, #dcece2)",
     );
     expect(
       dropdown?.style.getPropertyValue("--bbui-calendar-selection-foreground"),
-    ).toBe("var(--bb-color-text-primary, #3a3834)");
+    ).toBe("var(--bb-color-text-primary, #242321)");
   });
 
   it("starts the calendar week on Sunday by default", async () => {
@@ -141,7 +141,7 @@ describe("DateInput", () => {
 
     expect(root).toHaveAttribute("data-budget-board-color-scheme", "dark");
     expect(root?.style.getPropertyValue("--bbui-input-background")).toBe(
-      "var(--bb-color-surface-input, #1c1e21)",
+      "var(--bb-color-surface-input, #2d241f)",
     );
     await user.click(input);
     await screen.findByRole("button", { name: "June 2025", hidden: true });
@@ -150,10 +150,10 @@ describe("DateInput", () => {
     );
 
     expect(dropdown?.style.getPropertyValue("--bbui-calendar-selection")).toBe(
-      "var(--bb-color-selection, #284c3d)",
+      "var(--bb-color-selection, #315345)",
     );
     expect(
       dropdown?.style.getPropertyValue("--bbui-calendar-selection-foreground"),
-    ).toBe("var(--bb-color-text-primary, #d8d5ce)");
+    ).toBe("var(--bb-color-text-primary, #f2f0eb)");
   });
 });

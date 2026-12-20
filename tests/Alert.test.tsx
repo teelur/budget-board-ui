@@ -21,7 +21,7 @@ describe("Alert", () => {
 
     expect(alert).toHaveAttribute("data-budget-board-alert-color", "info");
     expect(alert.style.getPropertyValue("--alert-bg")).toBe(
-      "color-mix(in srgb, var(--bb-color-info, #1971c2) 12%, var(--bb-color-surface, #ffffff))",
+      "color-mix(in srgb, var(--bb-color-info, #1971c2) 12%, var(--bb-color-surface, #f8f1e8))",
     );
     expect(alert.style.getPropertyValue("--alert-color")).toBe(
       "var(--bb-color-info, #1971c2)",
@@ -150,7 +150,7 @@ describe("Alert", () => {
     const alert = screen.getByRole("alert", { name: "Dark alert" });
 
     expect(alert.style.getPropertyValue("--alert-bg")).toBe(
-      "color-mix(in srgb, var(--bb-color-info, #74c0fc) 12%, var(--bb-color-surface, #191b1f))",
+      "color-mix(in srgb, var(--bb-color-info, #74c0fc) 12%, var(--bb-color-surface, #382b25))",
     );
   });
 
@@ -170,13 +170,13 @@ describe("Alert", () => {
     const alert = screen.getByRole("alert", { name: "Dark neutral alert" });
 
     expect(alert.style.getPropertyValue("--alert-bg")).toBe(
-      "var(--mantine-color-white, #191b1f)",
+      "var(--mantine-color-white, #382b25)",
     );
     expect(alert.style.getPropertyValue("--alert-color")).toBe(
       "var(--bb-color-text-inverse, #242321)",
     );
     expect(alert.style.getPropertyValue("--alert-bd")).toBe(
-      "1px solid color-mix(in srgb, var(--bb-color-neutral, #34373a) 28%, var(--bb-color-border-subtle, #3a3d42))",
+      "1px solid color-mix(in srgb, var(--bb-color-neutral, #49372f) 28%, var(--bb-color-border-subtle, #514038))",
     );
   });
 

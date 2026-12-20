@@ -189,7 +189,7 @@ describe("ActionIcon", () => {
       "var(--budget-board-button-contrast-background, var(--bb-color-contrast, #242321))",
     );
     expect(actionIcon.style.getPropertyValue("--bbui-button-color")).toBe(
-      "var(--budget-board-button-contrast-color, var(--bb-color-contrast-content, #fffaf2))",
+      "var(--budget-board-button-contrast-color, var(--bb-color-contrast-content, #f8f1e8))",
     );
   });
 
@@ -208,7 +208,7 @@ describe("ActionIcon", () => {
       "var(--budget-board-button-contrast-background, var(--bb-color-contrast, #f2f0eb))",
     );
     expect(actionIcon.style.getPropertyValue("--bbui-button-color")).toBe(
-      "var(--budget-board-button-contrast-color, var(--bb-color-contrast-content, #242321))",
+      "var(--budget-board-button-contrast-color, var(--bb-color-contrast-content, #211a17))",
     );
   });
 

@@ -33,13 +33,13 @@ describe("Card", () => {
     expect(lightCard.style.padding).toBe("0.5rem");
     expect(lightCard.style.getPropertyValue("--card-padding")).toBe("0.5rem");
     expect(lightCard.style.getPropertyValue("--bbui-card-surface")).toBe(
-      "var(--bb-color-surface, #ffffff)",
+      "var(--bb-color-surface, #f8f1e8)",
     );
     expect(darkCard.style.getPropertyValue("--bbui-card-surface")).toBe(
-      "var(--bb-color-surface, #191b1f)",
+      "var(--bb-color-surface, #382b25)",
     );
     expect(lightCard.style.getPropertyValue("--bbui-card-border")).toBe(
-      "var(--bb-color-border-subtle, #d8d5ce)",
+      "var(--bb-color-border-subtle, #d6c6b4)",
     );
     expect(screen.getByText("Available balance")).toBeInTheDocument();
   });
@@ -84,12 +84,12 @@ describe("Card", () => {
       screen.getByTestId("light-card").style.getPropertyValue(
         "--bbui-card-surface",
       ),
-    ).toBe("var(--bb-color-surface-elevated, #F6F6F3)");
+    ).toBe("var(--bb-color-surface-elevated, #fff9f1)");
     expect(
       screen.getByTestId("dark-card").style.getPropertyValue(
         "--bbui-card-surface",
       ),
-    ).toBe("var(--bb-color-surface-elevated, #2A2D33)");
+    ).toBe("var(--bb-color-surface-elevated, #46362f)");
   });
 
   it("uses the sunken semantic surface for recessed cards in both color schemes", () => {
@@ -106,12 +106,12 @@ describe("Card", () => {
       screen.getByTestId("light-card").style.getPropertyValue(
         "--bbui-card-surface",
       ),
-    ).toBe("var(--bb-color-surface-sunken, #ebe8df)");
+    ).toBe("var(--bb-color-surface-sunken, #e0d1c0)");
     expect(
       screen.getByTestId("dark-card").style.getPropertyValue(
         "--bbui-card-surface",
       ),
-    ).toBe("var(--bb-color-surface-sunken, #0d0f12)");
+    ).toBe("var(--bb-color-surface-sunken, #2b211d)");
     expect(screen.getByTestId("light-card")).not.toHaveAttribute("surface");
   });
 
@@ -129,22 +129,22 @@ describe("Card", () => {
       screen.getByTestId("light-card").style.getPropertyValue(
         "--bbui-card-surface",
       ),
-    ).toBe("var(--bb-color-page, #f7f6f2)");
+    ).toBe("var(--bb-color-page, #e8dac9)");
     expect(
       screen.getByTestId("dark-card").style.getPropertyValue(
         "--bbui-card-surface",
       ),
-    ).toBe("var(--bb-color-page, #111214)");
+    ).toBe("var(--bb-color-page, #211a17)");
     expect(
       screen.getByTestId("light-card").style.getPropertyValue(
         "--bbui-card-border",
       ),
-    ).toBe("var(--bb-color-border-subtle, #d8d5ce)");
+    ).toBe("var(--bb-color-border-subtle, #d6c6b4)");
     expect(
       screen.getByTestId("dark-card").style.getPropertyValue(
         "--bbui-card-border",
       ),
-    ).toBe("var(--bb-color-border-subtle, #3a3d42)");
+    ).toBe("var(--bb-color-border-subtle, #514038)");
   });
 
   it("applies selected styling only when selected", () => {
@@ -394,10 +394,10 @@ describe("Card", () => {
     const card = screen.getByTestId("card");
 
     expect(card.style.getPropertyValue("--bbui-card-surface")).toBe(
-      "var(--bb-color-surface, #191b1f)",
+      "var(--bb-color-surface, #382b25)",
     );
     expect(card.style.getPropertyValue("--bbui-card-border")).toBe(
-      "var(--bb-color-border-subtle, #3a3d42)",
+      "var(--bb-color-border-subtle, #514038)",
     );
   });
 

@@ -128,8 +128,8 @@ describe("budgetBoardColors", () => {
   });
 
   it("uses the package elevated surface colors in both modes", () => {
-    expect(budgetBoardColors.light.surfaceElevated).toBe("#F6F6F3");
-    expect(budgetBoardColors.dark.surfaceElevated).toBe("#2A2D33");
+    expect(budgetBoardColors.light.surfaceElevated).toBe("#fff9f1");
+    expect(budgetBoardColors.dark.surfaceElevated).toBe("#46362f");
   });
 
   it("uses the bundled variable font families", () => {
@@ -142,15 +142,15 @@ describe("budgetBoardColors", () => {
   });
 
   it("finalizes structural and feedback roles in both modes", () => {
-    expect(budgetBoardColors.light.borderSubtle).toBe("#d8d5ce");
-    expect(budgetBoardColors.light.borderStrong).toBe("#aaa69e");
+    expect(budgetBoardColors.light.borderSubtle).toBe("#d6c6b4");
+    expect(budgetBoardColors.light.borderStrong).toBe("#a99681");
     expect(budgetBoardColors.light.muted).toBe("#6e7378");
     expect(budgetBoardColors.light.mutedContent).toBe("#fffaf2");
     expect(budgetBoardColors.light.neutral).toBe("#e7e3da");
-    expect(budgetBoardColors.light.neutralContent).toBe("#3a3834");
+    expect(budgetBoardColors.light.neutralContent).toBe("#242321");
     expect(budgetBoardColors.light.buttonHoverBorder).toBe("#24493a");
     expect(budgetBoardColors.light.focusRing).toBe("#2f5d4a");
-    expect(budgetBoardColors.light.surfaceHover).toBe("#d8d5ce");
+    expect(budgetBoardColors.light.surfaceHover).toBe("#e6d9c9");
     expect(budgetBoardColors.light.selection).toBe("#dcece2");
     expect(budgetBoardColors.light.info).toBe("#1971c2");
     expect(budgetBoardColors.light.infoContent).toBe("#e7f5ff");
@@ -161,16 +161,16 @@ describe("budgetBoardColors", () => {
     expect(budgetBoardColors.light.error).toBe("#c92a2a");
     expect(budgetBoardColors.light.errorContent).toBe("#fff5f5");
 
-    expect(budgetBoardColors.dark.borderSubtle).toBe("#3a3d42");
-    expect(budgetBoardColors.dark.borderStrong).toBe("#686b70");
+    expect(budgetBoardColors.dark.borderSubtle).toBe("#514038");
+    expect(budgetBoardColors.dark.borderStrong).toBe("#857368");
     expect(budgetBoardColors.dark.muted).toBe("#969aa2");
     expect(budgetBoardColors.dark.mutedContent).toBe("#242321");
-    expect(budgetBoardColors.dark.neutral).toBe("#34373a");
+    expect(budgetBoardColors.dark.neutral).toBe("#49372f");
     expect(budgetBoardColors.dark.neutralContent).toBe("#f2f0eb");
     expect(budgetBoardColors.dark.buttonHoverBorder).toBe("#9dccb3");
     expect(budgetBoardColors.dark.focusRing).toBe("#9dccb3");
-    expect(budgetBoardColors.dark.surfaceHover).toBe("#34373a");
-    expect(budgetBoardColors.dark.selection).toBe("#284c3d");
+    expect(budgetBoardColors.dark.surfaceHover).toBe("#49372f");
+    expect(budgetBoardColors.dark.selection).toBe("#315345");
     expect(budgetBoardColors.dark.info).toBe("#74c0fc");
     expect(budgetBoardColors.dark.infoContent).toBe("#0b3d70");
     expect(budgetBoardColors.dark.success).toBe("#69db7c");
@@ -214,6 +214,32 @@ describe("budgetBoardColors", () => {
 
   it("keeps navigation, selection, and focus colors accessible in both modes", () => {
     for (const colors of [budgetBoardColors.light, budgetBoardColors.dark]) {
+      const readableTextColors = [
+        colors.textHeading,
+        colors.textPrimary,
+        colors.textSecondary,
+        colors.textMetadata,
+        colors.textMuted,
+      ];
+      const readableSurfaces = [
+        colors.page,
+        colors.surface,
+        colors.surfaceElevated,
+        colors.surfaceSunken,
+        colors.surfaceInput,
+        colors.surfaceHover,
+        colors.surfaceOverlay,
+        colors.selection,
+      ];
+
+      for (const textColor of readableTextColors) {
+        for (const surfaceColor of readableSurfaces) {
+          expect(contrastRatio(textColor, surfaceColor)).toBeGreaterThanOrEqual(
+            4.5,
+          );
+        }
+      }
+
       expect(
         contrastRatio(colors.navigationTextPrimary, colors.appShellNavigation),
       ).toBeGreaterThanOrEqual(4.5);
@@ -223,14 +249,44 @@ describe("budgetBoardColors", () => {
       expect(
         contrastRatio(colors.textPrimary, colors.selection),
       ).toBeGreaterThanOrEqual(4.5);
+      expect(
+        contrastRatio(colors.textPrimary, colors.page),
+      ).toBeGreaterThanOrEqual(4.5);
+      expect(
+        contrastRatio(colors.textPrimary, colors.surface),
+      ).toBeGreaterThanOrEqual(4.5);
+      expect(
+        contrastRatio(colors.navigationTextPrimary, colors.navigationSelection),
+      ).toBeGreaterThanOrEqual(4.5);
+      expect(
+        contrastRatio(colors.navigationTextPrimary, colors.navigationSurfaceHover),
+      ).toBeGreaterThanOrEqual(4.5);
       expect(contrastRatio(colors.focusRing, colors.page)).toBeGreaterThanOrEqual(
         3,
       );
       expect(
+        contrastRatio(colors.focusRing, colors.surface),
+      ).toBeGreaterThanOrEqual(3);
+      expect(
+        contrastRatio(colors.focusRing, colors.surfaceHover),
+      ).toBeGreaterThanOrEqual(3);
+      expect(
+        contrastRatio(colors.focusRing, colors.selection),
+      ).toBeGreaterThanOrEqual(3);
+      expect(
         contrastRatio(colors.navigationFocusRing, colors.appShellNavigation),
+      ).toBeGreaterThanOrEqual(3);
+      expect(
+        contrastRatio(colors.navigationFocusRing, colors.navigationSelection),
       ).toBeGreaterThanOrEqual(3);
     }
 
+    expect(budgetBoardColors.light.surfaceHover).not.toBe(
+      budgetBoardColors.light.selection,
+    );
+    expect(budgetBoardColors.dark.surfaceHover).not.toBe(
+      budgetBoardColors.dark.selection,
+    );
     expect(budgetBoardColors.light.primary).not.toBe(
       budgetBoardColors.light.success,
     );
@@ -239,35 +295,50 @@ describe("budgetBoardColors", () => {
     );
   });
 
-  it("preserves the finalized background and content values", () => {
-    expect(budgetBoardColors.light.page).toBe("#f7f6f2");
-    expect(budgetBoardColors.light.surface).toBe("#ffffff");
+  it("maps the warm palette to existing semantic roles", () => {
+    expect(budgetBoardColors.light.page).toBe("#e8dac9");
+    expect(budgetBoardColors.light.surface).toBe("#f8f1e8");
+    expect(budgetBoardColors.light.textPrimary).toBe("#242321");
+    expect(budgetBoardColors.light.textMetadata).toBe("#585249");
+    expect(budgetBoardColors.light.textMuted).toBe("#5e574f");
+    expect(budgetBoardColors.light.primary).toBe("#2f5d4a");
+    expect(budgetBoardColors.light.primaryContent).toBe("#f4f1e8");
     expect(budgetBoardColors.light.appShellNavigation).toBe("#1c3b2f");
     expect(budgetBoardColors.light.navigationTextPrimary).toBe("#f4f1e8");
     expect(budgetBoardColors.light.navigationSurfaceHover).toBe("#24493a");
     expect(budgetBoardColors.light.navigationSelection).toBe("#2f5d4a");
+    expect(budgetBoardColors.light.selection).toBe("#dcece2");
+    expect(budgetBoardColors.light.focusRing).toBe("#2f5d4a");
     expect(budgetBoardColors.light.navigationFocusRing).toBe("#f2c94c");
-    expect(budgetBoardColors.light.appShellHeader).toBe("#ffffff");
-    expect(budgetBoardColors.light.surfaceSunken).toBe("#ebe8df");
-    expect(budgetBoardColors.light.surfaceInput).toBe("#f2f3f1");
-    expect(budgetBoardColors.light.surfaceOverlay).toBe("#fffaf2");
+    expect(budgetBoardColors.light.appShellHeader).toBe("#f8f1e8");
+    expect(budgetBoardColors.light.surfaceSunken).toBe("#e0d1c0");
+    expect(budgetBoardColors.light.surfaceInput).toBe("#f1e7db");
+    expect(budgetBoardColors.light.surfaceOverlay).toBe("#fff9f1");
     expect(budgetBoardColors.light.textHeading).toBe("#242321");
-    expect(budgetBoardColors.light.textPrimary).toBe("#3a3834");
     expect(budgetBoardColors.light.contrast).toBe("#242321");
-    expect(budgetBoardColors.light.contrastContent).toBe("#fffaf2");
+    expect(budgetBoardColors.light.contrastContent).toBe("#f8f1e8");
     expect(budgetBoardColors.light.border).toBe(
-      "color-mix(in srgb, #3a3834 18%, transparent)",
+      "color-mix(in srgb, #242321 18%, transparent)",
     );
-    expect(budgetBoardColors.dark.page).toBe("#111214");
-    expect(budgetBoardColors.dark.surface).toBe("#191b1f");
-    expect(budgetBoardColors.dark.appShellNavigation).toBe("#191b1f");
-    expect(budgetBoardColors.dark.navigationSelection).toBe("#284c3d");
+    expect(budgetBoardColors.dark.page).toBe("#211a17");
+    expect(budgetBoardColors.dark.surface).toBe("#382b25");
+    expect(budgetBoardColors.dark.textPrimary).toBe("#f2f0eb");
+    expect(budgetBoardColors.dark.textMetadata).toBe("#c9c1b6");
+    expect(budgetBoardColors.dark.textMuted).toBe("#c5bdb2");
+    expect(budgetBoardColors.dark.primary).toBe("#9dccb3");
+    expect(budgetBoardColors.dark.primaryContent).toBe("#1c3b2f");
+    expect(budgetBoardColors.dark.appShellNavigation).toBe("#192d24");
+    expect(budgetBoardColors.dark.navigationTextPrimary).toBe("#e7e1d8");
+    expect(budgetBoardColors.dark.navigationSelection).toBe("#315345");
+    expect(budgetBoardColors.dark.selection).toBe("#315345");
+    expect(budgetBoardColors.dark.focusRing).toBe("#9dccb3");
     expect(budgetBoardColors.dark.navigationFocusRing).toBe("#9dccb3");
-    expect(budgetBoardColors.dark.appShellHeader).toBe("#0d0f12");
+    expect(budgetBoardColors.dark.appShellHeader).toBe("#382b25");
     expect(budgetBoardColors.dark.textHeading).toBe("#f2f0eb");
-    expect(budgetBoardColors.dark.textPrimary).toBe("#d8d5ce");
     expect(budgetBoardColors.dark.contrast).toBe("#f2f0eb");
-    expect(budgetBoardColors.dark.contrastContent).toBe("#242321");
+    expect(budgetBoardColors.dark.contrastContent).toBe("#211a17");
+    expect(budgetBoardColors.light.success).toBe("#27803d");
+    expect(budgetBoardColors.dark.success).toBe("#69db7c");
   });
 
   it("uses the matching mode colors in each theme", () => {

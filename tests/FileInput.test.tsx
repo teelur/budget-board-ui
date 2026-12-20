@@ -31,7 +31,7 @@ describe("FileInput", () => {
     expect(nativeInput).toHaveAttribute("name", "statement");
     expect(root).toHaveAttribute("data-budget-board-color-scheme", "light");
     expect(root?.style.getPropertyValue("--bbui-input-background")).toBe(
-      "var(--bb-color-surface-input, #f2f3f1)",
+      "var(--bb-color-surface-input, #f1e7db)",
     );
   });
 
@@ -60,7 +60,7 @@ describe("FileInput", () => {
 
     expect(root).toHaveAttribute("data-budget-board-color-scheme", "dark");
     expect(root?.style.getPropertyValue("--bbui-input-background")).toBe(
-      "var(--bb-color-surface-input, #1c1e21)",
+      "var(--bb-color-surface-input, #2d241f)",
     );
 
     await user.upload(nativeInput!, file);

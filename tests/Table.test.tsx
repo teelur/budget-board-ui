@@ -42,19 +42,19 @@ describe("Table", () => {
 
     expect(table).toHaveClass(classes.table);
     expect(table.style.getPropertyValue("--bbui-table-surface")).toBe(
-      "var(--bb-color-surface, #ffffff)",
+      "var(--bb-color-surface, #f8f1e8)",
     );
     expect(table.style.getPropertyValue("--table-border-color")).toBe(
-      "var(--bb-color-border-subtle, #d8d5ce)",
+      "var(--bb-color-border-subtle, #d6c6b4)",
     );
     expect(table.style.getPropertyValue("--table-striped-color")).toBe(
-      "var(--bb-color-surface-sunken, #ebe8df)",
+      "var(--bb-color-surface-sunken, #e0d1c0)",
     );
     expect(
       table.style.getPropertyValue("--table-highlight-on-hover-color"),
-    ).toBe("var(--bb-color-surface-hover, #d8d5ce)");
+    ).toBe("var(--bb-color-surface-hover, #e6d9c9)");
     expect(table.style.getPropertyValue("--bbui-table-text")).toBe(
-      "var(--bb-color-text-primary, #3a3834)",
+      "var(--bb-color-text-primary, #242321)",
     );
     expect(table.style.getPropertyValue("--bbui-table-heading")).toBe(
       "var(--bb-color-text-heading, #242321)",
@@ -91,19 +91,19 @@ describe("Table", () => {
     const table = screen.getByTestId("dark-table");
 
     expect(table.style.getPropertyValue("--bbui-table-surface")).toBe(
-      "var(--bb-color-surface, #191b1f)",
+      "var(--bb-color-surface, #382b25)",
     );
     expect(table.style.getPropertyValue("--table-border-color")).toBe(
-      "var(--bb-color-border-subtle, #3a3d42)",
+      "var(--bb-color-border-subtle, #514038)",
     );
     expect(table.style.getPropertyValue("--table-striped-color")).toBe(
-      "var(--bb-color-surface-sunken, #0d0f12)",
+      "var(--bb-color-surface-sunken, #2b211d)",
     );
     expect(
       table.style.getPropertyValue("--table-highlight-on-hover-color"),
-    ).toBe("var(--bb-color-surface-hover, #34373a)");
+    ).toBe("var(--bb-color-surface-hover, #49372f)");
     expect(table.style.getPropertyValue("--bbui-table-text")).toBe(
-      "var(--bb-color-text-primary, #d8d5ce)",
+      "var(--bb-color-text-primary, #f2f0eb)",
     );
   });
 

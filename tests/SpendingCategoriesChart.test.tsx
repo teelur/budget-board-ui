@@ -621,10 +621,10 @@ describe("SpendingCategoriesChart", () => {
     );
 
     expect(fills[0]).toBe(
-      "color-mix(in srgb, #ffe066 100%, #8e8a83)",
+      "color-mix(in srgb, #ffe066 100%, #c9c1b6)",
     );
     expect(fills[1]).toBe(
-      "color-mix(in srgb, #ffe066 85%, #8e8a83)",
+      "color-mix(in srgb, #ffe066 85%, #c9c1b6)",
     );
   });
 

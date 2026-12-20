@@ -56,7 +56,7 @@ describe("CategorySelect", () => {
     ).toBeInTheDocument();
     expectInlineStyles(document.querySelector(`.${comboboxClasses.dropdown}`), {
       "--bbui-combobox-secondary-foreground":
-        "var(--bb-color-text-secondary, #68645d)",
+        "var(--bb-color-text-secondary, #4f4a43)",
     });
 
     await user.type(screen.getByPlaceholderText("Search categories"), "util");
@@ -141,7 +141,7 @@ describe("CategorySelect", () => {
 
     const trigger = screen.getByRole("button", { name: "Category" });
     expectInlineStyles(trigger.closest(`.${inputStylesClasses.root}`), {
-      "--bbui-input-background": "var(--bb-color-surface-input, #f2f3f1)",
+      "--bbui-input-background": "var(--bb-color-surface-input, #f1e7db)",
     });
 
     await user.click(trigger);
@@ -241,9 +241,9 @@ describe("CategorySelect", () => {
     await screen.findByRole("option", { hidden: true, name: "Food" });
 
     expectInlineStyles(document.querySelector(`.${comboboxClasses.dropdown}`), {
-      "--bbui-combobox-background": "var(--bb-color-surface-elevated, #2A2D33)",
+      "--bbui-combobox-background": "var(--bb-color-surface-elevated, #46362f)",
       "--bbui-combobox-secondary-foreground":
-        "var(--bb-color-text-secondary, #aaa69e)",
+        "var(--bb-color-text-secondary, #cec7bc)",
     });
     expect(screen.getByPlaceholderText("Search categories")).toHaveClass(
       categoryClasses.searchInput,

@@ -1,8 +1,8 @@
 .surface,
 .playgroundSurface {
-  border: 1px solid var(--bb-color-border-subtle, #d8d5ce);
+  border: 1px solid var(--bb-color-border-subtle, #d6c6b4);
   border-radius: var(--mantine-radius-sm);
-  background: var(--bb-color-surface, #ffffff);
+  background: var(--bb-color-surface, #f8f1e8);
   padding: 1.25rem;
 }
 

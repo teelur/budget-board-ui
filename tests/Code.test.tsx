@@ -14,13 +14,13 @@ describe("Code", () => {
     expect(code.tagName).toBe("CODE");
     expect(code).toHaveClass(classes.root);
     expect(code.style.getPropertyValue("--bbui-code-background")).toBe(
-      "var(--bb-color-surface-sunken, #ebe8df)",
+      "var(--bb-color-surface-sunken, #e0d1c0)",
     );
     expect(code.style.getPropertyValue("--bbui-code-border")).toBe(
-      "var(--bb-color-border-subtle, #d8d5ce)",
+      "var(--bb-color-border-subtle, #d6c6b4)",
     );
     expect(code.style.getPropertyValue("--bbui-code-foreground")).toBe(
-      "var(--bb-color-text-primary, #3a3834)",
+      "var(--bb-color-text-primary, #242321)",
     );
     expect(code.style.getPropertyValue("--bbui-code-font")).toBe(
       'var(--bb-font-code, "IBM Plex Mono", monospace)',
@@ -71,13 +71,13 @@ describe("Code", () => {
     const code = screen.getByTestId("dark-code");
 
     expect(code.style.getPropertyValue("--bbui-code-background")).toBe(
-      "var(--bb-color-surface-sunken, #0d0f12)",
+      "var(--bb-color-surface-sunken, #2b211d)",
     );
     expect(code.style.getPropertyValue("--bbui-code-border")).toBe(
-      "var(--bb-color-border-subtle, #3a3d42)",
+      "var(--bb-color-border-subtle, #514038)",
     );
     expect(code.style.getPropertyValue("--bbui-code-foreground")).toBe(
-      "var(--bb-color-text-primary, #d8d5ce)",
+      "var(--bb-color-text-primary, #f2f0eb)",
     );
   });
 });

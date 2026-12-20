@@ -94,7 +94,7 @@ describe("Button", () => {
       "var(--budget-board-button-contrast-background, var(--bb-color-contrast, #242321))",
     );
     expect(button.style.getPropertyValue("--bbui-button-color")).toBe(
-      "var(--budget-board-button-contrast-color, var(--bb-color-contrast-content, #fffaf2))",
+      "var(--budget-board-button-contrast-color, var(--bb-color-contrast-content, #f8f1e8))",
     );
   });
 
@@ -111,7 +111,7 @@ describe("Button", () => {
       "var(--budget-board-button-contrast-background, var(--bb-color-contrast, #f2f0eb))",
     );
     expect(button.style.getPropertyValue("--bbui-button-color")).toBe(
-      "var(--budget-board-button-contrast-color, var(--bb-color-contrast-content, #242321))",
+      "var(--budget-board-button-contrast-color, var(--bb-color-contrast-content, #211a17))",
     );
   });
 
@@ -212,7 +212,7 @@ describe("Button", () => {
       screen
         .getByRole("button", { name: "Warning ghost" })
         .style.getPropertyValue("--bbui-button-hover-border"),
-    ).toBe("var(--bb-color-border-strong, #aaa69e)");
+    ).toBe("var(--bb-color-border-strong, #a99681)");
   });
 
   it("resolves dark semantic palette roles", () => {
@@ -272,13 +272,13 @@ describe("Button", () => {
       screen
         .getByRole("button", { name: "Selected" })
         .style.getPropertyValue("--bbui-button-selected"),
-    ).toBe("var(--bb-color-selection, #284c3d)");
+    ).toBe("var(--bb-color-selection, #315345)");
     expect(
       screen
         .getByRole("button", { name: "Selected" })
         .style.getPropertyValue("--bbui-button-hover"),
     ).toBe(
-      "var(--budget-board-button-primary-ghost-hover, var(--bb-color-surface-hover, #34373a))",
+      "var(--budget-board-button-primary-ghost-hover, var(--bb-color-surface-hover, #49372f))",
     );
   });
 
