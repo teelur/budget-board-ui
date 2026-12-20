@@ -95,7 +95,7 @@ describe("AppShell", () => {
         .getByTestId("app-shell")
         .style.getPropertyValue("--bbui-app-shell-header"),
     ).toBe(
-      "var(--bb-color-app-shell-header, var(--bb-color-surface-sunken, #25201a))",
+      "var(--bb-color-app-shell-header, var(--bb-color-surface-sunken, #24211d))",
     );
     expect(
       screen

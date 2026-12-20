@@ -84,9 +84,9 @@ describe("Menu", () => {
 
     expect(
       dropdown.style.getPropertyValue("--bbui-menu-background"),
-    ).toBe("var(--bb-color-surface-elevated, #46362f)");
+    ).toBe("var(--bb-color-surface-elevated, #302b25)");
     expect(dropdown.style.getPropertyValue("--bbui-menu-hover")).toBe(
-      "var(--bb-color-surface-hover, #49372f)",
+      "var(--bb-color-surface-hover, #35312b)",
     );
     expect(dropdown.style.getPropertyValue("--bbui-menu-text")).toBe(
       "var(--bb-color-text-primary, #f2f0eb)",

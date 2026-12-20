@@ -129,7 +129,7 @@ describe("budgetBoardColors", () => {
 
   it("uses the package elevated surface colors in both modes", () => {
     expect(budgetBoardColors.light.surfaceElevated).toBe("#fff9f1");
-    expect(budgetBoardColors.dark.surfaceElevated).toBe("#46362f");
+    expect(budgetBoardColors.dark.surfaceElevated).toBe("#302b25");
   });
 
   it("uses the bundled variable font families", () => {
@@ -169,7 +169,7 @@ describe("budgetBoardColors", () => {
     expect(budgetBoardColors.dark.neutralContent).toBe("#f2f0eb");
     expect(budgetBoardColors.dark.buttonHoverBorder).toBe("#9dccb3");
     expect(budgetBoardColors.dark.focusRing).toBe("#9dccb3");
-    expect(budgetBoardColors.dark.surfaceHover).toBe("#49372f");
+    expect(budgetBoardColors.dark.surfaceHover).toBe("#35312b");
     expect(budgetBoardColors.dark.selection).toBe("#315345");
     expect(budgetBoardColors.dark.info).toBe("#74c0fc");
     expect(budgetBoardColors.dark.infoContent).toBe("#0b3d70");
@@ -321,7 +321,10 @@ describe("budgetBoardColors", () => {
       "color-mix(in srgb, #242321 18%, transparent)",
     );
     expect(budgetBoardColors.dark.page).toBe("#1a1612");
-    expect(budgetBoardColors.dark.surface).toBe("#25201a");
+    expect(budgetBoardColors.dark.surface).toBe("#24211d");
+    expect(budgetBoardColors.dark.surfaceSunken).toBe("#211d18");
+    expect(budgetBoardColors.dark.surfaceInput).toBe("#29251f");
+    expect(budgetBoardColors.dark.surfaceOverlay).toBe("#302b25");
     expect(budgetBoardColors.dark.textPrimary).toBe("#f2f0eb");
     expect(budgetBoardColors.dark.textMetadata).toBe("#c9c1b6");
     expect(budgetBoardColors.dark.textMuted).toBe("#c5bdb2");
@@ -333,7 +336,7 @@ describe("budgetBoardColors", () => {
     expect(budgetBoardColors.dark.selection).toBe("#315345");
     expect(budgetBoardColors.dark.focusRing).toBe("#9dccb3");
     expect(budgetBoardColors.dark.navigationFocusRing).toBe("#9dccb3");
-    expect(budgetBoardColors.dark.appShellHeader).toBe("#25201a");
+    expect(budgetBoardColors.dark.appShellHeader).toBe("#24211d");
     expect(budgetBoardColors.dark.textHeading).toBe("#f2f0eb");
     expect(budgetBoardColors.dark.contrast).toBe("#f2f0eb");
     expect(budgetBoardColors.dark.contrastContent).toBe("#1a1612");

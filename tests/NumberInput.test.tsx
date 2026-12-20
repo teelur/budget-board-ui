@@ -184,7 +184,7 @@ describe("NumberInput", () => {
     expect(darkRoot).toHaveAttribute("data-budget-board-color-scheme", "dark");
     expect(screen.getByTestId("dark-amount")).toHaveClass(classes.input);
     expect(darkRoot?.style.getPropertyValue("--bbui-input-background")).toBe(
-      "var(--bb-color-surface-input, #2d241f)",
+      "var(--bb-color-surface-input, #29251f)",
     );
   });
 });

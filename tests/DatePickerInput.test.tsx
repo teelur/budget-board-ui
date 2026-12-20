@@ -144,7 +144,7 @@ describe("DatePickerInput", () => {
       "consumer-picker-dropdown",
     );
     expect(dropdown.style.getPropertyValue("--bbui-calendar-background")).toBe(
-      "var(--bb-color-surface-elevated, #46362f)",
+      "var(--bb-color-surface-elevated, #302b25)",
     );
     expect(
       dropdown.style.getPropertyValue("--bbui-calendar-selection-foreground"),
@@ -182,7 +182,7 @@ describe("DatePickerInput", () => {
     );
     expect(
       modalContent.style.getPropertyValue("--bbui-calendar-background"),
-    ).toBe("var(--bb-color-surface-elevated, #46362f)");
+    ).toBe("var(--bb-color-surface-elevated, #302b25)");
     expect(modalContent.style.borderColor).toBe("red");
   });
 

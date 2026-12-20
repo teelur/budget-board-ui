@@ -101,8 +101,8 @@ describe("Autocomplete", () => {
     expect(dropdown?.getAttribute("style")).toContain("border-color: red");
     expect(dropdown?.getAttribute("style")).toContain("border-width: 3px");
     expectInlineStyles(dropdown, {
-      "--bbui-combobox-background": "var(--bb-color-surface-elevated, #46362f)",
-      "--bbui-combobox-hover": "var(--bb-color-surface-hover, #49372f)",
+      "--bbui-combobox-background": "var(--bb-color-surface-elevated, #302b25)",
+      "--bbui-combobox-hover": "var(--bb-color-surface-hover, #35312b)",
       "--bbui-combobox-selected": "var(--bb-color-selection, #315345)",
     });
     expect(option).toHaveClass(classes.option, "consumer-option");

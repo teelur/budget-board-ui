@@ -111,12 +111,12 @@ describe("Checkbox", () => {
       "--checkbox-color": "var(--bb-color-primary, #9dccb3)",
       "--checkbox-icon-color": "var(--bb-color-primary-content, #1c3b2f)",
       "--bbui-checkbox-surface-input":
-        "var(--bb-color-surface-input, #2d241f)",
+        "var(--bb-color-surface-input, #29251f)",
       "--bbui-checkbox-border-subtle":
         "var(--bb-color-border-subtle, #514038)",
       "--bbui-checkbox-focus-ring":       "var(--bb-color-focus-ring, #9dccb3)",
       "--bbui-checkbox-surface-sunken":
-        "var(--bb-color-surface-sunken, #2b211d)",
+        "var(--bb-color-surface-sunken, #211d18)",
       "--bbui-checkbox-text-primary":
         "var(--bb-color-text-primary, #f2f0eb)",
       "--bbui-checkbox-text-secondary":

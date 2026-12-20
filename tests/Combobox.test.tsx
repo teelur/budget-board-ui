@@ -104,7 +104,7 @@ describe("Combobox", () => {
     );
     expect(
       dropdown?.style.getPropertyValue("--bbui-combobox-background"),
-    ).toBe("var(--bb-color-surface-elevated, #46362f)");
+    ).toBe("var(--bb-color-surface-elevated, #302b25)");
     expect(dropdown?.style.getPropertyValue("--bbui-combobox-selected")).toBe(
       "var(--bb-color-selection, #315345)",
     );

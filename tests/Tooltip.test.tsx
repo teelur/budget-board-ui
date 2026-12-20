@@ -56,7 +56,7 @@ describe("Tooltip", () => {
 
     expect(
       tooltip.style.getPropertyValue("--bbui-tooltip-background"),
-    ).toBe("var(--bb-color-surface-overlay, #46362f)");
+    ).toBe("var(--bb-color-surface-overlay, #302b25)");
     expect(tooltip.style.getPropertyValue("--bbui-tooltip-border")).toBe(
       "var(--bb-color-border-subtle, #514038)",
     );

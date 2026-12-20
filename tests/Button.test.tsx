@@ -278,7 +278,7 @@ describe("Button", () => {
         .getByRole("button", { name: "Selected" })
         .style.getPropertyValue("--bbui-button-hover"),
     ).toBe(
-      "var(--budget-board-button-primary-ghost-hover, var(--bb-color-surface-hover, #49372f))",
+      "var(--budget-board-button-primary-ghost-hover, var(--bb-color-surface-hover, #35312b))",
     );
   });
 
