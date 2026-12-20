@@ -111,7 +111,7 @@ describe("Button", () => {
       "var(--budget-board-button-contrast-background, var(--bb-color-contrast, #f2f0eb))",
     );
     expect(button.style.getPropertyValue("--bbui-button-color")).toBe(
-      "var(--budget-board-button-contrast-color, var(--bb-color-contrast-content, #211a17))",
+      "var(--budget-board-button-contrast-color, var(--bb-color-contrast-content, #221f1a))",
     );
   });
 

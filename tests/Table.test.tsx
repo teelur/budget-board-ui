@@ -91,7 +91,7 @@ describe("Table", () => {
     const table = screen.getByTestId("dark-table");
 
     expect(table.style.getPropertyValue("--bbui-table-surface")).toBe(
-      "var(--bb-color-surface, #382b25)",
+      "var(--bb-color-surface, #302a24)",
     );
     expect(table.style.getPropertyValue("--table-border-color")).toBe(
       "var(--bb-color-border-subtle, #514038)",
