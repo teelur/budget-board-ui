@@ -70,7 +70,7 @@ const darkColors = [
     token: "--bb-color-page",
     value: budgetBoardColors.dark.page.toUpperCase(),
     description:
-      "The main dark-mode background in a quiet sanded-walnut brown.",
+      "The main dark-mode background in a deep, muted walnut brown.",
     className: "color-dark-canvas",
   },
   {
@@ -78,7 +78,7 @@ const darkColors = [
     token: "--bb-color-surface",
     value: budgetBoardColors.dark.surface.toUpperCase(),
     description:
-      "The sanded-walnut surface for dark-mode cards and content panels.",
+      "The deep walnut surface for dark-mode cards and content panels.",
     className: "color-dark-surface",
   },
   {
@@ -110,7 +110,7 @@ const darkColors = [
     token: "--bb-color-app-shell-header",
     value: budgetBoardColors.dark.appShellHeader.toUpperCase(),
     description:
-      "The sanded-walnut header surface used by the application shell.",
+      "The deep walnut header surface used by the application shell.",
     className: "color-dark-app-shell-header",
   },
 ] as const;
