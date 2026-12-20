@@ -33,10 +33,10 @@ describe("PasswordInput", () => {
     expect(input).toHaveValue("correct-horse");
     expect(root).toHaveAttribute("data-budget-board-color-scheme", "light");
     expect(root?.style.getPropertyValue("--bbui-input-background")).toBe(
-      "var(--bb-color-surface-input, #f2f3f1)",
+      "var(--bb-color-surface-input, #f1e7db)",
     );
     expect(root?.style.getPropertyValue("--bbui-input-placeholder")).toBe(
-      "var(--bb-color-text-muted, #969087)",
+      "var(--bb-color-text-muted, #5e574f)",
     );
     expect(input.parentElement).toHaveClass(classes.input);
     expect(input).toHaveClass(componentClasses.innerInput);
@@ -165,7 +165,7 @@ describe("PasswordInput", () => {
   it("uses the same explicit fill on page and card surfaces", () => {
     render(
       <>
-        <div style={{ backgroundColor: "#f7f6f2" }}>
+        <div style={{ backgroundColor: "#e8dac9" }}>
           <PasswordInput
             aria-label="Page password"
             data-testid="page-password"
@@ -186,10 +186,10 @@ describe("PasswordInput", () => {
     const cardRoot = cardInput.parentElement?.parentElement?.parentElement;
 
     expect(pageRoot?.style.getPropertyValue("--bbui-input-background")).toBe(
-      "var(--bb-color-surface-input, #f2f3f1)",
+      "var(--bb-color-surface-input, #f1e7db)",
     );
     expect(cardRoot?.style.getPropertyValue("--bbui-input-background")).toBe(
-      "var(--bb-color-surface-input, #f2f3f1)",
+      "var(--bb-color-surface-input, #f1e7db)",
     );
   });
 
@@ -205,10 +205,10 @@ describe("PasswordInput", () => {
 
     expect(root).toHaveAttribute("data-budget-board-color-scheme", "dark");
     expect(root?.style.getPropertyValue("--bbui-input-background")).toBe(
-      "var(--bb-color-surface-input, #1c1e21)",
+      "var(--bb-color-surface-input, #2d241f)",
     );
     expect(root?.style.getPropertyValue("--bbui-input-placeholder")).toBe(
-      "var(--bb-color-text-muted, #716f6b)",
+      "var(--bb-color-text-muted, #c5bdb2)",
     );
   });
 });

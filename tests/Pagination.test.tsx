@@ -170,7 +170,7 @@ describe("Pagination", () => {
       "var(--bb-color-primary, #2f5d4a)",
     );
     expect(lightRoot.style.getPropertyValue("--bbui-pagination-hover")).toBe(
-      "var(--bb-color-surface-hover, #d8d5ce)",
+      "var(--bb-color-surface-hover, #e6d9c9)",
     );
 
     rerender(
@@ -184,7 +184,7 @@ describe("Pagination", () => {
       "var(--bb-color-primary, #9dccb3)",
     );
     expect(darkRoot.style.getPropertyValue("--bbui-pagination-hover")).toBe(
-      "var(--bb-color-surface-hover, #34373a)",
+      "var(--bb-color-surface-hover, #49372f)",
     );
   });
 

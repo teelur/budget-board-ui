@@ -176,7 +176,7 @@ describe("MultiSelect", () => {
 
     const input = screen.getByRole("combobox", { name: "Accounts" });
     expectInlineStyles(input.closest(`.${inputStylesClasses.root}`), {
-      "--bbui-input-background": "var(--bb-color-surface-input, #f2f3f1)",
+      "--bbui-input-background": "var(--bb-color-surface-input, #f1e7db)",
     });
 
     await user.click(input);
@@ -241,7 +241,7 @@ describe("MultiSelect", () => {
       document.querySelector(".mantine-MultiSelect-dropdown"),
       {
         "--bbui-combobox-background":
-          "var(--bb-color-surface-elevated, #2A2D33)",
+          "var(--bb-color-surface-elevated, #46362f)",
       },
     );
   });

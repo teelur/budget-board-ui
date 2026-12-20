@@ -27,12 +27,12 @@ describe("Popover", () => {
     expect(dropdown).toHaveClass(classes.dropdown);
     expect(
       dropdown.style.getPropertyValue("--bbui-popover-background"),
-    ).toBe("var(--bb-color-page, #f7f6f2)");
+    ).toBe("var(--bb-color-page, #e8dac9)");
     expect(dropdown.style.getPropertyValue("--bbui-popover-border")).toBe(
-      "var(--bb-color-border-subtle, #d8d5ce)",
+      "var(--bb-color-border-subtle, #d6c6b4)",
     );
     expect(dropdown.style.getPropertyValue("--bbui-popover-text")).toBe(
-      "var(--bb-color-text-primary, #3a3834)",
+      "var(--bb-color-text-primary, #242321)",
     );
     expect(dropdown.style.getPropertyValue("--bbui-popover-font")).toBe(
       'var(--bb-font-body, "IBM Plex Sans Variable", sans-serif)',
@@ -60,12 +60,12 @@ describe("Popover", () => {
 
     expect(
       dropdown.style.getPropertyValue("--bbui-popover-background"),
-    ).toBe("var(--bb-color-page, #111214)");
+    ).toBe("var(--bb-color-page, #211a17)");
     expect(dropdown.style.getPropertyValue("--bbui-popover-border")).toBe(
-      "var(--bb-color-border-subtle, #3a3d42)",
+      "var(--bb-color-border-subtle, #514038)",
     );
     expect(dropdown.style.getPropertyValue("--bbui-popover-text")).toBe(
-      "var(--bb-color-text-primary, #d8d5ce)",
+      "var(--bb-color-text-primary, #f2f0eb)",
     );
   });
 
@@ -100,7 +100,7 @@ describe("Popover", () => {
     expect(dropdown.style.opacity).toBe("0.8");
     expect(
       dropdown.style.getPropertyValue("--bbui-popover-background"),
-    ).toBe("var(--bb-color-page, #f7f6f2)");
+    ).toBe("var(--bb-color-page, #e8dac9)");
   });
 
   it("forwards Mantine open and close behavior", async () => {

@@ -31,10 +31,10 @@ describe("Divider", () => {
     expect(divider).toHaveAttribute("data-testid", "divider");
     expect(screen.getByText("or")).toBeInTheDocument();
     expect(divider.style.getPropertyValue("--bbui-divider-border")).toBe(
-      "var(--bb-color-border-subtle, #d8d5ce)",
+      "var(--bb-color-border-subtle, #d6c6b4)",
     );
     expect(divider.style.getPropertyValue("--bbui-divider-text")).toBe(
-      "var(--bb-color-text-secondary, #68645d)",
+      "var(--bb-color-text-secondary, #4f4a43)",
     );
     expect(dividerStyles).toContain("background-color: transparent;");
   });
@@ -49,10 +49,10 @@ describe("Divider", () => {
     const divider = screen.getByTestId("dark-divider");
 
     expect(divider.style.getPropertyValue("--bbui-divider-border")).toBe(
-      "var(--bb-color-border-subtle, #3a3d42)",
+      "var(--bb-color-border-subtle, #514038)",
     );
     expect(divider.style.getPropertyValue("--bbui-divider-text")).toBe(
-      "var(--bb-color-text-secondary, #aaa69e)",
+      "var(--bb-color-text-secondary, #cec7bc)",
     );
   });
 

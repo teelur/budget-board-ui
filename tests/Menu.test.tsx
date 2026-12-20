@@ -46,9 +46,9 @@ describe("Menu", () => {
     );
     expect(
       dropdown.style.getPropertyValue("--bbui-menu-background"),
-    ).toBe("var(--bb-color-surface-elevated, #F6F6F3)");
+    ).toBe("var(--bb-color-surface-elevated, #fff9f1)");
     expect(dropdown.style.getPropertyValue("--bbui-menu-border")).toBe(
-      "var(--bb-color-border-subtle, #d8d5ce)",
+      "var(--bb-color-border-subtle, #d6c6b4)",
     );
     expect(dropdown.style.getPropertyValue("--bbui-menu-font")).toBe(
       'var(--bb-font-body, "IBM Plex Sans Variable", sans-serif)',
@@ -84,12 +84,12 @@ describe("Menu", () => {
 
     expect(
       dropdown.style.getPropertyValue("--bbui-menu-background"),
-    ).toBe("var(--bb-color-surface-elevated, #2A2D33)");
+    ).toBe("var(--bb-color-surface-elevated, #46362f)");
     expect(dropdown.style.getPropertyValue("--bbui-menu-hover")).toBe(
-      "var(--bb-color-surface-hover, #34373a)",
+      "var(--bb-color-surface-hover, #49372f)",
     );
     expect(dropdown.style.getPropertyValue("--bbui-menu-text")).toBe(
-      "var(--bb-color-text-primary, #d8d5ce)",
+      "var(--bb-color-text-primary, #f2f0eb)",
     );
   });
 
@@ -133,7 +133,7 @@ describe("Menu", () => {
     expect(item).toHaveClass(classes.item, "consumer-item");
     expect(
       dropdown.style.getPropertyValue("--bbui-menu-background"),
-    ).toBe("var(--bb-color-surface-elevated, #F6F6F3)");
+    ).toBe("var(--bb-color-surface-elevated, #fff9f1)");
   });
 
   it("preserves Mantine open and item-click behavior", async () => {

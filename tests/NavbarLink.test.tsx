@@ -90,13 +90,13 @@ describe("NavbarLink", () => {
     const link = screen.getByTestId("chart-selection");
 
     expect(link.style.getPropertyValue("--bbui-navbar-link-text")).toBe(
-      "var(--bb-color-text-primary, #3a3834)",
+      "var(--bb-color-text-primary, #242321)",
     );
     expect(link.style.getPropertyValue("--bbui-navbar-link-primary")).toBe(
-      "var(--bb-color-text-primary, #3a3834)",
+      "var(--bb-color-text-primary, #242321)",
     );
     expect(link.style.getPropertyValue("--bbui-navbar-link-hover")).toBe(
-      "var(--bb-color-surface-hover, #d8d5ce)",
+      "var(--bb-color-surface-hover, #e6d9c9)",
     );
     expect(link.style.getPropertyValue("--bbui-navbar-link-active")).toBe(
       "var(--bb-color-selection, #dcece2)",
@@ -307,17 +307,17 @@ describe("NavbarLink", () => {
       screen
         .getByRole("button", { name: "Accounts" })
         .style.getPropertyValue("--bbui-navbar-link-text"),
-    ).toBe("var(--bb-color-navigation-text-primary, #d8d5ce)");
+    ).toBe("var(--bb-color-navigation-text-primary, #e7e1d8)");
     expect(
       screen
         .getByRole("button", { name: "Accounts" })
         .style.getPropertyValue("--bbui-navbar-link-active"),
-    ).toBe("var(--bb-color-navigation-selection, #284c3d)");
+    ).toBe("var(--bb-color-navigation-selection, #315345)");
     expect(
       screen
         .getByRole("button", { name: "Accounts" })
         .style.getPropertyValue("--bbui-navbar-link-hover"),
-    ).toBe("var(--bb-color-navigation-surface-hover, #34373a)");
+    ).toBe("var(--bb-color-navigation-surface-hover, #254136)");
   });
 
   it("resolves page-surface colors in selection mode in dark mode", () => {
@@ -334,10 +334,10 @@ describe("NavbarLink", () => {
     const link = screen.getByRole("button", { name: "Spending" });
 
     expect(link.style.getPropertyValue("--bbui-navbar-link-text")).toBe(
-      "var(--bb-color-text-primary, #d8d5ce)",
+      "var(--bb-color-text-primary, #f2f0eb)",
     );
     expect(link.style.getPropertyValue("--bbui-navbar-link-active")).toBe(
-      "var(--bb-color-selection, #284c3d)",
+      "var(--bb-color-selection, #315345)",
     );
     expect(link.style.getPropertyValue("--bbui-navbar-link-focus")).toBe(
       "var(--bb-color-focus-ring, #9dccb3)",

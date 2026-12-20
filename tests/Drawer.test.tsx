@@ -35,16 +35,16 @@ describe("Drawer", () => {
       dialog.closest(".mantine-Drawer-root")?.style.padding,
     ).toBe("");
     expect(dialog.style.getPropertyValue("--bbui-drawer-background")).toBe(
-      "var(--bb-color-page, #f7f6f2)",
+      "var(--bb-color-page, #e8dac9)",
     );
     expect(dialog.style.getPropertyValue("--bbui-drawer-border")).toBe(
-      "var(--bb-color-border-subtle, #d8d5ce)",
+      "var(--bb-color-border-subtle, #d6c6b4)",
     );
     expect(dialog.style.getPropertyValue("--bbui-drawer-title")).toBe(
       "var(--bb-color-text-heading, #242321)",
     );
     expect(dialog.style.getPropertyValue("--bbui-drawer-body")).toBe(
-      "var(--bb-color-text-primary, #3a3834)",
+      "var(--bb-color-text-primary, #242321)",
     );
     expect(title).toHaveAttribute("data-budget-board-text-role", "heading");
     expect(title.tagName).toBe("SPAN");
@@ -70,7 +70,7 @@ describe("Drawer", () => {
     const dialog = screen.getByRole("dialog", { name: "Dark drawer" });
 
     expect(dialog.style.getPropertyValue("--bbui-drawer-background")).toBe(
-      "var(--bb-color-page, #111214)",
+      "var(--bb-color-page, #211a17)",
     );
     expect(dialog.style.getPropertyValue("--bbui-drawer-title")).toBe(
       "var(--bb-color-text-heading, #f2f0eb)",
@@ -135,7 +135,7 @@ describe("Drawer", () => {
       screen
         .getByRole("dialog", { name: "Callback drawer" })
         .style.getPropertyValue("--bbui-drawer-background"),
-    ).toBe("var(--bb-color-page, #f7f6f2)");
+    ).toBe("var(--bb-color-page, #e8dac9)");
   });
 
   it("forwards Mantine close behavior", async () => {

@@ -55,9 +55,9 @@ describe("TagsInput", () => {
       .closest(`.${tagsInputClasses.pill}`);
 
     expectInlineStyles(root, {
-      "--bbui-input-background": "var(--bb-color-surface-input, #f2f3f1)",
+      "--bbui-input-background": "var(--bb-color-surface-input, #f1e7db)",
       "--bbui-tags-pill-background":
-        "var(--bb-color-surface-elevated, #F6F6F3)",
+        "var(--bb-color-surface-elevated, #fff9f1)",
     });
     expect(root).toHaveClass(tagsInputClasses.root);
     expect(input).toHaveClass(tagsInputClasses.inputField);
@@ -76,8 +76,8 @@ describe("TagsInput", () => {
 
     expectInlineStyles(root, {
       "--bbui-tags-pill-background":
-        "var(--bb-color-surface-elevated, #2A2D33)",
-      "--bbui-tags-pill-border": "var(--bb-color-border-subtle, #3a3d42)",
+        "var(--bb-color-surface-elevated, #46362f)",
+      "--bbui-tags-pill-border": "var(--bb-color-border-subtle, #514038)",
     });
   });
 

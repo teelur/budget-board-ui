@@ -27,12 +27,12 @@ describe("Tooltip", () => {
     );
     expect(
       tooltip.style.getPropertyValue("--bbui-tooltip-background"),
-    ).toBe("var(--bb-color-surface-overlay, #fffaf2)");
+    ).toBe("var(--bb-color-surface-overlay, #fff9f1)");
     expect(tooltip.style.getPropertyValue("--bbui-tooltip-border")).toBe(
-      "var(--bb-color-border-subtle, #d8d5ce)",
+      "var(--bb-color-border-subtle, #d6c6b4)",
     );
     expect(tooltip.style.getPropertyValue("--bbui-tooltip-text")).toBe(
-      "var(--bb-color-text-primary, #3a3834)",
+      "var(--bb-color-text-primary, #242321)",
     );
     expect(tooltip.style.getPropertyValue("--bbui-tooltip-font")).toBe(
       'var(--bb-font-body, "IBM Plex Sans Variable", sans-serif)',
@@ -56,12 +56,12 @@ describe("Tooltip", () => {
 
     expect(
       tooltip.style.getPropertyValue("--bbui-tooltip-background"),
-    ).toBe("var(--bb-color-surface-overlay, #292c31)");
+    ).toBe("var(--bb-color-surface-overlay, #46362f)");
     expect(tooltip.style.getPropertyValue("--bbui-tooltip-border")).toBe(
-      "var(--bb-color-border-subtle, #3a3d42)",
+      "var(--bb-color-border-subtle, #514038)",
     );
     expect(tooltip.style.getPropertyValue("--bbui-tooltip-text")).toBe(
-      "var(--bb-color-text-primary, #d8d5ce)",
+      "var(--bb-color-text-primary, #f2f0eb)",
     );
   });
 
@@ -100,6 +100,6 @@ describe("Tooltip", () => {
     expect(tooltip.style.opacity).toBe("0.8");
     expect(
       tooltip.style.getPropertyValue("--bbui-tooltip-background"),
-    ).toBe("var(--bb-color-surface-overlay, #fffaf2)");
+    ).toBe("var(--bb-color-surface-overlay, #fff9f1)");
   });
 });

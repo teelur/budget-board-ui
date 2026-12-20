@@ -33,10 +33,10 @@ describe("Stepper", () => {
       "var(--bbui-stepper-border)",
     );
     expect(root.style.getPropertyValue("--bbui-stepper-border")).toBe(
-      "var(--bb-color-border-subtle, #d8d5ce)",
+      "var(--bb-color-border-subtle, #d6c6b4)",
     );
     expect(root.style.getPropertyValue("--bbui-stepper-text")).toBe(
-      "var(--bb-color-text-primary, #3a3834)",
+      "var(--bb-color-text-primary, #242321)",
     );
     expect(screen.getByRole("button", { name: /Account/ })).toHaveClass(
       classes.step,
@@ -69,10 +69,10 @@ describe("Stepper", () => {
       "var(--bbui-stepper-border)",
     );
     expect(root.style.getPropertyValue("--bbui-stepper-border")).toBe(
-      "var(--bb-color-border-subtle, #3a3d42)",
+      "var(--bb-color-border-subtle, #514038)",
     );
     expect(root.style.getPropertyValue("--bbui-stepper-text")).toBe(
-      "var(--bb-color-text-primary, #d8d5ce)",
+      "var(--bb-color-text-primary, #f2f0eb)",
     );
   });
 

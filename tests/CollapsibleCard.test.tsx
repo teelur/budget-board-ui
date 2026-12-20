@@ -121,7 +121,7 @@ describe("CollapsibleCard", () => {
       screen.getByTestId("light-card").style.getPropertyValue(
         "--bbui-card-surface",
       ),
-    ).toBe("var(--bb-color-surface-sunken, #ebe8df)");
+    ).toBe("var(--bb-color-surface-sunken, #e0d1c0)");
     expect(screen.getByTestId("dark-card")).toHaveClass(
       classes.root,
       "consumer-card",
@@ -133,7 +133,7 @@ describe("CollapsibleCard", () => {
       screen.getByTestId("dark-card").style.getPropertyValue(
         "--bbui-card-surface",
       ),
-    ).toBe("var(--bb-color-surface-sunken, #0d0f12)");
+    ).toBe("var(--bb-color-surface-sunken, #2b211d)");
   });
 
   it("supports the outline surface using the app page color", () => {
@@ -162,12 +162,12 @@ describe("CollapsibleCard", () => {
       screen.getByTestId("light-card").style.getPropertyValue(
         "--bbui-card-surface",
       ),
-    ).toBe("var(--bb-color-page, #f7f6f2)");
+    ).toBe("var(--bb-color-page, #e8dac9)");
     expect(
       screen.getByTestId("dark-card").style.getPropertyValue(
         "--bbui-card-surface",
       ),
-    ).toBe("var(--bb-color-page, #111214)");
+    ).toBe("var(--bb-color-page, #211a17)");
   });
 
   it("animates expansion and disables motion when requested by the user", () => {

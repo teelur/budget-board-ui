@@ -32,7 +32,7 @@ describe("Textarea", () => {
     expect(textarea).toHaveClass(classes.input);
     expect(root).toHaveAttribute("data-budget-board-color-scheme", "light");
     expect(root?.style.getPropertyValue("--bbui-input-background")).toBe(
-      "var(--bb-color-surface-input, #f2f3f1)",
+      "var(--bb-color-surface-input, #f1e7db)",
     );
   });
 
@@ -109,7 +109,7 @@ describe("Textarea", () => {
   it("uses the same explicit fill on page and card surfaces", () => {
     render(
       <>
-        <div style={{ backgroundColor: "#f7f6f2" }}>
+        <div style={{ backgroundColor: "#e8dac9" }}>
           <Textarea aria-label="Page note" data-testid="page-note" />
         </div>
         <div style={{ backgroundColor: "#fffcf7" }}>
@@ -124,10 +124,10 @@ describe("Textarea", () => {
     const cardRoot = cardTextarea.parentElement?.parentElement;
 
     expect(pageRoot?.style.getPropertyValue("--bbui-input-background")).toBe(
-      "var(--bb-color-surface-input, #f2f3f1)",
+      "var(--bb-color-surface-input, #f1e7db)",
     );
     expect(cardRoot?.style.getPropertyValue("--bbui-input-background")).toBe(
-      "var(--bb-color-surface-input, #f2f3f1)",
+      "var(--bb-color-surface-input, #f1e7db)",
     );
   });
 
@@ -143,7 +143,7 @@ describe("Textarea", () => {
 
     expect(root).toHaveAttribute("data-budget-board-color-scheme", "dark");
     expect(root?.style.getPropertyValue("--bbui-input-background")).toBe(
-      "var(--bb-color-surface-input, #1c1e21)",
+      "var(--bb-color-surface-input, #2d241f)",
     );
   });
 });

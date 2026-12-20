@@ -46,7 +46,7 @@ describe("SegmentedControl", () => {
       screen
         .getByRole("radiogroup")
         .style.getPropertyValue("--bbui-segmented-track-bg"),
-    ).toBe("var(--bb-color-surface-input, #f2f3f1)");
+    ).toBe("var(--bb-color-surface-input, #f1e7db)");
   });
   it("renders a radiogroup with one radio per item, defaulting to the first item", () => {
     render(<SegmentedControl aria-label="Period" data={data} />);
@@ -264,7 +264,7 @@ describe("SegmentedControl", () => {
       screen
         .getByRole("radiogroup")
         .style.getPropertyValue("--bbui-segmented-border"),
-    ).toBe("var(--bb-color-border-subtle, #3a3d42)");
+    ).toBe("var(--bb-color-border-subtle, #514038)");
     expect(
       screen
         .getByRole("radiogroup")

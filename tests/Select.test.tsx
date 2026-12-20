@@ -69,9 +69,9 @@ describe("Select", () => {
       "var(--bbui-combobox-background)",
     );
     expectInlineStyles(dropdown, {
-      "--bbui-combobox-background": "var(--bb-color-surface-elevated, #2A2D33)",
-      "--bbui-combobox-hover": "var(--bb-color-surface-hover, #34373a)",
-      "--bbui-combobox-selected": "var(--bb-color-selection, #284c3d)",
+      "--bbui-combobox-background": "var(--bb-color-surface-elevated, #46362f)",
+      "--bbui-combobox-hover": "var(--bb-color-surface-hover, #49372f)",
+      "--bbui-combobox-selected": "var(--bb-color-selection, #315345)",
     });
   });
 

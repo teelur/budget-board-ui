@@ -47,10 +47,10 @@ describe("DatePickerInput", () => {
     ).toHaveClass(classes.placeholder, "consumer-placeholder");
     expect(root).toHaveAttribute("data-budget-board-color-scheme", "light");
     expect(root?.style.getPropertyValue("--bbui-input-background")).toBe(
-      "var(--bb-color-surface-input, #f2f3f1)",
+      "var(--bb-color-surface-input, #f1e7db)",
     );
     expect(root?.style.getPropertyValue("--bbui-input-placeholder")).toBe(
-      "var(--bb-color-text-muted, #969087)",
+      "var(--bb-color-text-muted, #5e574f)",
     );
     const wrapper = screen.getByTestId("date-picker-wrapper");
     expect(root?.style.paddingLeft).toBe("2rem");
@@ -144,15 +144,15 @@ describe("DatePickerInput", () => {
       "consumer-picker-dropdown",
     );
     expect(dropdown.style.getPropertyValue("--bbui-calendar-background")).toBe(
-      "var(--bb-color-surface-elevated, #2A2D33)",
+      "var(--bb-color-surface-elevated, #46362f)",
     );
     expect(
       dropdown.style.getPropertyValue("--bbui-calendar-selection-foreground"),
-    ).toBe("var(--bb-color-text-primary, #d8d5ce)");
+    ).toBe("var(--bb-color-text-primary, #f2f0eb)");
     const trigger = screen.getByRole("button", { name: "Dark date picker" });
     const root = trigger.closest(`.${classes.root}`);
     expect(root?.style.getPropertyValue("--bbui-input-placeholder")).toBe(
-      "var(--bb-color-text-muted, #716f6b)",
+      "var(--bb-color-text-muted, #c5bdb2)",
     );
     expect(dropdown.style.borderColor).toBe("red");
   });
@@ -182,7 +182,7 @@ describe("DatePickerInput", () => {
     );
     expect(
       modalContent.style.getPropertyValue("--bbui-calendar-background"),
-    ).toBe("var(--bb-color-surface-elevated, #2A2D33)");
+    ).toBe("var(--bb-color-surface-elevated, #46362f)");
     expect(modalContent.style.borderColor).toBe("red");
   });
 

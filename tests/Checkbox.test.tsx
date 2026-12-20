@@ -20,16 +20,16 @@ describe("Checkbox", () => {
       "--checkbox-color": "var(--bb-color-primary, #2f5d4a)",
       "--checkbox-icon-color": "var(--bb-color-primary-content, #f4f1e8)",
       "--bbui-checkbox-surface-input":
-        "var(--bb-color-surface-input, #f2f3f1)",
+        "var(--bb-color-surface-input, #f1e7db)",
       "--bbui-checkbox-border-subtle":
-        "var(--bb-color-border-subtle, #d8d5ce)",
+        "var(--bb-color-border-subtle, #d6c6b4)",
       "--bbui-checkbox-focus-ring":       "var(--bb-color-focus-ring, #2f5d4a)",
       "--bbui-checkbox-surface-sunken":
-        "var(--bb-color-surface-sunken, #ebe8df)",
+        "var(--bb-color-surface-sunken, #e0d1c0)",
       "--bbui-checkbox-text-primary":
-        "var(--bb-color-text-primary, #3a3834)",
+        "var(--bb-color-text-primary, #242321)",
       "--bbui-checkbox-text-secondary":
-        "var(--bb-color-text-secondary, #68645d)",
+        "var(--bb-color-text-secondary, #4f4a43)",
       "--bbui-checkbox-error": "var(--bb-color-error, #c92a2a)",
     });
   });
@@ -111,16 +111,16 @@ describe("Checkbox", () => {
       "--checkbox-color": "var(--bb-color-primary, #9dccb3)",
       "--checkbox-icon-color": "var(--bb-color-primary-content, #1c3b2f)",
       "--bbui-checkbox-surface-input":
-        "var(--bb-color-surface-input, #1c1e21)",
+        "var(--bb-color-surface-input, #2d241f)",
       "--bbui-checkbox-border-subtle":
-        "var(--bb-color-border-subtle, #3a3d42)",
+        "var(--bb-color-border-subtle, #514038)",
       "--bbui-checkbox-focus-ring":       "var(--bb-color-focus-ring, #9dccb3)",
       "--bbui-checkbox-surface-sunken":
-        "var(--bb-color-surface-sunken, #0d0f12)",
+        "var(--bb-color-surface-sunken, #2b211d)",
       "--bbui-checkbox-text-primary":
-        "var(--bb-color-text-primary, #d8d5ce)",
+        "var(--bb-color-text-primary, #f2f0eb)",
       "--bbui-checkbox-text-secondary":
-        "var(--bb-color-text-secondary, #aaa69e)",
+        "var(--bb-color-text-secondary, #cec7bc)",
       "--bbui-checkbox-error": "var(--bb-color-error, #ff6b6b)",
     });
   });
