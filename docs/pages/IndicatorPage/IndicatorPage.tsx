@@ -56,7 +56,8 @@ export function IndicatorPage() {
         m="1em 0"
       >
         A themed Mantine indicator for counts, status markers, and other small
-        labels anchored to an element.
+        labels anchored to an element. Its foreground uses the matching BBUI
+        content color by default.
       </BodyText>
 
       <ComponentDemoSection
@@ -272,6 +273,13 @@ export function IndicatorPage() {
                     <code>boolean</code>
                   </td>
                   <td>false</td>
+                </tr>
+                <tr>
+                  <th>autoContrast</th>
+                  <td>
+                    <code>boolean</code>
+                  </td>
+                  <td>true</td>
                 </tr>
                 <tr>
                   <th>other Mantine Indicator props</th>

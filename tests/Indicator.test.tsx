@@ -33,6 +33,32 @@ describe("Indicator", () => {
     );
   });
 
+  it("uses semantic content colors for auto-contrast by default", () => {
+    const { rerender } = render(
+      <Indicator color="warning" data-testid="indicator">
+        Notifications
+      </Indicator>,
+    );
+
+    const indicator = screen.getByTestId("indicator");
+
+    expect(indicator.style.getPropertyValue("--indicator-text-color")).toBe(
+      `var(--bb-color-warning-content, ${budgetBoardColors.light.warningContent})`,
+    );
+
+    rerender(
+      <Indicator autoContrast={false} color="warning" data-testid="indicator">
+        Notifications
+      </Indicator>,
+    );
+
+    expect(
+      screen
+        .getByTestId("indicator")
+        .style.getPropertyValue("--indicator-text-color"),
+    ).toBe("");
+  });
+
   it("accepts every BBUI semantic color", () => {
     render(
       <>
