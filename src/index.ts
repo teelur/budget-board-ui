@@ -19,6 +19,13 @@ export {
 } from "./Alert/Alert";
 
 export {
+  Indicator,
+  indicatorColors,
+  type IndicatorColor,
+  type IndicatorProps,
+} from "./Indicator/Indicator";
+
+export {
   AppShell,
   AppShellAside,
   AppShellFooter,
