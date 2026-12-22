@@ -32,6 +32,7 @@ import { DividerPage } from "./pages/DividerPage/DividerPage";
 import { DrawerPage } from "./pages/DrawerPage/DrawerPage";
 import { FileInputPage } from "./pages/FileInputPage/FileInputPage";
 import { FlowsChartPage } from "./pages/FlowsChartPage/FlowsChartPage";
+import { IndicatorPage } from "./pages/IndicatorPage/IndicatorPage";
 import { MonthPickerInputPage } from "./pages/MonthPickerInputPage/MonthPickerInputPage";
 import { MonthToolcardsPage } from "./pages/MonthToolcardsPage/MonthToolcardsPage";
 import { ModalPage } from "./pages/ModalPage/ModalPage";
@@ -247,6 +248,7 @@ export function App() {
                   Feedback &amp; status
                 </a>
                 <a href="#alert">Alert</a>
+                <a href="#indicator">Indicator</a>
                 <a href="#loading-overlay">LoadingOverlay</a>
                 <a href="#notification">Notification</a>
                 <a href="#progress">Progress</a>
@@ -451,6 +453,7 @@ export function App() {
                   </HeadingText>
                 </div>
                 <AlertPage />
+                <IndicatorPage />
                 <LoadingOverlayPage />
                 <NotificationPage />
                 <ProgressPage />

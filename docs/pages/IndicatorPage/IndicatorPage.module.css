@@ -1,0 +1,78 @@
+.preview {
+  align-items: center;
+  background: var(--bb-color-surface);
+  border: 1px dashed var(--line);
+  display: flex;
+  gap: 2rem;
+  justify-content: center;
+  min-height: 7rem;
+  padding: 1.5rem;
+  width: 100%;
+}
+
+.colorList {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(7rem, 1fr));
+  width: 100%;
+}
+
+.colorItem {
+  align-items: center;
+  background: var(--bb-color-surface);
+  border: 1px solid var(--line);
+  display: flex;
+  gap: 0.8rem;
+  justify-content: space-between;
+  min-width: 0;
+  padding: 0.8rem;
+}
+
+.playground {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: minmax(0, 1fr) minmax(12rem, 0.8fr);
+  width: 100%;
+}
+
+.controls,
+.playgroundPreview {
+  background: var(--bb-color-surface-elevated);
+  border: 1px solid var(--line);
+  display: grid;
+  gap: 0.9rem;
+  padding: 1.25rem;
+}
+
+.field {
+  display: grid;
+  gap: 0.4rem;
+}
+
+.field > span,
+.playgroundPreview > span {
+  color: var(--muted);
+  font-family: var(--data);
+  font-size: 0.68rem;
+}
+
+.field input,
+.field select {
+  background: var(--bb-color-surface);
+  border: 1px solid var(--line);
+  border-radius: 0.15rem;
+  color: var(--ink);
+  min-width: 0;
+  padding: 0.65rem 0.7rem;
+}
+
+.playgroundPreview {
+  align-content: center;
+  justify-items: center;
+}
+
+@media (max-width: 700px) {
+  .playground {
+    grid-template-columns: 1fr;
+  }
+}
