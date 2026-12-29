@@ -80,7 +80,6 @@
 
   background: var(--bbui-flows-chart-tooltip-surface);
   border: 1px solid var(--bbui-flows-chart-tooltip-border);
-  border-inline-start: 3px solid var(--bbui-flows-chart-tooltip-accent);
   border-radius: var(--mantine-radius-md, 0.5rem);
   box-shadow: 0 0.25rem 0.75rem rgb(0 0 0 / 12%);
   display: grid;
