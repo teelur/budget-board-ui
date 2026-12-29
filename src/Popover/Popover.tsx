@@ -10,7 +10,6 @@ export type PopoverProps = MantinePopoverProps;
 
 function PopoverRoot({
   classNames,
-  radius,
   shadow,
   styles,
   ...props
@@ -33,7 +32,6 @@ function PopoverRoot({
           dropdown: classes.dropdown,
         }) as NonNullable<PopoverProps["classNames"]>
       }
-      radius={radius ?? "md"}
       shadow={shadow ?? "md"}
       styles={popoverStyles}
     />

@@ -122,9 +122,7 @@ const CardRoot = forwardRef<HTMLDivElement, CardProps>(function CardRoot(
     hoverable = false,
     p,
     padding,
-    radius,
     selected,
-    shadow,
     style,
     surface = "default",
     withBorder = true,
@@ -136,10 +134,8 @@ const CardRoot = forwardRef<HTMLDivElement, CardProps>(function CardRoot(
   const sectionPadding =
     typeof p === "string" || typeof p === "number"
       ? p
-      : padding ?? "1rem";
-  const isFlat = surface === "sunken" || surface === "outline";
-  const resolvedShadow = shadow ?? (isFlat ? undefined : "xs");
-  const cardPadding = p ?? padding ?? "1rem";
+      : padding ?? "0.5rem";
+  const cardPadding = p ?? padding ?? "0.5rem";
   const card = (
     <MantineCard
       {...props}
@@ -154,8 +150,6 @@ const CardRoot = forwardRef<HTMLDivElement, CardProps>(function CardRoot(
       }
       p={cardPadding}
       padding={sectionPadding}
-      radius={radius ?? "md"}
-      {...(resolvedShadow === undefined ? {} : { shadow: resolvedShadow })}
       ref={ref}
       style={[
         {

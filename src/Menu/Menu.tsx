@@ -14,7 +14,6 @@ export type MenuStylesNames = MantineMenuStylesNames;
 
 function MenuRoot({
   classNames,
-  radius,
   shadow,
   styles,
   ...props
@@ -76,7 +75,6 @@ function MenuRoot({
           search: classes.search,
         }) as NonNullable<MenuProps["classNames"]>
       }
-      radius={radius ?? "md"}
       shadow={shadow ?? "md"}
       styles={menuStyles}
     />

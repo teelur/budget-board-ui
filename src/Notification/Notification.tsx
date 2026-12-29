@@ -41,7 +41,6 @@ const NotificationRoot = forwardRef<HTMLDivElement, NotificationProps>(
       className,
       color,
       p,
-      radius,
       styles,
       vars,
       withBorder,
@@ -115,8 +114,7 @@ const NotificationRoot = forwardRef<HTMLDivElement, NotificationProps>(
         }
         color={color ?? "info"}
         data-budget-board-notification-color={semanticColor}
-        p={p ?? "0.75rem"}
-        radius={radius ?? "md"}
+        p={p ?? "0.5rem"}
         ref={ref}
         styles={notificationStyles}
         vars={mergedVars}

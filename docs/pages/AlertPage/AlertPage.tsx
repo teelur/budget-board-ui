@@ -275,14 +275,7 @@ ${playgroundProps.map((prop) => `  ${prop}`).join("\n")}
                   <td>
                     <code>MantineSpacing</code>
                   </td>
-                  <td>0.75rem</td>
-                </tr>
-                <tr>
-                  <th>radius</th>
-                  <td>
-                    <code>MantineRadius</code>
-                  </td>
-                  <td>md</td>
+                  <td>0.5rem</td>
                 </tr>
                 <tr>
                   <th>Mantine Alert props</th>

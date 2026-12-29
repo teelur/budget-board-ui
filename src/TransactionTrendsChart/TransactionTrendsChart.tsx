@@ -16,6 +16,7 @@ import { getBudgetBoardDataColor } from "../colors";
 import { budgetBoardTypography } from "../theme";
 import { ensureBBUIMantineProvider, useBBUITheme } from "../shared/themeStyles";
 import { chartGridOpacity } from "../shared/chartBars";
+import { getNiceTicks } from "../shared/chartScale";
 import classes from "./TransactionTrendsChart.module.css";
 
 export interface TransactionTrendsChartData {
@@ -40,6 +41,8 @@ export interface TransactionTrendsChartProps extends Omit<
   ariaLabel: string;
   data: TransactionTrendsChartData[];
   emptyMessage?: ReactNode;
+  /** Formats y-axis ticks; defaults to `formatValue`. */
+  formatAxisValue?: (value: number) => string;
   formatValue: (value: number) => string;
   height?: number;
   includeGrid?: boolean;
@@ -117,6 +120,7 @@ export function TransactionTrendsChart({
   className,
   data,
   emptyMessage = "No transaction trend data available.",
+  formatAxisValue,
   formatValue,
   height = 400,
   includeGrid = false,
@@ -150,6 +154,15 @@ export function TransactionTrendsChart({
           getBudgetBoardDataColor(item.colorIndex ?? index, colorScheme),
       })),
     [colorScheme, series],
+  );
+  const yTicks = useMemo(
+    () =>
+      getNiceTicks(
+        chartData.flatMap((datum) =>
+          chartSeries.flatMap((item) => datum[item.key] ?? []),
+        ),
+      ),
+    [chartData, chartSeries],
   );
   const seriesByKey = useMemo(
     () => new Map(chartSeries.map((item) => [item.key, item])),
@@ -196,10 +209,10 @@ export function TransactionTrendsChart({
   const getLegendKey = (item: ChartSeries) => item.legendLabel ?? item.label;
   const getFillOpacity = (item: ChartSeries) =>
     activeLegendKey === null
-      ? 0.24
+      ? 0.14
       : activeLegendKey === getLegendKey(item)
-        ? 0.4
-        : 0.08;
+        ? 0.28
+        : 0.05;
   const getStrokeOpacity = (item: ChartSeries) =>
     activeLegendKey === null || activeLegendKey === getLegendKey(item)
       ? 1
@@ -267,8 +280,10 @@ export function TransactionTrendsChart({
                       "var(--bbui-transaction-trends-chart-font-body)",
                     fontSize: "var(--mantine-font-size-xs, 0.75rem)",
                   }}
-                  tickFormatter={formatValue}
+                  domain={[yTicks[0]!, yTicks[yTicks.length - 1]!]}
+                  tickFormatter={formatAxisValue ?? formatValue}
                   tickLine={false}
+                  ticks={yTicks}
                   width={72}
                 />
               )}
@@ -399,7 +414,8 @@ export function TransactionTrendsChart({
                 return (
                   <Area
                     {...seriesProps}
-                    dot={{ r: 3 }}
+                    // A single point has no area to draw, so mark it.
+                    dot={chartData.length === 1 ? { r: 3 } : false}
                     fill={item.color}
                     fillOpacity={getFillOpacity(item)}
                     isAnimationActive="auto"

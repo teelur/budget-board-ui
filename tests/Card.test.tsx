@@ -30,8 +30,8 @@ describe("Card", () => {
 
     expect(lightCard).toHaveClass(classes.root);
     expect(lightCard).toHaveAttribute("data-with-border");
-    expect(lightCard.style.padding).toBe("1rem");
-    expect(lightCard.style.getPropertyValue("--card-padding")).toBe("1rem");
+    expect(lightCard.style.padding).toBe("0.5rem");
+    expect(lightCard.style.getPropertyValue("--card-padding")).toBe("0.5rem");
     expect(lightCard.style.getPropertyValue("--bbui-card-surface")).toBe(
       "var(--bb-color-surface, #f8f1e8)",
     );
@@ -507,9 +507,9 @@ describe("Card", () => {
     expect(cardStyles).not.toContain("box-shadow:");
   });
 
-  it("uses roomy default padding for card parts", () => {
+  it("uses half-rem default padding for card parts", () => {
     const sectionStyles = cardStyles.match(/\.section\s*\{([^}]*)\}/)?.[1];
 
-    expect(sectionStyles).toContain("padding: 0.75rem 1rem;");
+    expect(sectionStyles).toContain("padding: 0.5rem;");
   });
 });

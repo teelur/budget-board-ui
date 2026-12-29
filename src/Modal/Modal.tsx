@@ -13,7 +13,6 @@ export function Modal({
   children,
   classNames,
   p,
-  radius,
   styles,
   title,
   ...props
@@ -55,7 +54,6 @@ export function Modal({
         }) as NonNullable<ModalProps["classNames"]>
       }
       p={p ?? "0.5rem"}
-      radius={radius ?? "md"}
       styles={modalStyles}
     >
       {children}

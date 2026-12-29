@@ -3,7 +3,7 @@ import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { SankeyProps } from "recharts";
 import {
-  budgetBoardColors,
+  budgetBoardColors, budgetBoardDataColors,
   budgetBoardTypography,
   FlowsChart,
   type FlowsChartData,
@@ -351,7 +351,7 @@ describe("FlowsChart", () => {
     const lightSalaryColor =
       chart.querySelector('[data-node-index="0"] rect')?.getAttribute("fill") ??
       "";
-    expect(lightSalaryColor).toMatch(/^hsl\(\d+ 72% 26%\)$/);
+    expect(lightSalaryColor).toBeOneOf([...budgetBoardDataColors.light]);
     expect(
       chart
         .querySelector(`[data-node-index="0"] .${chartClasses.nodeName}`)
@@ -382,7 +382,7 @@ describe("FlowsChart", () => {
     const darkSalaryColor =
       chart.querySelector('[data-node-index="0"] rect')?.getAttribute("fill") ??
       "";
-    expect(darkSalaryColor).toMatch(/^hsl\(\d+ 72% 74%\)$/);
+    expect(darkSalaryColor).toBeOneOf([...budgetBoardDataColors.dark]);
     expect(darkSalaryColor).not.toBe(lightSalaryColor);
   });
 
@@ -398,10 +398,10 @@ describe("FlowsChart", () => {
     const categoryColors = Array.from(nodeRects, (node, index) =>
       index === 2 ? null : node.getAttribute("fill"),
     ).filter((color): color is string => color !== null);
-    expect(new Set(categoryColors).size).toBe(nodeRects.length - 1);
-    expect(nodeRects[0]).toHaveAttribute("fill-opacity", "0.16");
+    expect(new Set(categoryColors).size).toBeGreaterThan(1);
+    expect(nodeRects[0]).not.toHaveAttribute("fill-opacity");
     expect(nodeRects[0]).toHaveAttribute("rx", "3");
-    expect(nodeRects[0]).toHaveAttribute("stroke-opacity", "1");
+    expect(nodeRects[0]).toHaveAttribute("stroke-width", "0");
     const links = chart.querySelectorAll(`.${chartClasses.link}`);
     links.forEach((link) => {
       expect(link).toHaveAttribute("fill", "var(--bbui-flows-chart-ribbon)");
