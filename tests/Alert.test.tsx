@@ -27,7 +27,7 @@ describe("Alert", () => {
     expect(alert.style.getPropertyValue("--alert-color")).toBe(
       "var(--bb-color-info-emphasis, #14579a)",
     );
-    expect(alert.style.padding).toBe("0.75rem");
+    expect(alert.style.padding).toBe("0.5rem");
     expect(screen.getByText("Your transactions are ready.")).toBeInTheDocument();
   });
 

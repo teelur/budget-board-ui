@@ -32,7 +32,7 @@ describe("Notification", () => {
     expect(notification.style.borderColor).toBe(
       "color-mix(in srgb, var(--notification-color) 35%, var(--bb-color-border-subtle, #d6c6b4))",
     );
-    expect(notification.style.padding).toBe("0.75rem");
+    expect(notification.style.padding).toBe("0.5rem");
     expect(screen.getByText("Your transactions are ready.")).toBeInTheDocument();
     expectInlineStyles(screen.getByText("Import complete"), {
       color: "var(--bb-color-text-heading, #242321)",

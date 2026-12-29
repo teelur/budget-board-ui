@@ -1,6 +1,5 @@
 .dropdown {
   background-color: var(--bbui-calendar-background);
-  --popover-radius: var(--mantine-radius-md);
   --popover-shadow: var(--mantine-shadow-md);
   color: var(--bbui-calendar-foreground);
 }

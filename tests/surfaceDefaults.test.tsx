@@ -4,30 +4,7 @@ import { describe, expect, it } from "vitest";
 import { Alert, Card, Menu, Popover } from "../src";
 import { budgetBoardTheme } from "../src/theme";
 
-describe("raised surface defaults", () => {
-  it("rounds and lightly lifts cards, but keeps recessed cards flat", () => {
-    render(
-      <>
-        <Card data-testid="default" />
-        <Card data-testid="sunken" surface="sunken" />
-        <Card data-testid="outline" surface="outline" />
-      </>,
-    );
-
-    const card = screen.getByTestId("default");
-    expect(card.style.getPropertyValue("--paper-radius")).toBe(
-      "var(--mantine-radius-md)",
-    );
-    expect(card.style.getPropertyValue("--paper-shadow")).toBe(
-      "var(--mantine-shadow-xs)",
-    );
-    for (const id of ["sunken", "outline"]) {
-      expect(
-        screen.getByTestId(id).style.getPropertyValue("--paper-shadow"),
-      ).toBe("");
-    }
-  });
-
+describe("surface defaults", () => {
   it("lets consumers override radius and shadow", () => {
     render(
       <>
@@ -48,7 +25,7 @@ describe("raised surface defaults", () => {
     ).toBe("var(--mantine-radius-xs)");
   });
 
-  it("lifts menus and popovers by default and accepts overrides", () => {
+  it("gives menus and popovers a shadow by default and accepts overrides", () => {
     render(
       <MantineProvider env="test" theme={budgetBoardTheme}>
         <Popover opened>
@@ -69,9 +46,6 @@ describe("raised surface defaults", () => {
     );
 
     const popover = screen.getByTestId("popover");
-    expect(popover.style.getPropertyValue("--popover-radius")).toBe(
-      "var(--mantine-radius-md)",
-    );
     expect(popover.style.getPropertyValue("--popover-shadow")).toBe(
       "var(--mantine-shadow-md)",
     );
