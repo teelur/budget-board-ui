@@ -1,12 +1,17 @@
 import { useElementSize } from "@mantine/hooks";
 import type { CSSProperties, HTMLAttributes, ReactNode } from "react";
 import { useMemo, useState } from "react";
-import { Bar, BarChart, CartesianGrid, Tooltip, XAxis, YAxis } from "recharts";
+import { Bar, BarChart, CartesianGrid, ReferenceLine, Tooltip, XAxis, YAxis } from "recharts";
 import { BodyText } from "../BodyText/BodyText";
 import { Skeleton } from "../Skeleton/Skeleton";
 import { getBudgetBoardDataColor } from "../colors";
 import { budgetBoardTypography } from "../theme";
 import { ensureBBUIMantineProvider, useBBUITheme } from "../shared/themeStyles";
+import {
+  chartBarMaxSize,
+  chartGridOpacity,
+  createStackedBarShape,
+} from "../shared/chartBars";
 import classes from "./ValueChart.module.css";
 
 export interface ValueChartData {
@@ -27,6 +32,8 @@ export interface ValueChartProps extends Omit<
   ariaLabel: string;
   data: ValueChartData[];
   emptyMessage?: ReactNode;
+  /** Formats y-axis ticks; defaults to `formatValue`. */
+  formatAxisValue?: (value: number) => string;
   formatValue: (value: number) => string;
   height?: number;
   isLoading?: boolean;
@@ -90,6 +97,7 @@ export function ValueChart({
   className,
   data,
   emptyMessage = "No value data available.",
+  formatAxisValue,
   formatValue,
   height = 400,
   isLoading = false,
@@ -119,6 +127,12 @@ export function ValueChart({
     () => new Map(chartSeries.map((item) => [item.key, item])),
     [chartSeries],
   );
+  const barShapes = useMemo(() => {
+    const seriesKeys = chartSeries.map((item) => item.key);
+    return new Map(
+      seriesKeys.map((key) => [key, createStackedBarShape(seriesKeys, key)]),
+    );
+  }, [chartSeries]);
 
   if (!Number.isFinite(height) || height <= 0) {
     throw new RangeError("Value chart height must be a positive number.");
@@ -135,11 +149,6 @@ export function ValueChart({
     "--bbui-value-chart-tooltip-surface": `var(--bb-color-surface-overlay, ${colors.surfaceOverlay})`,
     "--bbui-value-chart-tooltip-total": `var(--bb-color-text-secondary, ${colors.textSecondary})`,
   } as CSSProperties;
-
-  const getFillOpacity = (seriesKey: string) =>
-    activeSeriesKey === seriesKey ? 0.8 : 0.4;
-  const getStrokeOpacity = (seriesKey: string) =>
-    activeSeriesKey === null || activeSeriesKey === seriesKey ? 1 : 0.25;
 
   const content = (
     <div
@@ -173,11 +182,11 @@ export function ValueChart({
             >
               <CartesianGrid
                 stroke="var(--bbui-value-chart-border)"
-                strokeDasharray="3 3"
+                strokeOpacity={chartGridOpacity}
                 vertical={false}
               />
               <XAxis
-                axisLine={{ stroke: "var(--bbui-value-chart-border)" }}
+                axisLine={false}
                 dataKey="date"
                 tick={{
                   fill: "var(--bbui-value-chart-axis)",
@@ -194,7 +203,7 @@ export function ValueChart({
                   fontFamily: "var(--bbui-value-chart-font-body)",
                   fontSize: "var(--mantine-font-size-xs, 0.75rem)",
                 }}
-                tickFormatter={formatValue}
+                tickFormatter={formatAxisValue ?? formatValue}
                 tickLine={false}
                 width={72}
               />
@@ -274,6 +283,7 @@ export function ValueChart({
                 isAnimationActive={false}
                 wrapperStyle={{ outline: "none" }}
               />
+              <ReferenceLine stroke="var(--bbui-value-chart-border)" y={0} />
               {chartSeries.map((item) => (
                 <Bar
                   {...(activeSeriesKey !== null && activeSeriesKey !== item.key
@@ -281,13 +291,11 @@ export function ValueChart({
                     : {})}
                   dataKey={item.key}
                   fill={item.color}
-                  fillOpacity={getFillOpacity(item.key)}
                   key={item.key}
+                  maxBarSize={chartBarMaxSize}
                   name={item.label}
+                  shape={barShapes.get(item.key)!}
                   stackId="values"
-                  stroke={item.color}
-                  strokeOpacity={getStrokeOpacity(item.key)}
-                  {...(activeSeriesKey === item.key ? { strokeWidth: 2 } : {})}
                 />
               ))}
             </BarChart>

@@ -8,6 +8,7 @@ import {
   ensureBBUIMantineProvider,
   useBBUITheme,
 } from "../shared/themeStyles";
+import { getEmphasisColor } from "../shared/emphasisColor";
 import classes from "./Checkbox.module.css";
 
 export type CheckboxProps = MantineCheckboxProps;
@@ -51,12 +52,14 @@ export function Checkbox(props: CheckboxProps) {
   const color = consumerColor ?? `var(--bb-color-primary, ${colors.primary})`;
   const themeStyle = {
     "--bbui-checkbox-surface-input": `var(--bb-color-surface-input, ${colors.surfaceInput})`,
+    "--bbui-checkbox-border": `var(--bb-color-border-input, ${colors.borderInput})`,
     "--bbui-checkbox-border-subtle": `var(--bb-color-border-subtle, ${colors.borderSubtle})`,
     "--bbui-checkbox-focus-ring": `var(--bb-color-focus-ring, ${colors.focusRing})`,
     "--bbui-checkbox-surface-sunken": `var(--bb-color-surface-sunken, ${colors.surfaceSunken})`,
     "--bbui-checkbox-text-primary": `var(--bb-color-text-primary, ${colors.textPrimary})`,
     "--bbui-checkbox-text-secondary": `var(--bb-color-text-secondary, ${colors.textSecondary})`,
-    "--bbui-checkbox-error": `var(--bb-color-error, ${colors.error})`,
+    "--bbui-checkbox-text-disabled": `var(--bb-color-text-disabled, ${colors.textDisabled})`,
+    "--bbui-checkbox-error": getEmphasisColor(colors, "error"),
   } as CSSProperties;
   const iconColorProps =
     consumerIconColor !== undefined

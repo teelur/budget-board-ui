@@ -34,6 +34,10 @@ export function TextInputPage() {
   type="email"
   placeholder="name@example.com"
   autoComplete="email"
+/>
+<TextInput
+  label="Account name"
+  error="Enter an account name."
 />`}
       >
         <div className={styles.stack}>
@@ -49,6 +53,7 @@ export function TextInputPage() {
             placeholder="Merchant or memo"
             type="search"
           />
+          <TextInput error="Enter an account name." label="Account name" />
         </div>
       </ComponentDemoSection>
 

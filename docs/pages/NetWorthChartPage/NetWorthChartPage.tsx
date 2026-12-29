@@ -33,12 +33,21 @@ const formatCurrency = (value: number) =>
     style: "currency",
   }).format(value);
 
+const formatCompactCurrency = (value: number) =>
+  new Intl.NumberFormat("en-US", {
+    currency: "USD",
+    maximumFractionDigits: 1,
+    notation: "compact",
+    style: "currency",
+  }).format(value);
+
 export function NetWorthChartPage() {
   const [height, setHeight] = useState(400);
   const [isLoading, setIsLoading] = useState(false);
+  const [compactAxis, setCompactAxis] = useState(true);
   const playgroundCode = `<NetWorthChart
   ariaLabel="Net worth over time"
-  data={sampleData}
+  data={sampleData}${compactAxis ? "\n  formatAxisValue={formatCompactCurrency}" : ""}
   formatValue={formatCurrency}
   height={${height}}
   isLoading={${isLoading}}
@@ -84,6 +93,7 @@ export function NetWorthChartPage() {
         code={`<NetWorthChart
   ariaLabel="Net worth over time"
   data={sampleData}
+  formatAxisValue={formatCompactCurrency}
   formatValue={formatCurrency}
   seriesLabels={seriesLabels}
 />`}
@@ -95,6 +105,7 @@ export function NetWorthChartPage() {
           <NetWorthChart
             ariaLabel="Net worth over time"
             data={sampleData}
+            formatAxisValue={formatCompactCurrency}
             formatValue={formatCurrency}
             seriesLabels={seriesLabels}
           />
@@ -155,6 +166,13 @@ export function NetWorthChartPage() {
               value={height}
             />
             <Checkbox
+              checked={compactAxis}
+              label="Compact axis labels"
+              onChange={(event) =>
+                setCompactAxis(event.currentTarget.checked)
+              }
+            />
+            <Checkbox
               checked={isLoading}
               label="Show loading state"
               onChange={(event) => setIsLoading(event.currentTarget.checked)}
@@ -164,6 +182,9 @@ export function NetWorthChartPage() {
             <NetWorthChart
               ariaLabel="Net worth over time"
               data={sampleData}
+              {...(compactAxis
+                ? { formatAxisValue: formatCompactCurrency }
+                : {})}
               formatValue={formatCurrency}
               height={height}
               isLoading={isLoading}
@@ -242,6 +263,20 @@ export function NetWorthChartPage() {
                   </td>
                   <td>Required</td>
                   <td>Formats axis and tooltip amounts.</td>
+                </tr>
+                <tr>
+                  <td>
+                    <code>formatAxisValue</code>
+                  </td>
+                  <td>
+                    <code>(value: number) =&gt; string</code>
+                  </td>
+                  <td>
+                    <code>formatValue</code>
+                  </td>
+                  <td>
+                    Formats the y-axis ticks, for example with compact amounts.
+                  </td>
                 </tr>
                 <tr>
                   <td>

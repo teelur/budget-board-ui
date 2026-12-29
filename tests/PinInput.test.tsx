@@ -32,7 +32,7 @@ describe("PinInput", () => {
     expect(cells[0]).toHaveClass(classes.input, "consumer-cell");
     expect(root).toHaveAttribute("data-budget-board-color-scheme", "light");
     expect(root.style.getPropertyValue("--bbui-input-background")).toBe(
-      "var(--bb-color-surface-input, #f1e7db)",
+      "var(--bb-color-surface-input, #fffdf9)",
     );
     expect(root.style.marginTop).toBe("12px");
     expect(root.style.marginBottom).not.toBe("");
@@ -72,7 +72,7 @@ describe("PinInput", () => {
 
     expect(root).toHaveAttribute("data-budget-board-color-scheme", "dark");
     expect(root.style.getPropertyValue("--bbui-input-background")).toBe(
-      "var(--bb-color-surface-input, #29251f)",
+      "var(--bb-color-surface-input, #1d1a16)",
     );
     expect(
       screen.getAllByRole("textbox", { name: "Dark verification code" }),

@@ -42,4 +42,21 @@ describe("MonthPickerInput", () => {
 
     expect(onChange).toHaveBeenCalled();
   });
+
+  it("names the clear button and lets consumers translate it", () => {
+    const { rerender } = render(
+      <MonthPickerInput aria-label="Period" clearable defaultValue="2025-06-01" />,
+    );
+    expect(screen.getByRole("button", { name: "Clear month" })).toBeInTheDocument();
+
+    rerender(
+      <MonthPickerInput
+        aria-label="Period"
+        clearable
+        clearButtonProps={{ "aria-label": "Effacer" }}
+        defaultValue="2025-06-01"
+      />,
+    );
+    expect(screen.getByRole("button", { name: "Effacer" })).toBeInTheDocument();
+  });
 });

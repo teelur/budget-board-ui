@@ -279,4 +279,17 @@ describe("ValueChart", () => {
     ).toThrow(RangeError);
     expect(() => renderChart({ height: 0 })).toThrow(RangeError);
   });
+
+  it("formats axis ticks separately when requested", () => {
+    renderChart({ formatAxisValue: (value) => `axis ${value}` });
+
+    const ticks = Array.from(
+      screen
+        .getByTestId("value-chart")
+        .querySelectorAll(".recharts-yAxis-tick-labels text"),
+      (tick) => tick.textContent,
+    );
+    expect(ticks.length).toBeGreaterThan(1);
+    expect(ticks.every((tick) => tick?.startsWith("axis "))).toBe(true);
+  });
 });

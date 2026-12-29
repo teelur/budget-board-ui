@@ -2,6 +2,7 @@
   background-color: var(--bbui-table-surface);
   color: var(--bbui-table-text);
   font-family: var(--bbui-table-body-font);
+  font-variant-numeric: tabular-nums;
 }
 
 .table th {

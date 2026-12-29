@@ -192,6 +192,15 @@ export function DateInputPage() {
                   <td>Mantine default: sm</td>
                 </tr>
                 <tr>
+                  <th>clearButtonProps</th>
+                  <td>
+                    <code>InputClearButtonProps</code>
+                  </td>
+                  <td>
+                    aria-label defaults to “Clear date”; override it to translate
+                  </td>
+                </tr>
+                <tr>
                   <th>className / classNames / styles</th>
                   <td>
                     <code>Mantine DateInput styles API</code>

@@ -12,11 +12,11 @@ import pageStyles from "../Page.module.css";
 import styles from "./MonthlySpendingChartPage.module.css";
 
 const sampleData: MonthlySpendingChartData[] = [
-  { month: "January 2026", total: 1800 },
-  { month: "February 2026", total: 2200 },
-  { month: "March 2026", total: 1950 },
-  { month: "April 2026", total: 2600 },
-  { month: "May 2026", total: 2100 },
+  { month: "Jan", total: 1800 },
+  { month: "Feb", total: 2200 },
+  { month: "Mar", total: 1950 },
+  { month: "Apr", total: 2600 },
+  { month: "May", total: 2100 },
 ];
 
 const average = 2130;
@@ -28,16 +28,25 @@ const formatCurrency = (value: number) =>
     style: "currency",
   }).format(value);
 
+const formatCompactCurrency = (value: number) =>
+  new Intl.NumberFormat("en-US", {
+    currency: "USD",
+    maximumFractionDigits: 1,
+    notation: "compact",
+    style: "currency",
+  }).format(value);
+
 export function MonthlySpendingChartPage() {
   const [height, setHeight] = useState(400);
   const [includeGrid, setIncludeGrid] = useState(true);
   const [includeYAxis, setIncludeYAxis] = useState(true);
   const [isLoading, setIsLoading] = useState(false);
+  const [compactAxis, setCompactAxis] = useState(true);
   const playgroundCode = `<MonthlySpendingChart
   ariaLabel="Monthly spending"
   average={${average}}
   averageLabel="Average spending"
-  data={sampleData}
+  data={sampleData}${compactAxis ? "\n  formatAxisValue={formatCompactCurrency}" : ""}
   formatValue={formatCurrency}
   height={${height}}
   includeGrid={${includeGrid}}
@@ -79,8 +88,10 @@ export function MonthlySpendingChartPage() {
         reference line. Callers provide signed monthly totals, the calculated
         average, localized labels, and a value formatter; BBUI supplies the
         shared chart palette, axes, optional grid, and loading and empty states.
-        Bars animate with BBUI's chart timing while their value labels stay
-        visible through the transition.
+        The axis uses round steps, and each amount sits inside its bar when it
+        fits, clear of the average line. Narrow bars carry it sideways, and
+        very short bars show it just outside. Short month labels stay horizontal; labels too long to fit are angled. Bars
+        animate while their amounts stay visible.
         Existing chart content stays visible during refreshes, with a skeleton
         shown while an initial data load has no chart data yet.
       </BodyText>
@@ -91,6 +102,7 @@ export function MonthlySpendingChartPage() {
   average={${average}}
   averageLabel="Average spending"
   data={sampleData}
+  formatAxisValue={formatCompactCurrency}
   formatValue={formatCurrency}
   includeGrid
 />`}
@@ -104,6 +116,7 @@ export function MonthlySpendingChartPage() {
             average={average}
             averageLabel="Average spending"
             data={sampleData}
+            formatAxisValue={formatCompactCurrency}
             formatValue={formatCurrency}
             includeGrid
           />
@@ -181,6 +194,13 @@ export function MonthlySpendingChartPage() {
               }
             />
             <Checkbox
+              checked={compactAxis}
+              label="Compact axis labels"
+              onChange={(event) =>
+                setCompactAxis(event.currentTarget.checked)
+              }
+            />
+            <Checkbox
               checked={isLoading}
               label="Simulate data refresh"
               onChange={(event) => setIsLoading(event.currentTarget.checked)}
@@ -192,6 +212,9 @@ export function MonthlySpendingChartPage() {
               average={average}
               averageLabel="Average spending"
               data={sampleData}
+              {...(compactAxis
+                ? { formatAxisValue: formatCompactCurrency }
+                : {})}
               formatValue={formatCurrency}
               height={height}
               includeGrid={includeGrid}
@@ -278,7 +301,21 @@ export function MonthlySpendingChartPage() {
                     <code>(value: number) =&gt; string</code>
                   </td>
                   <td>Required</td>
-                  <td>Formats the average, axis, and bar-label values.</td>
+                  <td>Formats the average and bar labels, and the axis by default.</td>
+                </tr>
+                <tr>
+                  <td>
+                    <code>formatAxisValue</code>
+                  </td>
+                  <td>
+                    <code>(value: number) =&gt; string</code>
+                  </td>
+                  <td>
+                    <code>formatValue</code>
+                  </td>
+                  <td>
+                    Formats the y-axis ticks, for example with compact amounts.
+                  </td>
                 </tr>
                 <tr>
                   <td>
@@ -302,7 +339,7 @@ export function MonthlySpendingChartPage() {
                   <td>
                     <code>false</code>
                   </td>
-                  <td>Shows the chart grid.</td>
+                  <td>Shows faint horizontal grid lines.</td>
                 </tr>
                 <tr>
                   <td>

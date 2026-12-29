@@ -2,6 +2,7 @@ import { MantineProvider } from "@mantine/core";
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import { Progress, progressColors } from "../src/Progress/Progress";
+import progressClasses from "../src/Progress/Progress.module.css";
 import { budgetBoardDarkTheme } from "../src/theme";
 
 describe("Progress", () => {
@@ -306,7 +307,7 @@ describe("Progress", () => {
     const root = screen.getByTestId("progress");
 
     expect(root.style.getPropertyValue("--bbui-progress-track-bg")).toBe(
-      "var(--bb-color-surface-sunken, #211d18)",
+      "color-mix(in srgb, var(--bb-color-border-subtle, #514038) 40%, var(--bb-color-surface, #24211d))",
     );
     expect(root.style.backgroundColor).toBe("tomato");
     expect(
@@ -340,5 +341,39 @@ describe("Progress", () => {
     render(<Progress ariaLabel="Standalone progress" value={30} />);
 
     expect(screen.getByRole("progressbar")).toBeVisible();
+  });
+
+  it("rounds only the last visible section", () => {
+    render(
+      <Progress
+        ariaLabel="Actual"
+        sections={[
+          { ariaLabel: "Projected", value: 20 },
+          { ariaLabel: "Empty", value: 0 },
+        ]}
+        value={40}
+      />,
+    );
+
+    const sectionEnd = progressClasses.sectionEnd!;
+    expect(screen.getByRole("progressbar", { name: "Actual" })).not.toHaveClass(
+      sectionEnd,
+    );
+    expect(screen.getByRole("progressbar", { name: "Projected" })).toHaveClass(
+      sectionEnd,
+    );
+    expect(screen.getByRole("progressbar", { name: "Empty" })).not.toHaveClass(
+      sectionEnd,
+    );
+  });
+
+  it("deepens the warning fill so it reads against the track", () => {
+    render(<Progress ariaLabel="Dining" color="warning" value={90} />);
+
+    expect(
+      screen
+        .getByRole("progressbar")
+        .style.getPropertyValue("--progress-section-color"),
+    ).toContain("var(--bb-color-warning-emphasis, #7a4d00)");
   });
 });

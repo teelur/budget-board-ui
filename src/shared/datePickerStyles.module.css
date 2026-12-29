@@ -1,7 +1,13 @@
 .dropdown {
   background-color: var(--bbui-calendar-background);
-  border-color: var(--bbui-calendar-border);
+  --popover-radius: var(--mantine-radius-md);
+  --popover-shadow: var(--mantine-shadow-md);
   color: var(--bbui-calendar-foreground);
+}
+
+/* Doubled to outrank Mantine's color-scheme border regardless of import order. */
+.dropdown.dropdown {
+  border-color: var(--bbui-calendar-border);
 }
 
 .dropdown :global([data-calendar]) {

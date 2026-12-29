@@ -334,7 +334,12 @@ export function PaginationPage() {
                   <td>
                     <code>function</code>
                   </td>
-                  <td>Add props to navigation controls or page buttons</td>
+                  <td>
+                    Add props to navigation controls or page buttons. Controls
+                    are named “Previous page”, “Next page”, “First page”, and
+                    “Last page”; return an <code>aria-label</code> to translate
+                    them
+                  </td>
                 </tr>
                 <tr>
                   <th>onNextPage / onPreviousPage / onFirstPage / onLastPage</th>

@@ -15,6 +15,7 @@ export function DateInput(props: DateInputProps) {
   const {
     className,
     classNames,
+    clearButtonProps,
     popoverProps,
     styles,
     wrapperProps,
@@ -27,6 +28,7 @@ export function DateInput(props: DateInputProps) {
       {...dateInputProps}
       firstDayOfWeek={dateInputProps.firstDayOfWeek ?? 0}
       className={className}
+      clearButtonProps={{ "aria-label": "Clear date", ...clearButtonProps }}
       classNames={mergeInputClassNames(classNames, {
         root: inputStyles.classes.root,
         input: inputStyles.classes.input,

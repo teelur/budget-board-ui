@@ -50,27 +50,17 @@
 }
 
 .legendSwatch {
-  border-radius: 50%;
+  border-radius: 0.1875rem;
   flex: 0 0 0.65rem;
   height: 0.65rem;
 }
 
 .legendAssets {
-  background-color: color-mix(
-    in srgb,
-    var(--bbui-net-worth-chart-assets) 40%,
-    transparent
-  );
-  border: 1px solid var(--bbui-net-worth-chart-assets);
+  background-color: var(--bbui-net-worth-chart-assets);
 }
 
 .legendLiabilities {
-  background-color: color-mix(
-    in srgb,
-    var(--bbui-net-worth-chart-liabilities) 40%,
-    transparent
-  );
-  border: 1px solid var(--bbui-net-worth-chart-liabilities);
+  background-color: var(--bbui-net-worth-chart-liabilities);
 }
 
 .legendNet {
@@ -118,7 +108,7 @@
 
 .tooltipMarker {
   background: var(--bbui-net-worth-chart-marker);
-  border-radius: 50%;
+  border-radius: 0.1875rem;
   height: 0.65rem;
   width: 0.65rem;
 }

@@ -41,6 +41,7 @@ const NotificationRoot = forwardRef<HTMLDivElement, NotificationProps>(
       className,
       color,
       p,
+      radius,
       styles,
       vars,
       withBorder,
@@ -84,6 +85,13 @@ const NotificationRoot = forwardRef<HTMLDivElement, NotificationProps>(
         borderColor: `color-mix(in srgb, var(--notification-color) 35%, var(--bb-color-border-subtle, ${colors.borderSubtle}))`,
         boxShadow: "var(--mantine-shadow-lg)",
       },
+      ...(semanticColor
+        ? {
+            icon: {
+              color: `var(--bb-color-${semanticColor}-content, ${colors[`${semanticColor}Content`]})`,
+            },
+          }
+        : {}),
       title: {
         color: `var(--bb-color-text-heading, ${colors.textHeading})`,
       },
@@ -107,7 +115,8 @@ const NotificationRoot = forwardRef<HTMLDivElement, NotificationProps>(
         }
         color={color ?? "info"}
         data-budget-board-notification-color={semanticColor}
-        p={p ?? "0.5rem"}
+        p={p ?? "0.75rem"}
+        radius={radius ?? "md"}
         ref={ref}
         styles={notificationStyles}
         vars={mergedVars}

@@ -22,6 +22,7 @@ export function MonthPickerInput<Type extends DatePickerType = "default">(
   const {
     className,
     classNames,
+    clearButtonProps,
     modalProps,
     popoverProps,
     ref,
@@ -36,6 +37,7 @@ export function MonthPickerInput<Type extends DatePickerType = "default">(
       {...monthPickerInputProps}
       {...(ref === undefined ? {} : { ref })}
       className={className}
+      clearButtonProps={{ "aria-label": "Clear month", ...clearButtonProps }}
       classNames={mergeInputClassNames(classNames, {
         root: inputStyles.classes.root,
         input: inputStyles.classes.input,

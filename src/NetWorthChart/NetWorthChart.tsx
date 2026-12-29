@@ -6,6 +6,7 @@ import {
   CartesianGrid,
   ComposedChart,
   Line,
+  ReferenceLine,
   Tooltip,
   XAxis,
   YAxis,
@@ -14,6 +15,11 @@ import { BodyText } from "../BodyText/BodyText";
 import { Skeleton } from "../Skeleton/Skeleton";
 import { budgetBoardTypography } from "../theme";
 import { ensureBBUIMantineProvider, useBBUITheme } from "../shared/themeStyles";
+import {
+  chartBarMaxSize,
+  chartGridOpacity,
+  createStackedBarShape,
+} from "../shared/chartBars";
 import classes from "./NetWorthChart.module.css";
 
 export interface NetWorthChartData {
@@ -36,11 +42,19 @@ export interface NetWorthChartProps extends Omit<
   ariaLabel: string;
   data: NetWorthChartData[];
   emptyMessage?: ReactNode;
+  /** Formats y-axis ticks; defaults to `formatValue`. */
+  formatAxisValue?: (value: number) => string;
   formatValue: (value: number) => string;
   height?: number;
   isLoading?: boolean;
   seriesLabels: NetWorthChartSeriesLabels;
 }
+
+const barKeys = ["assets", "liabilities"] as const;
+const barShapes = {
+  assets: createStackedBarShape(barKeys, "assets"),
+  liabilities: createStackedBarShape(barKeys, "liabilities"),
+};
 
 type SeriesKey = keyof NetWorthChartSeriesLabels;
 
@@ -76,6 +90,7 @@ export function NetWorthChart({
   className,
   data,
   emptyMessage = "No net worth data available.",
+  formatAxisValue,
   formatValue,
   height = 400,
   isLoading = false,
@@ -96,8 +111,6 @@ export function NetWorthChart({
     validateData(data);
     return data;
   }, [data]);
-  const getFillOpacity = (seriesKey: SeriesKey) =>
-    activeSeriesKey === seriesKey ? 0.8 : 0.4;
   const getStrokeOpacity = (seriesKey: SeriesKey) =>
     activeSeriesKey === null || activeSeriesKey === seriesKey ? 1 : 0.25;
 
@@ -115,6 +128,7 @@ export function NetWorthChart({
     "--bbui-net-worth-chart-hover": `var(--bb-color-surface-hover, ${colors.surfaceHover})`,
     "--bbui-net-worth-chart-liabilities": `var(--bb-color-error, ${colors.error})`,
     "--bbui-net-worth-chart-net": `var(--bb-color-text-primary, ${colors.textPrimary})`,
+    "--bbui-net-worth-chart-surface": `var(--bb-color-surface, ${colors.surface})`,
     "--bbui-net-worth-chart-tooltip-border": `var(--bb-color-border-subtle, ${colors.borderSubtle})`,
     "--bbui-net-worth-chart-tooltip-surface": `var(--bb-color-surface-overlay, ${colors.surfaceOverlay})`,
   } as CSSProperties;
@@ -180,11 +194,11 @@ export function NetWorthChart({
             >
               <CartesianGrid
                 stroke="var(--bbui-net-worth-chart-border)"
-                strokeDasharray="3 3"
+                strokeOpacity={chartGridOpacity}
                 vertical={false}
               />
               <XAxis
-                axisLine={{ stroke: "var(--bbui-net-worth-chart-border)" }}
+                axisLine={false}
                 dataKey="date"
                 tick={{
                   fill: "var(--bbui-net-worth-chart-axis)",
@@ -201,7 +215,7 @@ export function NetWorthChart({
                   fontFamily: "var(--bbui-net-worth-chart-font-body)",
                   fontSize: "var(--mantine-font-size-xs, 0.75rem)",
                 }}
-                tickFormatter={formatValue}
+                tickFormatter={formatAxisValue ?? formatValue}
                 tickLine={false}
                 width={72}
               />
@@ -267,18 +281,17 @@ export function NetWorthChart({
                 cursor={{ fill: "var(--bbui-net-worth-chart-hover)" }}
                 wrapperStyle={{ outline: "none" }}
               />
+              <ReferenceLine stroke="var(--bbui-net-worth-chart-border)" y={0} />
               <Bar
                 {...(activeSeriesKey !== null && activeSeriesKey !== "assets"
                   ? { className: classes.seriesDimmed }
                   : {})}
                 dataKey="assets"
                 fill={seriesColors.assets}
-                fillOpacity={getFillOpacity("assets")}
+                maxBarSize={chartBarMaxSize}
                 name={seriesLabels.assets}
+                shape={barShapes.assets}
                 stackId="net-worth"
-                stroke={seriesColors.assets}
-                strokeOpacity={1}
-                {...(activeSeriesKey === "assets" ? { strokeWidth: 2 } : {})}
               />
               <Bar
                 {...(activeSeriesKey !== null &&
@@ -287,19 +300,26 @@ export function NetWorthChart({
                   : {})}
                 dataKey="liabilities"
                 fill={seriesColors.liabilities}
-                fillOpacity={getFillOpacity("liabilities")}
+                maxBarSize={chartBarMaxSize}
                 name={seriesLabels.liabilities}
+                shape={barShapes.liabilities}
                 stackId="net-worth"
-                stroke={seriesColors.liabilities}
-                strokeOpacity={1}
-                {...(activeSeriesKey === "liabilities"
-                  ? { strokeWidth: 2 }
-                  : {})}
               />
               <Line
-                activeDot={{ r: 4 }}
+                activeDot={{
+                  fill: seriesColors.net,
+                  r: 5.5,
+                  stroke: "var(--bbui-net-worth-chart-surface)",
+                  strokeWidth: 2,
+                }}
                 dataKey="net"
-                dot={{ r: 3 }}
+                dot={{
+                  fill: seriesColors.net,
+                  fillOpacity: getStrokeOpacity("net"),
+                  r: 4.5,
+                  stroke: "var(--bbui-net-worth-chart-surface)",
+                  strokeWidth: 2,
+                }}
                 name={seriesLabels.net}
                 stroke={seriesColors.net}
                 strokeOpacity={getStrokeOpacity("net")}

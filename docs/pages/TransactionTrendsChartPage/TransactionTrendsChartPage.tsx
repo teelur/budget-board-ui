@@ -356,7 +356,7 @@ export function TransactionTrendsChartPage() {
                   <td>
                     <code>false</code>
                   </td>
-                  <td>Shows the chart grid.</td>
+                  <td>Shows faint horizontal grid lines.</td>
                 </tr>
                 <tr>
                   <td>

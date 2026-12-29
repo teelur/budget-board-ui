@@ -62,7 +62,7 @@ export function SegmentedControl({
   fullWidth = false,
   name,
   onChange,
-  size = "md",
+  size = "sm",
   style,
   value,
   variant = "filled",

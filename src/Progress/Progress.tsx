@@ -137,10 +137,34 @@ export function Progress({
   const colors = budgetBoardColors[colorScheme];
   const labelContentColor =
     colors[`${color}Content` as BudgetBoardContentColorKey];
-  const sectionColor = (sectionColor: ProgressColor) =>
-    `var(--bb-color-${sectionColor}, ${colors[sectionColor]})`;
-  const animatedStripedClass = (isAnimated?: boolean, isStriped?: boolean) =>
-    isAnimated && isStriped ? classes.animatedStripedSection : undefined;
+  const sectionColor = (sectionColor: ProgressColor) => {
+    // The plain warning and neutral fills are too close to the track to read.
+    if (sectionColor === "warning") {
+      return `color-mix(in srgb, var(--bb-color-warning, ${colors.warning}) 33%, var(--bb-color-warning-emphasis, ${colors.warningEmphasis}))`;
+    }
+
+    if (sectionColor === "neutral") {
+      return `var(--bb-color-border-input, ${colors.borderInput})`;
+    }
+
+    return `var(--bb-color-${sectionColor}, ${colors[sectionColor]})`;
+  };
+  // Only the last visible section gets a rounded end; earlier ones sit flush.
+  const lastVisibleSection = sections.reduce(
+    (lastIndex, section, index) => (section.value > 0 ? index + 1 : lastIndex),
+    0,
+  );
+  const sectionClassName = (
+    index: number,
+    isAnimated?: boolean,
+    isStriped?: boolean,
+  ) =>
+    [
+      isAnimated && isStriped && classes.animatedStripedSection,
+      index === lastVisibleSection && classes.sectionEnd,
+    ]
+      .filter(Boolean)
+      .join(" ");
 
   const progress = (
     <div
@@ -156,7 +180,7 @@ export function Progress({
         radius={radius}
         style={[
           {
-            "--bbui-progress-track-bg": `var(--bb-color-surface-sunken, ${colors.surfaceSunken})`,
+            "--bbui-progress-track-bg": `color-mix(in srgb, var(--bb-color-border-subtle, ${colors.borderSubtle}) 40%, var(--bb-color-surface, ${colors.surface}))`,
             backgroundColor: "var(--bbui-progress-track-bg)",
           } as CSSProperties,
           style,
@@ -166,7 +190,7 @@ export function Progress({
       >
         <MantineProgress.Section
           color={sectionColor(color)}
-          className={animatedStripedClass(animated, striped)}
+          className={sectionClassName(0, animated, striped)}
           data-budget-board-progress-section-color={color}
           value={clampProgressValue(progressValue)}
           withAria
@@ -182,7 +206,8 @@ export function Progress({
           return (
             <MantineProgress.Section
               color={sectionColor(sectionFill)}
-              className={animatedStripedClass(
+              className={sectionClassName(
+                index + 1,
                 section.animated,
                 section.striped,
               )}

@@ -18,7 +18,7 @@ function renderButton(button: React.ReactNode) {
 }
 
 describe("Button", () => {
-  it("renders the primary medium button by default", () => {
+  it("renders the primary small button by default", () => {
     renderButton(<Button>Save changes</Button>);
 
     const button = screen.getByRole("button", { name: "Save changes" });
@@ -26,7 +26,7 @@ describe("Button", () => {
     expect(button).toHaveAttribute("type", "button");
     expect(button).toHaveAttribute("data-budget-board-variant", "filled");
     expect(button).toHaveAttribute("data-budget-board-color", "primary");
-    expect(button).toHaveAttribute("data-budget-board-size", "md");
+    expect(button).toHaveAttribute("data-budget-board-size", "sm");
     expect(button).not.toHaveAttribute("data-budget-board-selected");
     expect(button).not.toHaveAttribute("aria-pressed");
   });
@@ -79,9 +79,9 @@ describe("Button", () => {
       "background: color-mix(in srgb, var(--bbui-button-bg) 10%, transparent);",
     );
     expect(unselectedFilledBlock).toContain(
-      "border-color: var(--bbui-button-bg);",
+      "border-color: var(--bbui-button-emphasis);",
     );
-    expect(unselectedFilledBlock).toContain("color: var(--bbui-button-bg);");
+    expect(unselectedFilledBlock).toContain("color: var(--bbui-button-emphasis);");
   });
 
   it("resolves the contrast color from the active color scheme", () => {
@@ -201,7 +201,7 @@ describe("Button", () => {
         .getByRole("button", { name: "Info outline" })
         .style.getPropertyValue("--bbui-button-border"),
     ).toBe(
-      "var(--budget-board-button-info-outline-border, var(--bb-color-info, #1971c2))",
+      "var(--budget-board-button-info-outline-border, var(--bb-color-info-emphasis, #14579a))",
     );
     expect(
       screen

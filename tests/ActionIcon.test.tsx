@@ -18,7 +18,7 @@ function renderActionIcon(actionIcon: React.ReactNode) {
 }
 
 describe("ActionIcon", () => {
-  it("renders an accessible primary medium icon button by default", () => {
+  it("renders an accessible primary small icon button by default", () => {
     renderActionIcon(
       <ActionIcon aria-label="Open menu">
         <span aria-hidden="true">+</span>
@@ -30,7 +30,7 @@ describe("ActionIcon", () => {
     expect(actionIcon).toHaveAttribute("type", "button");
     expect(actionIcon).toHaveAttribute(
       "data-budget-board-action-icon-size",
-      "md",
+      "sm",
     );
     expect(actionIcon).toHaveAttribute("data-budget-board-color", "primary");
     expect(actionIcon).toHaveAttribute("data-budget-board-variant", "filled");
@@ -74,11 +74,11 @@ describe("ActionIcon", () => {
       "compact-md": "2rem",
       "compact-lg": "2.5rem",
       "compact-xl": "3rem",
-      xs: "1.75rem",
-      sm: "2rem",
-      md: "2.5rem",
-      lg: "3rem",
-      xl: "3.5rem",
+      xs: "1.875rem",
+      sm: "2.25rem",
+      md: "2.625rem",
+      lg: "3.125rem",
+      xl: "3.75rem",
     } as const;
 
     for (const [size, expectedSize] of Object.entries(expectedPresetSizes)) {
@@ -170,9 +170,9 @@ describe("ActionIcon", () => {
       "background: color-mix(in srgb, var(--bbui-button-bg) 10%, transparent);",
     );
     expect(unselectedFilledBlock).toContain(
-      "border-color: var(--bbui-button-bg);",
+      "border-color: var(--bbui-button-emphasis);",
     );
-    expect(unselectedFilledBlock).toContain("color: var(--bbui-button-bg);");
+    expect(unselectedFilledBlock).toContain("color: var(--bbui-button-emphasis);");
   });
 
   it("resolves the contrast color from the active color scheme", () => {

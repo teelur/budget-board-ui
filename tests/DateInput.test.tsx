@@ -34,7 +34,7 @@ describe("DateInput", () => {
     expect(input).toHaveClass(classes.input);
     expect(root).toHaveAttribute("data-budget-board-color-scheme", "light");
     expect(root?.style.getPropertyValue("--bbui-input-background")).toBe(
-      "var(--bb-color-surface-input, #f1e7db)",
+      "var(--bb-color-surface-input, #fffdf9)",
     );
     const wrapper = screen.getByTestId("date-input-wrapper");
     expect(root?.style.paddingLeft).toBe("2rem");
@@ -141,7 +141,7 @@ describe("DateInput", () => {
 
     expect(root).toHaveAttribute("data-budget-board-color-scheme", "dark");
     expect(root?.style.getPropertyValue("--bbui-input-background")).toBe(
-      "var(--bb-color-surface-input, #29251f)",
+      "var(--bb-color-surface-input, #1d1a16)",
     );
     await user.click(input);
     await screen.findByRole("button", { name: "June 2025", hidden: true });
@@ -155,5 +155,22 @@ describe("DateInput", () => {
     expect(
       dropdown?.style.getPropertyValue("--bbui-calendar-selection-foreground"),
     ).toBe("var(--bb-color-text-primary, #f2f0eb)");
+  });
+
+  it("names the clear button and lets consumers translate it", () => {
+    const { rerender } = render(
+      <DateInput aria-label="Period" clearable defaultValue="2025-06-15" />,
+    );
+    expect(screen.getByRole("button", { name: "Clear date" })).toBeInTheDocument();
+
+    rerender(
+      <DateInput
+        aria-label="Period"
+        clearable
+        clearButtonProps={{ "aria-label": "Effacer" }}
+        defaultValue="2025-06-15"
+      />,
+    );
+    expect(screen.getByRole("button", { name: "Effacer" })).toBeInTheDocument();
   });
 });

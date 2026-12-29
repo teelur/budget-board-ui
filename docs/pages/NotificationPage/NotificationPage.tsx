@@ -245,6 +245,13 @@ ${playgroundProps.map((prop) => `  ${prop}`).join("\n")}
                   <td>Notification message</td>
                 </tr>
                 <tr>
+                  <th>p / radius</th>
+                  <td>
+                    <code>MantineSpacing / MantineRadius</code>
+                  </td>
+                  <td>0.75rem / md</td>
+                </tr>
+                <tr>
                   <th>withBorder</th>
                   <td>
                     <code>boolean</code>

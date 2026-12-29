@@ -48,7 +48,7 @@ describe("Table", () => {
       "var(--bb-color-border-subtle, #d6c6b4)",
     );
     expect(table.style.getPropertyValue("--table-striped-color")).toBe(
-      "var(--bb-color-surface-sunken, #e0d1c0)",
+      "color-mix(in srgb, var(--bb-color-surface-sunken, #e0d1c0) 35%, var(--bb-color-surface, #f8f1e8))",
     );
     expect(
       table.style.getPropertyValue("--table-highlight-on-hover-color"),
@@ -97,7 +97,7 @@ describe("Table", () => {
       "var(--bb-color-border-subtle, #514038)",
     );
     expect(table.style.getPropertyValue("--table-striped-color")).toBe(
-      "var(--bb-color-surface-sunken, #211d18)",
+      "color-mix(in srgb, var(--bb-color-surface-sunken, #211d18) 35%, var(--bb-color-surface, #24211d))",
     );
     expect(
       table.style.getPropertyValue("--table-highlight-on-hover-color"),

@@ -38,7 +38,7 @@ export function SegmentedControlPage() {
   const [selectedVariant, setSelectedVariant] =
     useState<(typeof segmentedControlVariants)[number]>("filled");
   const [selectedSize, setSelectedSize] =
-    useState<(typeof segmentedControlSizes)[number]>("md");
+    useState<(typeof segmentedControlSizes)[number]>("sm");
   const [isFullWidth, setIsFullWidth] = useState(false);
   const [isDisabled, setIsDisabled] = useState(false);
   const [playgroundValue, setPlaygroundValue] = useState("week");
@@ -409,7 +409,7 @@ ${playgroundProps.map((prop) => `  ${prop}`).join("\n")}
                   <td>
                     <code>{segmentedControlSizes.join(" | ")}</code>
                   </td>
-                  <td>md</td>
+                  <td>sm; matches the default input height</td>
                 </tr>
                 <tr>
                   <th>fullWidth</th>

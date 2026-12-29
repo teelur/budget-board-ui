@@ -679,4 +679,22 @@ describe("SpendingCategoriesChart", () => {
       }),
     ).toThrow("must sum to the category value");
   });
+
+  it.each([274, 200])("fits and centers the donut at %ipx", (width) => {
+    document.documentElement.dataset.chartWidth = String(width);
+    renderChart();
+
+    const chart = screen.getByTestId("spending-chart");
+    expect(chart.querySelector("svg")).toHaveAttribute(
+      "viewBox",
+      `0 0 ${width} 280`,
+    );
+
+    const radii = Array.from(
+      chart.querySelectorAll('[data-budget-board-chart-ring="subcategory"]'),
+      (segment) => Number(segment.getAttribute("d")?.match(/A\s*([\d.]+)/)?.[1]),
+    );
+    expect(radii.length).toBeGreaterThan(0);
+    expect(Math.max(...radii)).toBeLessThanOrEqual(width / 2);
+  });
 });

@@ -19,3 +19,7 @@
   color: var(--bbui-modal-body);
   font-family: var(--bbui-modal-body-font);
 }
+
+.header :global(.mantine-Modal-close):focus-visible {
+  outline-color: var(--bbui-modal-focus);
+}

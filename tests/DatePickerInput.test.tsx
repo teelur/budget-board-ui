@@ -47,7 +47,7 @@ describe("DatePickerInput", () => {
     ).toHaveClass(classes.placeholder, "consumer-placeholder");
     expect(root).toHaveAttribute("data-budget-board-color-scheme", "light");
     expect(root?.style.getPropertyValue("--bbui-input-background")).toBe(
-      "var(--bb-color-surface-input, #f1e7db)",
+      "var(--bb-color-surface-input, #fffdf9)",
     );
     expect(root?.style.getPropertyValue("--bbui-input-placeholder")).toBe(
       "var(--bb-color-text-muted, #5e574f)",
@@ -201,5 +201,22 @@ describe("DatePickerInput", () => {
     const trigger = screen.getByTestId("date-range-trigger");
     expect(trigger).toHaveTextContent("2025-06-01");
     expect(trigger).toHaveTextContent("2025-06-05");
+  });
+
+  it("names the clear button and lets consumers translate it", () => {
+    const { rerender } = render(
+      <DatePickerInput aria-label="Period" clearable defaultValue="2025-06-15" />,
+    );
+    expect(screen.getByRole("button", { name: "Clear date" })).toBeInTheDocument();
+
+    rerender(
+      <DatePickerInput
+        aria-label="Period"
+        clearable
+        clearButtonProps={{ "aria-label": "Effacer" }}
+        defaultValue="2025-06-15"
+      />,
+    );
+    expect(screen.getByRole("button", { name: "Effacer" })).toBeInTheDocument();
   });
 });

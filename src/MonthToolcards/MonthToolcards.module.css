@@ -24,16 +24,25 @@
   flex: 0 0 auto;
 }
 
+.months .card[aria-pressed="true"],
+.months .card[aria-pressed="true"]:hover {
+  background-color: var(--bbui-month-toolcards-selected-surface);
+  border-color: var(--bbui-month-toolcards-selected-border);
+}
+
 .cardContent {
+  align-items: center;
   display: flex;
   flex-direction: column;
   gap: 0;
+  height: 100%;
   user-select: none;
 }
 
 .statusStrip {
-  border-radius: 0.25rem;
+  border-radius: 999px;
   flex: 0 0 auto;
-  height: 20px;
-  width: 100%;
+  height: 4px;
+  margin-top: auto;
+  width: 28px;
 }

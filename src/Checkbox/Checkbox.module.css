@@ -1,6 +1,6 @@
 .input:not(:checked):not([data-indeterminate]) {
   background-color: var(--bbui-checkbox-surface-input);
-  border-color: var(--bbui-checkbox-border-subtle);
+  border-color: var(--bbui-checkbox-border);
 }
 
 .input:focus-visible {
@@ -16,6 +16,10 @@
 .label {
   color: var(--bbui-checkbox-text-primary);
   font-weight: 600;
+}
+
+.label[data-disabled] {
+  color: var(--bbui-checkbox-text-disabled);
 }
 
 .description {

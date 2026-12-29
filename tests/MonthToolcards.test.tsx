@@ -82,6 +82,12 @@ describe("MonthToolcards", () => {
     expect(
       screen.getByRole("button", { name: "October 2026" }),
     ).toHaveAttribute("data-budget-board-selected", "true");
+    expect(
+      (
+        document.querySelector("[aria-pressed]")?.parentElement
+          ?.parentElement as HTMLElement
+      ).style.getPropertyValue("--bbui-month-toolcards-selected-surface"),
+    ).toBe("var(--bb-color-selection, #dcece2)");
   });
 
   it("uses the error semantic color for negative months", () => {
@@ -101,7 +107,7 @@ describe("MonthToolcards", () => {
     );
   });
 
-  it("uses the sunken surface while pending and bypasses status lookup", () => {
+  it("uses the subtle border color while pending and bypasses status lookup", () => {
     const getMonthStatus = vi.fn<MonthToolcardsProps["getMonthStatus"]>();
 
     render(
@@ -116,7 +122,7 @@ describe("MonthToolcards", () => {
 
     expect(statusStrip).toHaveAttribute("data-month-status", "pending");
     expectInlineStyles(statusStrip, {
-      backgroundColor: "var(--bb-color-surface-sunken, #e0d1c0)",
+      backgroundColor: "var(--bb-color-border-subtle, #d6c6b4)",
     });
     expect(getMonthStatus).not.toHaveBeenCalled();
   });

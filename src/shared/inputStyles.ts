@@ -4,6 +4,7 @@ import { MantineContext, MantineProvider } from "@mantine/core";
 import type { ModalProps, PopoverProps } from "@mantine/core";
 import { useColorScheme } from "@mantine/hooks";
 import { budgetBoardColors } from "../colors";
+import { getEmphasisColor } from "./emphasisColor";
 import classes from "./inputStyles.module.css";
 
 type InputClassNames = Record<string, string | undefined>;
@@ -124,7 +125,10 @@ export function useBBUIInputStyles() {
   const colors = budgetBoardColors[colorScheme];
   const wrapperStyle = {
     "--bbui-input-background": `var(--bb-color-surface-input, ${colors.surfaceInput})`,
-    "--bbui-input-border": `var(--bb-color-border-subtle, ${colors.borderSubtle})`,
+    "--bbui-input-border": `var(--bb-color-border-input, ${colors.borderInput})`,
+    "--bbui-input-control-border": `var(--bb-color-border-subtle, ${colors.borderSubtle})`,
+    "--bbui-input-disabled-background": `var(--bb-color-surface-sunken, ${colors.surfaceSunken})`,
+    "--bbui-input-error": getEmphasisColor(colors, "error"),
     "--bbui-input-focus": `var(--bb-color-focus-ring, ${colors.focusRing})`,
     "--bbui-input-foreground": `var(--bb-color-text-primary, ${colors.textPrimary})`,
     "--bbui-input-placeholder": `var(--bb-color-text-muted, ${colors.textMuted})`,

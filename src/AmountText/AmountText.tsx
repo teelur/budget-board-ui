@@ -4,6 +4,8 @@ import { useColorScheme } from "@mantine/hooks";
 import type { TextProps } from "@mantine/core";
 import { budgetBoardColors } from "../colors";
 import type { BudgetBoardColorMode } from "../colors";
+import { getEmphasisColor } from "../shared/emphasisColor";
+import textClasses from "../shared/textStyles.module.css";
 
 export enum StatusColorType {
   Expense,
@@ -29,6 +31,44 @@ function getSemanticStatusColor(
   return `var(--bb-color-${color}, ${colors[color]})`;
 }
 
+function getStatusButtonColor(
+  amount: number,
+  total: number,
+  type: StatusColorType,
+  warningThreshold?: number,
+): StatusButtonColor | undefined {
+  if (type === StatusColorType.Income) {
+    return amount < total ? statusButtonColors.neutral : statusButtonColors.good;
+  }
+
+  if (type === StatusColorType.Expense) {
+    const invertedAmount = amount * -1;
+
+    if (invertedAmount > total) {
+      return statusButtonColors.bad;
+    }
+
+    if (
+      warningThreshold !== undefined &&
+      invertedAmount >= total * (warningThreshold / 100)
+    ) {
+      return statusButtonColors.warning;
+    }
+
+    return statusButtonColors.good;
+  }
+
+  if (type === StatusColorType.Total) {
+    return amount < 0 ? statusButtonColors.bad : statusButtonColors.good;
+  }
+
+  if (type === StatusColorType.Target) {
+    return amount < total ? statusButtonColors.bad : statusButtonColors.good;
+  }
+
+  return undefined;
+}
+
 export function getStatusColor(
   amount: number,
   total: number,
@@ -36,45 +76,11 @@ export function getStatusColor(
   warningThreshold?: number,
   colors: BudgetBoardColorMode = budgetBoardColors.light,
 ): string {
-  if (type === StatusColorType.Income) {
-    return getSemanticStatusColor(
-      amount < total ? statusButtonColors.neutral : statusButtonColors.good,
-      colors,
-    );
-  }
+  const color = getStatusButtonColor(amount, total, type, warningThreshold);
 
-  if (type === StatusColorType.Expense) {
-    const invertedAmount = amount * -1;
-
-    if (invertedAmount > total) {
-      return getSemanticStatusColor(statusButtonColors.bad, colors);
-    }
-
-    if (
-      warningThreshold !== undefined &&
-      invertedAmount >= total * (warningThreshold / 100)
-    ) {
-      return getSemanticStatusColor(statusButtonColors.warning, colors);
-    }
-
-    return getSemanticStatusColor(statusButtonColors.good, colors);
-  }
-
-  if (type === StatusColorType.Total) {
-    return getSemanticStatusColor(
-      amount < 0 ? statusButtonColors.bad : statusButtonColors.good,
-      colors,
-    );
-  }
-
-  if (type === StatusColorType.Target) {
-    return getSemanticStatusColor(
-      amount < total ? statusButtonColors.bad : statusButtonColors.good,
-      colors,
-    );
-  }
-
-  return `var(--bb-color-text, ${colors.textPrimary})`;
+  return color
+    ? getSemanticStatusColor(color, colors)
+    : `var(--bb-color-text, ${colors.textPrimary})`;
 }
 
 export interface AmountTextProps extends TextProps {
@@ -132,6 +138,7 @@ export function AmountText({
   invertSign = false,
   children,
   c,
+  className,
   fw,
   ...textProps
 }: AmountTextProps) {
@@ -143,25 +150,30 @@ export function AmountText({
       : mantineContext?.colorScheme === "dark"
         ? "dark"
         : "light";
+  const colors = budgetBoardColors[colorScheme];
+  const statusColor = getStatusButtonColor(
+    amount,
+    total ?? 0,
+    type,
+    warningThreshold,
+  );
   const resolvedColor =
     c ??
     (disableStatusColor || isSensitive
       ? undefined
-      : getStatusColor(
-          amount,
-          total ?? 0,
-          type,
-          warningThreshold,
-          colorScheme === "dark"
-            ? budgetBoardColors.dark
-            : budgetBoardColors.light,
-        ));
+      : statusColor
+        ? getEmphasisColor(colors, statusColor)
+        : `var(--bb-color-text, ${colors.textPrimary})`);
   const textPropsWithColor =
     resolvedColor === undefined
       ? textProps
       : { ...textProps, c: resolvedColor };
   const text = (
-    <Text {...textPropsWithColor} fw={fw ?? 600}>
+    <Text
+      {...textPropsWithColor}
+      className={[textClasses.data, className].filter(Boolean).join(" ")}
+      fw={fw ?? 600}
+    >
       {isSensitive
         ? sensitiveText
         : (children ??

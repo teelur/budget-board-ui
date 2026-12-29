@@ -55,7 +55,7 @@ describe("TagsInput", () => {
       .closest(`.${tagsInputClasses.pill}`);
 
     expectInlineStyles(root, {
-      "--bbui-input-background": "var(--bb-color-surface-input, #f1e7db)",
+      "--bbui-input-background": "var(--bb-color-surface-input, #fffdf9)",
       "--bbui-tags-pill-background":
         "var(--bb-color-surface-elevated, #fff9f1)",
     });

@@ -10,13 +10,15 @@ export type PopoverProps = MantinePopoverProps;
 
 function PopoverRoot({
   classNames,
+  radius,
+  shadow,
   styles,
   ...props
 }: PopoverProps): ReactElement {
   const { colorScheme, colors, hasMantineContext } = useBBUITheme();
   const popoverStyles = mergeStyles(styles, {
     dropdown: {
-      "--bbui-popover-background": `var(--bb-color-page, ${colors.page})`,
+      "--bbui-popover-background": `var(--bb-color-surface-overlay, ${colors.surfaceOverlay})`,
       "--bbui-popover-border": `var(--bb-color-border-subtle, ${colors.borderSubtle})`,
       "--bbui-popover-text": `var(--bb-color-text-primary, ${colors.textPrimary})`,
       "--bbui-popover-font": `var(--bb-font-body, ${budgetBoardTypography.body})`,
@@ -31,6 +33,8 @@ function PopoverRoot({
           dropdown: classes.dropdown,
         }) as NonNullable<PopoverProps["classNames"]>
       }
+      radius={radius ?? "md"}
+      shadow={shadow ?? "md"}
       styles={popoverStyles}
     />
   );

@@ -65,7 +65,7 @@ export function ActionIcon({
   color = "primary",
   disabled,
   loading = false,
-  size = "md",
+  size = "sm",
   style,
   type = "button",
   variant = "filled",

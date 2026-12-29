@@ -22,11 +22,11 @@ const buttonSizeLabels = {
   "compact-md": "Compact medium (32px)",
   "compact-lg": "Compact large (40px)",
   "compact-xl": "Compact extra large (48px)",
-  xs: "Extra small (28px)",
-  sm: "Small (32px)",
-  md: "Medium (40px)",
-  lg: "Large (48px)",
-  xl: "Extra large (56px)",
+  xs: "Extra small (30px)",
+  sm: "Small (36px)",
+  md: "Medium (42px)",
+  lg: "Large (50px)",
+  xl: "Extra large (60px)",
 } as const;
 
 const standardButtonSizes = buttonSizes.filter(
@@ -43,7 +43,7 @@ export function ButtonPage() {
   const [selectedColor, setSelectedColor] =
     useState<(typeof buttonColors)[number]>("primary");
   const [selectedSize, setSelectedSize] =
-    useState<(typeof buttonSizes)[number]>("md");
+    useState<(typeof buttonSizes)[number]>("sm");
   const [buttonLabel, setButtonLabel] = useState("Add transaction");
   const [leftSection, setLeftSection] = useState("+");
   const [rightSection, setRightSection] = useState(">");
@@ -552,7 +552,7 @@ ${playgroundProps.map((prop) => `  ${prop}`).join("\n")}
                   <td>
                     <code>{buttonSizes.join(" | ")}</code>
                   </td>
-                  <td>md</td>
+                  <td>sm; matches the default input height</td>
                 </tr>
                 <tr>
                   <th>style</th>

@@ -57,7 +57,7 @@ describe("NavbarLink", () => {
     expect(link).toHaveAttribute("type", "button");
     expect(link).toHaveAttribute("aria-label", "Open transactions navigation");
     expect(screen.getByText("Transactions")).toHaveStyle({
-      fontWeight: "600",
+      fontWeight: "500",
     });
     expect(
       screen
@@ -96,7 +96,7 @@ describe("NavbarLink", () => {
       "var(--bb-color-text-primary, #242321)",
     );
     expect(link.style.getPropertyValue("--bbui-navbar-link-hover")).toBe(
-      "var(--bb-color-surface-hover, #e6d9c9)",
+      "color-mix(in srgb, var(--bb-color-surface-hover, #e6d9c9) 92%, var(--bb-color-text-primary, #242321))",
     );
     expect(link.style.getPropertyValue("--bbui-navbar-link-active")).toBe(
       "var(--bb-color-selection, #dcece2)",

@@ -27,7 +27,7 @@
   line-height: 1.3;
 }
 
-.stepDescription {
+.root .stepDescription {
   color: var(--bbui-stepper-text-secondary);
   font-family: inherit;
   line-height: 1.4;

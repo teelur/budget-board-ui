@@ -201,4 +201,146 @@ describe("MonthlySpendingChart", () => {
     );
     expect(() => renderChart({ height: 0 })).toThrow(RangeError);
   });
+
+  it("formats axis ticks separately when requested", () => {
+    renderChart({ formatAxisValue: (value) => `axis ${value}` });
+
+    const ticks = Array.from(
+      screen
+        .getByTestId("monthly-spending-chart")
+        .querySelectorAll(".recharts-yAxis-tick-labels text"),
+      (tick) => tick.textContent,
+    );
+    expect(ticks.length).toBeGreaterThan(1);
+    expect(ticks.every((tick) => tick?.startsWith("axis "))).toBe(true);
+  });
+
+  it("uses round axis ticks and only horizontal grid lines", () => {
+    renderChart({ includeGrid: true });
+
+    const chart = screen.getByTestId("monthly-spending-chart");
+    expect(
+      Array.from(
+        chart.querySelectorAll(".recharts-yAxis-tick-labels text"),
+        (tick) => tick.textContent,
+      ),
+    ).toEqual(["$-50", "$0", "$50", "$100", "$150", "$200"]);
+    expect(
+      chart.querySelector(".recharts-cartesian-grid-horizontal"),
+    ).toBeInTheDocument();
+    expect(
+      chart.querySelector(".recharts-cartesian-grid-vertical"),
+    ).not.toBeInTheDocument();
+  });
+
+  it("angles month labels only when they do not fit", () => {
+    const { unmount } = renderChart();
+    const getMonth = () => screen.getByText("January 2026").closest("text");
+
+    expect(getMonth()).not.toHaveAttribute("transform");
+    unmount();
+
+    document.documentElement.dataset.chartWidth = "280";
+    renderChart();
+    expect(
+      document.querySelector(".recharts-xAxis-tick-labels text[transform*='rotate(-20']"),
+    ).toBeInTheDocument();
+  });
+
+  it("keeps bar amounts inside bars and clear of the average line", () => {
+    renderChart({
+      average: 150,
+      data: [
+        { month: "Jan", total: 160 },
+        { month: "Feb", total: 5 },
+      ],
+    });
+
+    const chart = screen.getByTestId("monthly-spending-chart");
+    const averageY = Number(
+      chart.querySelector(".recharts-reference-line line")?.getAttribute("y1"),
+    );
+    const inside = screen.getByText("$160");
+    const outside = screen.getByText("$5");
+
+    expect(inside).toHaveAttribute(
+      "fill",
+      "var(--bbui-monthly-spending-chart-bar-label)",
+    );
+    expect(Math.abs(Number(inside.getAttribute("y")) - averageY)).toBeGreaterThan(
+      8,
+    );
+    expect(outside).toHaveAttribute(
+      "fill",
+      "var(--bbui-monthly-spending-chart-axis)",
+    );
+  });
+
+  it("turns amounts sideways inside bars too narrow to hold them", () => {
+    document.documentElement.dataset.chartWidth = "240";
+    renderChart({
+      average: 1500,
+      data: ["Jan", "Feb", "Mar", "Apr", "May"].map((month) => ({
+        month,
+        total: 1800,
+      })),
+    });
+
+    const amounts = screen.getAllByText("$1,800");
+    expect(amounts).toHaveLength(5);
+    amounts.forEach((amount) => {
+      expect(amount).toHaveAttribute(
+        "transform",
+        expect.stringContaining("rotate(-90"),
+      );
+    });
+  });
+
+  it.each([100, 300])(
+    "keeps sideways amounts clear of a low average line at %i",
+    (average) => {
+      document.documentElement.dataset.chartWidth = "240";
+      renderChart({
+        average,
+        data: ["Jan", "Feb", "Mar", "Apr", "May"].map((month) => ({
+          month,
+          total: 1800,
+        })),
+      });
+
+      const averageY = Number(
+        screen
+          .getByTestId("monthly-spending-chart")
+          .querySelector(".recharts-reference-line line")
+          ?.getAttribute("y1"),
+      );
+
+      screen.getAllByText("$1,800").forEach((amount) => {
+        expect(amount.getAttribute("transform")).toContain("rotate(-90");
+        // The label reads upward from its y position, so it starts above the line.
+        expect(Number(amount.getAttribute("y"))).toBeLessThan(averageY);
+      });
+    },
+  );
+
+  it("keeps amounts outside short bars clear of the average line", () => {
+    renderChart({
+      average: 12,
+      data: [
+        { month: "Jan", total: 5 },
+        { month: "Feb", total: 200 },
+      ],
+    });
+
+    const averageY = Number(
+      screen
+        .getByTestId("monthly-spending-chart")
+        .querySelector(".recharts-reference-line line")
+        ?.getAttribute("y1"),
+    );
+
+    expect(
+      Math.abs(Number(screen.getByText("$5").getAttribute("y")) - averageY),
+    ).toBeGreaterThan(8);
+  });
 });

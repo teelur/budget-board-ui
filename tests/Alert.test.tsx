@@ -1,3 +1,4 @@
+import { getEmphasisColor } from "../src/shared/emphasisColor";
 import { createRef } from "react";
 import { MantineProvider } from "@mantine/core";
 import { fireEvent, render, screen } from "@testing-library/react";
@@ -24,9 +25,9 @@ describe("Alert", () => {
       "color-mix(in srgb, var(--bb-color-info, #1971c2) 12%, var(--bb-color-surface, #f8f1e8))",
     );
     expect(alert.style.getPropertyValue("--alert-color")).toBe(
-      "var(--bb-color-info, #1971c2)",
+      "var(--bb-color-info-emphasis, #14579a)",
     );
-    expect(alert.style.padding).toBe("0.5rem");
+    expect(alert.style.padding).toBe("0.75rem");
     expect(screen.getByText("Your transactions are ready.")).toBeInTheDocument();
   });
 
@@ -51,7 +52,7 @@ describe("Alert", () => {
       const alert = screen.getByRole("alert", { name: color });
       expect(alert).toHaveAttribute("data-budget-board-alert-color", color);
       expect(alert.style.getPropertyValue("--alert-color")).toBe(
-        `var(--bb-color-${color}, ${budgetBoardColors.light[color]})`,
+        getEmphasisColor(budgetBoardColors.light, color),
       );
     }
   });
@@ -83,12 +84,27 @@ describe("Alert", () => {
       screen.getByRole("alert", { name: "outline" }).style.getPropertyValue(
         "--alert-bd",
       ),
-    ).toBe("1px solid var(--bb-color-success, #27803d)");
+    ).toBe("1px solid var(--bb-color-success-emphasis, #1e6530)");
     expect(
       screen
         .getByRole("alert", { name: "transparent" })
         .style.getPropertyValue("--alert-bg"),
     ).toBe("transparent");
+  });
+
+  it("exposes the variant on the message that the text color rule excludes", () => {
+    render(
+      <>
+        <Alert variant="filled">Filled message</Alert>
+        <Alert variant="white">White message</Alert>
+      </>,
+    );
+
+    for (const variant of ["filled", "white"]) {
+      const message = screen.getByText(new RegExp(`${variant} message`, "i"));
+      expect(message).toHaveClass("mantine-Alert-message");
+      expect(message).toHaveAttribute("data-variant", variant);
+    }
   });
 
   it("preserves Mantine props, styles API, close behavior, and refs", () => {

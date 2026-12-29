@@ -73,10 +73,18 @@ function PaginationControlButton({
   );
 }
 
+const controlLabels = {
+  first: "First page",
+  previous: "Previous page",
+  next: "Next page",
+  last: "Last page",
+} as const;
+
 function withBBUIControlProps(
   getControlProps: PaginationProps["getControlProps"],
 ): NonNullable<PaginationProps["getControlProps"]> {
   return (control) => ({
+    "aria-label": controlLabels[control],
     component: PaginationControlButton,
     ...getControlProps?.(control),
   });

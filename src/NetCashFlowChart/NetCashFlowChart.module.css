@@ -50,27 +50,17 @@
 }
 
 .legendSwatch {
-  border-radius: 50%;
+  border-radius: 0.1875rem;
   flex: 0 0 0.65rem;
   height: 0.65rem;
 }
 
 .legendIncome {
-  background-color: color-mix(
-    in srgb,
-    var(--bbui-net-cash-flow-income) 40%,
-    transparent
-  );
-  border: 1px solid var(--bbui-net-cash-flow-income);
+  background-color: var(--bbui-net-cash-flow-income);
 }
 
 .legendSpending {
-  background-color: color-mix(
-    in srgb,
-    var(--bbui-net-cash-flow-spending) 40%,
-    transparent
-  );
-  border: 1px solid var(--bbui-net-cash-flow-spending);
+  background-color: var(--bbui-net-cash-flow-spending);
 }
 
 .legendNet {
@@ -118,7 +108,7 @@
 
 .tooltipMarker {
   background: var(--bbui-net-cash-flow-marker);
-  border-radius: 50%;
+  border-radius: 0.1875rem;
   height: 0.65rem;
   width: 0.65rem;
 }

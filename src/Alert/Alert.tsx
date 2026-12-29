@@ -1,9 +1,10 @@
-import { forwardRef } from "react";
+import { forwardRef, type CSSProperties } from "react";
 import {
   Alert as MantineAlert,
   type AlertProps as MantineAlertProps,
 } from "@mantine/core";
 import { buttonColors, type ButtonColor } from "../shared/buttonStyles";
+import { getEmphasisColor } from "../shared/emphasisColor";
 import { ensureBBUIMantineProvider, useBBUITheme } from "../shared/themeStyles";
 import classes from "./Alert.module.css";
 
@@ -38,6 +39,7 @@ function getSemanticVariables(
   colorScheme: ReturnType<typeof useBBUITheme>["colorScheme"],
 ) {
   const background = `var(--bb-color-${color}, ${colors[color]})`;
+  const emphasis = getEmphasisColor(colors, color);
   const content = `var(--bb-color-${color}-content, ${colors[`${color}Content` as keyof typeof colors]})`;
   const surface = `var(--bb-color-surface, ${colors.surface})`;
   const text = `var(--bb-color-text-primary, ${colors.textPrimary})`;
@@ -60,7 +62,7 @@ function getSemanticVariables(
       return {
         root: {
           "--alert-bg": `color-mix(in srgb, ${background} 12%, ${surface})`,
-          "--alert-color": background,
+          "--alert-color": emphasis,
           "--alert-bd": `1px solid color-mix(in srgb, ${background} 28%, ${border})`,
         },
       };
@@ -68,15 +70,15 @@ function getSemanticVariables(
       return {
         root: {
           "--alert-bg": "transparent",
-          "--alert-color": background,
-          "--alert-bd": `1px solid ${background}`,
+          "--alert-color": emphasis,
+          "--alert-bd": `1px solid ${emphasis}`,
         },
       };
     case "transparent":
       return {
         root: {
           "--alert-bg": "transparent",
-          "--alert-color": background,
+          "--alert-color": emphasis,
           "--alert-bd": "1px solid transparent",
         },
       };
@@ -84,7 +86,7 @@ function getSemanticVariables(
       return {
         root: {
           "--alert-bg": surface,
-          "--alert-color": background,
+          "--alert-color": emphasis,
           "--alert-bd": `1px solid ${border}`,
         },
       };
@@ -102,7 +104,7 @@ function getSemanticVariables(
 }
 
 const AlertRoot = forwardRef<HTMLDivElement, AlertProps>(function AlertRoot(
-  { className, color, p, vars, ...props },
+  { className, color, p, radius, style, vars, ...props },
   ref,
 ) {
   const { colorScheme, colors, hasMantineContext } = useBBUITheme();
@@ -151,8 +153,15 @@ const AlertRoot = forwardRef<HTMLDivElement, AlertProps>(function AlertRoot(
       {...props}
       className={[classes.root, className].filter(Boolean).join(" ")}
       data-budget-board-alert-color={semanticColor}
-      p={p ?? "0.5rem"}
+      p={p ?? "0.75rem"}
+      radius={radius ?? "md"}
       ref={ref}
+      style={[
+        {
+          "--bbui-alert-text": `var(--bb-color-text-primary, ${colors.textPrimary})`,
+        } as CSSProperties,
+        style,
+      ]}
       vars={mergedVars}
       {...(color === undefined ? {} : { color })}
     />

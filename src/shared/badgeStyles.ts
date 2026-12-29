@@ -3,6 +3,7 @@ import type {
   BudgetBoardColorMode,
   BudgetBoardContentColorKey,
 } from "../colors";
+import { getEmphasisColor } from "./emphasisColor";
 import { buttonColors, type ButtonColor } from "./buttonStyles";
 
 export const badgeColors = buttonColors;
@@ -23,13 +24,20 @@ export function getBadgeVariantStyles(
   variant: BadgeVariant,
 ): BadgeStyle {
   const background = `var(--bb-color-${color}, ${colors[color]})`;
+  const emphasis = getEmphasisColor(colors, color);
   const content = `var(--bb-color-${color}-content, ${colors[`${color}Content` as BudgetBoardContentColorKey]})`;
   const colorToken = `var(--budget-board-badge-${color}`;
 
   if (variant === "light") {
+    // Neutral is already a pale fill, so tinting it further would hide the badge.
+    const lightBackground =
+      color === "neutral"
+        ? background
+        : `color-mix(in srgb, ${background} 14%, transparent)`;
+
     return {
-      "--bbui-badge-bg": `${colorToken}-light-background, color-mix(in srgb, ${background} 14%, transparent))`,
-      "--bbui-badge-color": `${colorToken}-light-color, ${background})`,
+      "--bbui-badge-bg": `${colorToken}-light-background, ${lightBackground})`,
+      "--bbui-badge-color": `${colorToken}-light-color, ${emphasis})`,
       "--bbui-badge-border": "transparent",
     };
   }
@@ -37,15 +45,15 @@ export function getBadgeVariantStyles(
   if (variant === "outline") {
     return {
       "--bbui-badge-bg": "transparent",
-      "--bbui-badge-color": `${colorToken}-outline-color, ${background})`,
-      "--bbui-badge-border": `${colorToken}-outline-border, ${background})`,
+      "--bbui-badge-color": `${colorToken}-outline-color, ${emphasis})`,
+      "--bbui-badge-border": `${colorToken}-outline-border, ${emphasis})`,
     };
   }
 
   if (variant === "ghost") {
     return {
       "--bbui-badge-bg": "transparent",
-      "--bbui-badge-color": `${colorToken}-ghost-color, ${background})`,
+      "--bbui-badge-color": `${colorToken}-ghost-color, ${emphasis})`,
       "--bbui-badge-border": "transparent",
     };
   }

@@ -13,17 +13,18 @@ export function Modal({
   children,
   classNames,
   p,
+  radius,
   styles,
   title,
   ...props
 }: ModalProps): ReactElement {
   const { colorScheme, colors, hasMantineContext } = useBBUITheme();
-  const pageBackground = `var(--bb-color-page, ${colors.page})`;
   const modalStyles = mergeStyles(styles, {
     content: {
-      "--bbui-modal-background": pageBackground,
+      "--bbui-modal-background": `var(--bb-color-surface-overlay, ${colors.surfaceOverlay})`,
       "--bbui-modal-border": `var(--bb-color-border-subtle, ${colors.borderSubtle})`,
       "--bbui-modal-title": `var(--bb-color-text-heading, ${colors.textHeading})`,
+      "--bbui-modal-focus": `var(--bb-color-focus-ring, ${colors.focusRing})`,
       "--bbui-modal-body": `var(--bb-color-text-primary, ${colors.textPrimary})`,
       "--bbui-modal-body-font": `var(--bb-font-body, ${budgetBoardTypography.body})`,
     } as CSSProperties,
@@ -54,6 +55,7 @@ export function Modal({
         }) as NonNullable<ModalProps["classNames"]>
       }
       p={p ?? "0.5rem"}
+      radius={radius ?? "md"}
       styles={modalStyles}
     >
       {children}

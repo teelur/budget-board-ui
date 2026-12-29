@@ -34,24 +34,24 @@ function BudgetTable({
         <Table.Thead>
           <Table.Tr>
             <Table.Th scope="col">Category</Table.Th>
-            <Table.Th scope="col">Budget</Table.Th>
-            <Table.Th scope="col">Actual</Table.Th>
+            <Table.Th scope="col" ta="right">Budget</Table.Th>
+            <Table.Th scope="col" ta="right">Actual</Table.Th>
           </Table.Tr>
         </Table.Thead>
         <Table.Tbody>
           {budgetRows.map((row) => (
             <Table.Tr key={row.category}>
               <Table.Td>{row.category}</Table.Td>
-              <Table.Td>{row.budget}</Table.Td>
-              <Table.Td>{row.actual}</Table.Td>
+              <Table.Td ta="right">{row.budget}</Table.Td>
+              <Table.Td ta="right">{row.actual}</Table.Td>
             </Table.Tr>
           ))}
         </Table.Tbody>
         <Table.Tfoot>
           <Table.Tr>
             <Table.Th scope="row">Total</Table.Th>
-            <Table.Th scope="row">$2,000</Table.Th>
-            <Table.Th scope="row">$1,946</Table.Th>
+            <Table.Td fw={600} ta="right">$2,000</Table.Td>
+            <Table.Td fw={600} ta="right">$1,946</Table.Td>
           </Table.Tr>
         </Table.Tfoot>
         <Table.Caption>Monthly category budgets and spending</Table.Caption>
@@ -93,16 +93,16 @@ export function TablePage() {
       </BodyText>
 
       <ComponentDemoSection
-        description="Build accessible tables with Mantine's compound sections. The scroll container keeps wide tables usable on narrow screens."
+        description="Build accessible tables with Mantine's compound sections. The scroll container keeps wide tables usable on narrow screens. Numbers use equal-width digits; right-align amount columns with ta='right' so they line up."
         id="table-basic"
         title="Budget summary"
         code={`<Table.ScrollContainer minWidth="32rem" type="native">
-  <Table aria-label="Monthly category budget" highlightOnHover striped>
+  <Table aria-label="Monthly category budget" highlightOnHover withTableBorder>
     <Table.Thead>
       <Table.Tr>
         <Table.Th scope="col">Category</Table.Th>
-        <Table.Th scope="col">Budget</Table.Th>
-        <Table.Th scope="col">Actual</Table.Th>
+        <Table.Th scope="col" ta="right">Budget</Table.Th>
+        <Table.Th scope="col" ta="right">Actual</Table.Th>
       </Table.Tr>
     </Table.Thead>
     <Table.Tbody>{/* Table.Tr and Table.Td rows */}</Table.Tbody>
@@ -112,7 +112,7 @@ export function TablePage() {
       >
         <BudgetTable
           highlightOnHover
-          striped="odd"
+          striped={false}
           withColumnBorders={false}
           withTableBorder
         />
@@ -139,7 +139,7 @@ export function TablePage() {
         ]}
         defaultValues={{
           highlightOnHover: true,
-          striped: "odd",
+          striped: "none",
           withColumnBorders: false,
           withTableBorder: true,
         }}
@@ -163,8 +163,8 @@ export function TablePage() {
         childrenCode={`<Table.Thead>
   <Table.Tr>
     <Table.Th scope="col">Category</Table.Th>
-    <Table.Th scope="col">Budget</Table.Th>
-    <Table.Th scope="col">Actual</Table.Th>
+    <Table.Th scope="col" ta="right">Budget</Table.Th>
+    <Table.Th scope="col" ta="right">Actual</Table.Th>
   </Table.Tr>
 </Table.Thead>
 <Table.Tbody>{/* Table.Tr and Table.Td rows */}</Table.Tbody>
