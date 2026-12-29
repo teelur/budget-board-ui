@@ -99,6 +99,14 @@ export {
   type ButtonVariant,
 } from "./Button/Button";
 
+export {
+  Calendar,
+  calendarItemColors,
+  type CalendarItem,
+  type CalendarItemColor,
+  type CalendarProps,
+} from "./Calendar/Calendar";
+
 export { Checkbox, type CheckboxProps } from "./Checkbox/Checkbox";
 
 export {

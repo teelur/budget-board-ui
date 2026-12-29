@@ -1,0 +1,136 @@
+/* Slots are scoped to the root to outrank Mantine regardless of import order. */
+.calendar {
+  color: var(--bbui-calendar-text);
+}
+
+.calendar[data-full-width] {
+  width: 100%;
+}
+
+.calendar .headerControl,
+.calendar .pickerControl {
+  color: var(--bbui-calendar-text);
+  font-weight: 600;
+}
+
+.calendar .weekday {
+  color: var(--bbui-calendar-muted);
+}
+
+.calendar .day {
+  width: 100%;
+  height: max(
+    2.25rem,
+    calc(1.875rem + var(--bbui-calendar-item-lines) * 1.125rem)
+  );
+  min-height: 0;
+  overflow: hidden;
+  aspect-ratio: auto;
+  border: 1px solid var(--bbui-calendar-border);
+  color: var(--bbui-calendar-text);
+}
+
+.calendar .headerControl:hover:not(:disabled),
+.calendar .pickerControl:hover:not(:disabled):not([data-selected]),
+.calendar .day:hover:not(:disabled):not([data-selected]) {
+  background-color: var(--bbui-calendar-hover);
+}
+
+.calendar .day[data-today][data-highlight-today] {
+  border-color: var(--bbui-calendar-emphasis);
+}
+
+.day[data-today][data-highlight-today] .dayNumber {
+  color: var(--bbui-calendar-emphasis);
+  font-weight: 700;
+}
+
+.calendar .day[data-selected],
+.calendar .day[data-selected]:hover:not(:disabled),
+.calendar .pickerControl[data-selected],
+.calendar .pickerControl[data-selected]:hover:not(:disabled) {
+  background-color: var(--bbui-calendar-selection);
+  color: var(--bbui-calendar-text);
+}
+
+/* Inset, so neighboring days do not cover the ring. */
+.calendar .headerControl:focus-visible,
+.calendar .pickerControl:focus-visible,
+.calendar .day:focus-visible {
+  outline: 2px solid var(--bbui-calendar-focus);
+  outline-offset: -2px;
+}
+
+.dayContent {
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+  width: 100%;
+  height: 100%;
+  padding: 0.25rem;
+  text-align: start;
+}
+
+.dayNumber {
+  font-size: var(--mantine-font-size-sm);
+  line-height: 1.25rem;
+}
+
+.items {
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+  min-width: 0;
+}
+
+.item,
+.more {
+  overflow: hidden;
+  font-size: var(--mantine-font-size-xs);
+  line-height: 1rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.item {
+  padding-inline-start: 0.25rem;
+  border-inline-start: 3px solid var(--bbui-calendar-item-color);
+}
+
+.item[data-struck-through] .itemLabel {
+  text-decoration: line-through;
+}
+
+.more {
+  color: var(--bbui-calendar-muted);
+}
+
+/* Labels do not fit on a phone, so each item becomes a dot. */
+@media (max-width: 48em) {
+  .calendar[data-with-items] .day {
+    height: 3.25rem;
+  }
+
+  .dayContent {
+    align-items: center;
+  }
+
+  .items {
+    flex-flow: row wrap;
+    justify-content: center;
+  }
+
+  .item {
+    width: 0.375rem;
+    height: 0.375rem;
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+    background-color: var(--bbui-calendar-item-color);
+  }
+
+  .itemLabel,
+  .more {
+    display: none;
+  }
+}

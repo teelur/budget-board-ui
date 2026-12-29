@@ -17,6 +17,7 @@ import { AppShellPage } from "./pages/AppShellPage/AppShellPage";
 import { AutocompletePage } from "./pages/AutocompletePage/AutocompletePage";
 import { BadgePage } from "./pages/BadgePage/BadgePage";
 import { ButtonPage } from "./pages/ButtonPage/ButtonPage";
+import { CalendarPage } from "./pages/CalendarPage/CalendarPage";
 import { CardPage } from "./pages/CardPage/CardPage";
 import { SpotlightCardsPage } from "./pages/SpotlightCardsPage/SpotlightCardsPage";
 import { CheckboxPage } from "./pages/CheckboxPage/CheckboxPage";
@@ -261,6 +262,7 @@ export function App() {
                 </a>
                 <a href="#amount-text">AmountText</a>
                 <a href="#badge">Badge</a>
+                <a href="#calendar">Calendar</a>
                 <a href="#code">Code</a>
                 <a href="#table">Table</a>
                 <a href="#text-components">
@@ -473,6 +475,7 @@ export function App() {
                 </div>
                 <AmountTextPage />
                 <BadgePage />
+                <CalendarPage />
                 <CodePage />
                 <TablePage />
                 <TextComponentsPage />
