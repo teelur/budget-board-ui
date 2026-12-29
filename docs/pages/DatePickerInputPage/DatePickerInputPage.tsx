@@ -203,6 +203,15 @@ const [range, setRange] = useState<[string | null, string | null]>([null, null])
                   <td>false</td>
                 </tr>
                 <tr>
+                  <th>clearButtonProps</th>
+                  <td>
+                    <code>InputClearButtonProps</code>
+                  </td>
+                  <td>
+                    aria-label defaults to “Clear date”; override it to translate
+                  </td>
+                </tr>
+                <tr>
                   <th>className / classNames / styles</th>
                   <td>
                     <code>Mantine DatePickerInput styles API</code>

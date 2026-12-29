@@ -73,8 +73,13 @@ interface LabelPosition {
 const compactBreakpoint = 720;
 const compactViewWidth = 320;
 const compactViewHeight = 280;
+const compactEdgeSpacing = 8;
 const compactRadius = 120;
 const wideRadius = 142;
+const categoryInnerRadius = 57;
+const categoryOuterRadius = 94;
+const subcategoryInnerRadius = 99;
+const singleRingInnerRadius = 72;
 const wideViewHeight = 445;
 const labelMinPercent = 0.01;
 const labelSpacing = 20;
@@ -155,6 +160,7 @@ function createSegments(
   colorScheme: "light" | "dark",
   toneTarget: string,
   outerRadius: number,
+  radiusScale: number,
 ) {
   const categories: ChartSegment[] = [];
   const subcategories: ChartSegment[] = [];
@@ -178,8 +184,12 @@ function createSegments(
       percent: category.value / total,
       startAngle: nextAngle,
       endAngle: nextAngle + categorySweep,
-      innerRadius: showSubcategories ? 57 : 72,
-      outerRadius: showSubcategories ? 94 : outerRadius,
+      innerRadius:
+        (showSubcategories ? categoryInnerRadius : singleRingInnerRadius) *
+        radiusScale,
+      outerRadius: showSubcategories
+        ? categoryOuterRadius * radiusScale
+        : outerRadius,
     });
 
     if (showSubcategories) {
@@ -217,7 +227,7 @@ function createSegments(
             percent: subcategory.value / total,
           startAngle: childAngle,
           endAngle: childAngle + childSweep,
-          innerRadius: 99,
+          innerRadius: subcategoryInnerRadius * radiusScale,
           outerRadius,
         });
 
@@ -357,8 +367,11 @@ export function SpendingCategoriesChart({
   const isCompact = width < compactBreakpoint;
   const subcategoryToneTarget =
     colorScheme === "dark" ? colors.textMetadata : colors.textHeading;
-  const chartWidth = isCompact ? Math.max(width, compactViewWidth) : width;
-  const outerRadius = isCompact ? compactRadius : wideRadius;
+  const chartWidth = width > 0 ? width : compactViewWidth;
+  const radiusScale = isCompact
+    ? Math.min(1, (chartWidth / 2 - compactEdgeSpacing) / compactRadius)
+    : 1;
+  const outerRadius = isCompact ? compactRadius * radiusScale : wideRadius;
   const total = useMemo(() => {
     validateData(data);
     return data.reduce((sum, category) => sum + category.value, 0);
@@ -372,11 +385,13 @@ export function SpendingCategoriesChart({
         colorScheme,
         subcategoryToneTarget,
         outerRadius,
+        radiusScale,
       ),
     [
       colorScheme,
       data,
       outerRadius,
+      radiusScale,
       showSubcategories,
       subcategoryToneTarget,
       total,
@@ -537,13 +552,21 @@ export function SpendingCategoriesChart({
                 data={segments.categories}
                 dataKey="value"
                 endAngle={270}
-                innerRadius={showSubcategories ? 57 : 72}
+                innerRadius={
+                  (showSubcategories
+                    ? categoryInnerRadius
+                    : singleRingInnerRadius) * radiusScale
+                }
                 animationBegin={0}
                 animationDuration={700}
                 animationEasing="ease-out"
                 isAnimationActive="auto"
                 nameKey="name"
-                outerRadius={showSubcategories ? 94 : outerRadius}
+                outerRadius={
+                  showSubcategories
+                    ? categoryOuterRadius * radiusScale
+                    : outerRadius
+                }
                 shape={renderSegment}
                 startAngle={-90}
               />
@@ -554,7 +577,7 @@ export function SpendingCategoriesChart({
                   data={segments.subcategories}
                   dataKey="value"
                   endAngle={270}
-                  innerRadius={99}
+                  innerRadius={subcategoryInnerRadius * radiusScale}
                   animationBegin={0}
                   animationDuration={700}
                   animationEasing="ease-out"

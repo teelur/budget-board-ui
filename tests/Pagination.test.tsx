@@ -215,4 +215,22 @@ describe("Pagination", () => {
       }),
     ).toBeInTheDocument();
   });
+
+  it("names the navigation controls and lets consumers translate them", () => {
+    const { rerender } = render(<Pagination total={5} withEdges />);
+
+    for (const name of ["First page", "Previous page", "Next page", "Last page"]) {
+      expect(screen.getByRole("button", { name })).toBeInTheDocument();
+    }
+
+    rerender(
+      <Pagination
+        getControlProps={(control) => ({ "aria-label": `custom ${control}` })}
+        total={5}
+      />,
+    );
+    expect(
+      screen.getByRole("button", { name: "custom next" }),
+    ).toBeInTheDocument();
+  });
 });

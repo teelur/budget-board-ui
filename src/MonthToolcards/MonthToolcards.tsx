@@ -1,5 +1,5 @@
 import { useState } from "react";
-import type { Dispatch, SetStateAction } from "react";
+import type { CSSProperties, Dispatch, SetStateAction } from "react";
 import { useElementSize } from "@mantine/hooks";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { ActionIcon } from "../ActionIcon/ActionIcon";
@@ -81,7 +81,16 @@ export function MonthToolcards({
   };
 
   return (
-    <div className={classes.root} ref={ref}>
+    <div
+      className={classes.root}
+      ref={ref}
+      style={
+        {
+          "--bbui-month-toolcards-selected-border": `var(--bb-color-primary, ${colors.primary})`,
+          "--bbui-month-toolcards-selected-surface": `var(--bb-color-selection, ${colors.selection})`,
+        } as CSSProperties
+      }
+    >
       <ActionIcon
         aria-label={olderMonthsLabel}
         className={classes.navButton}
@@ -106,7 +115,7 @@ export function MonthToolcards({
               ? `var(--bb-color-success, ${colors.success})`
               : status === "negative"
                 ? `var(--bb-color-error, ${colors.error})`
-                : `var(--bb-color-surface-sunken, ${colors.surfaceSunken})`;
+                : `var(--bb-color-border-subtle, ${colors.borderSubtle})`;
 
           return (
             <Card
@@ -118,24 +127,24 @@ export function MonthToolcards({
               hoverable
               key={date.getTime()}
               onClick={() => handleClick(date)}
-              p="0.125rem"
+              p="0.5rem 0.25rem"
               selected={isSelected}
               type="button"
               w="60px"
             >
               <div className={classes.cardContent}>
+                <BodyText component="span" fw={600} lh={1.3} m={0} size="sm">
+                  {monthFormatter.format(date)}
+                </BodyText>
+                <BodyText component="span" lh={1.3} m={0} size="xs" tone="secondary">
+                  {yearFormatter.format(date)}
+                </BodyText>
                 <div
                   aria-hidden="true"
                   className={classes.statusStrip}
                   data-month-status={status}
                   style={{ backgroundColor: statusColor }}
                 />
-                <BodyText component="span" fw={500} m={0} size="sm">
-                  {monthFormatter.format(date)}
-                </BodyText>
-                <BodyText component="span" m={0} size="xs" tone="secondary">
-                  {yearFormatter.format(date)}
-                </BodyText>
               </div>
             </Card>
           );

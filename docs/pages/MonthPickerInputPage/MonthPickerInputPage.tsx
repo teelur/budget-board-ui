@@ -301,6 +301,15 @@ const [range, setRange] = useState<[string | null, string | null]>([
                   <td>defaults: false</td>
                 </tr>
                 <tr>
+                  <th>clearButtonProps</th>
+                  <td>
+                    <code>InputClearButtonProps</code>
+                  </td>
+                  <td>
+                    aria-label defaults to “Clear month”; override it to translate
+                  </td>
+                </tr>
+                <tr>
                   <th>size</th>
                   <td>
                     <code>xs | sm | md | lg | xl</code>

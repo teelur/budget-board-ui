@@ -156,4 +156,21 @@ describe("DateInput", () => {
       dropdown?.style.getPropertyValue("--bbui-calendar-selection-foreground"),
     ).toBe("var(--bb-color-text-primary, #f2f0eb)");
   });
+
+  it("names the clear button and lets consumers translate it", () => {
+    const { rerender } = render(
+      <DateInput aria-label="Period" clearable defaultValue="2025-06-15" />,
+    );
+    expect(screen.getByRole("button", { name: "Clear date" })).toBeInTheDocument();
+
+    rerender(
+      <DateInput
+        aria-label="Period"
+        clearable
+        clearButtonProps={{ "aria-label": "Effacer" }}
+        defaultValue="2025-06-15"
+      />,
+    );
+    expect(screen.getByRole("button", { name: "Effacer" })).toBeInTheDocument();
+  });
 });

@@ -202,4 +202,21 @@ describe("DatePickerInput", () => {
     expect(trigger).toHaveTextContent("2025-06-01");
     expect(trigger).toHaveTextContent("2025-06-05");
   });
+
+  it("names the clear button and lets consumers translate it", () => {
+    const { rerender } = render(
+      <DatePickerInput aria-label="Period" clearable defaultValue="2025-06-15" />,
+    );
+    expect(screen.getByRole("button", { name: "Clear date" })).toBeInTheDocument();
+
+    rerender(
+      <DatePickerInput
+        aria-label="Period"
+        clearable
+        clearButtonProps={{ "aria-label": "Effacer" }}
+        defaultValue="2025-06-15"
+      />,
+    );
+    expect(screen.getByRole("button", { name: "Effacer" })).toBeInTheDocument();
+  });
 });

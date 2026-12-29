@@ -2,6 +2,7 @@ import { useState } from "react";
 import { BodyText, HeadingText, MonthToolcards } from "../../../src";
 import type { MonthToolcardStatus } from "../../../src";
 import { ApiPlayground } from "../../components/ApiPlayground/ApiPlayground";
+import { ComponentDemoSection } from "../../components/ComponentDemoSection/ComponentDemoSection";
 import demoStyles from "../../components/ComponentDemoSection/ComponentDemoSection.module.css";
 import pageStyles from "../Page.module.css";
 
@@ -79,9 +80,31 @@ export function MonthToolcardsPage() {
       >
         A responsive month selector with controlled single or multiple
         selection, previous and future month navigation, and positive, neutral,
-        negative, and pending states. The status strip uses BBUI semantic
-        success, error, and sunken-surface colors.
+        negative, and pending states. A slim status bar under each month uses
+        BBUI semantic success, error, and subtle-border colors.
       </BodyText>
+
+      <ComponentDemoSection
+        code={`<MonthToolcards
+  allowSelectMultiple
+  getMonthStatus={getMonthStatus}
+  isPending={false}
+  selectedDates={selectedDates}
+  setSelectedDates={setSelectedDates}
+/>`}
+        description="The bar under each month shows its status, and selected months use the selection surface with a primary border. The number of months adapts to the available width."
+        id="month-toolcards-basic"
+        title="Status and selection"
+      >
+        <div style={{ minWidth: 0, width: "100%" }}>
+          <MonthToolcardsPreview
+            allowFutureMonths={false}
+            allowSelectMultiple
+            isPending={false}
+            locale="en-US"
+          />
+        </div>
+      </ComponentDemoSection>
 
       <ApiPlayground
         componentName="MonthToolcards"
@@ -173,8 +196,8 @@ export function MonthToolcardsPage() {
                   <td>
                     Returns <code>positive</code>, <code>neutral</code>, or{" "}
                     <code>negative</code>. Positive and negative use the
-                    semantic success and error tokens; neutral uses the sunken
-                    surface token.
+                    semantic success and error tokens; neutral uses the subtle
+                    border token.
                   </td>
                 </tr>
                 <tr>
@@ -183,7 +206,7 @@ export function MonthToolcardsPage() {
                     <code>boolean</code>
                   </td>
                   <td>
-                    When true, status strips use the sunken surface and status
+                    When true, status bars use the subtle border color and status
                     lookup is skipped.
                   </td>
                 </tr>

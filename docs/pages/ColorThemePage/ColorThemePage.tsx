@@ -116,16 +116,16 @@ const darkColors = [
 ] as const;
 
 const graphColorNames = [
+  "Forest",
   "Blue",
-  "Teal",
-  "Green",
-  "Olive",
-  "Gold",
   "Orange",
-  "Terracotta",
-  "Red",
+  "Plum",
+  "Gold",
   "Rose",
+  "Teal",
+  "Olive",
   "Violet",
+  "Brown",
 ] as const;
 
 const surfaceRoles = [
@@ -638,7 +638,9 @@ export function ColorThemePage({ colorMode }: { colorMode: ColorMode }) {
           All BBUI graphs share these ten categorical colors. Use{" "}
           <code>{`getBudgetBoardDataColor(index, "${colorMode}")`}</code> for
           stable indexed selection; hue identity is preserved across themes and
-          indexes cycle after ten. Spending category subcategories use five
+          indexes cycle after ten. The order
+          keeps neighboring colors distinguishable, but pair them with labels
+          or a legend rather than relying on color alone. Spending category subcategories use five
           tonal variations of their parent color and cycle after five siblings.
         </BodyText>
         <div className={styles.graphColorGrid}>

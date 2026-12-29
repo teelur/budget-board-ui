@@ -6,6 +6,7 @@ import {
   CartesianGrid,
   ComposedChart,
   Line,
+  ReferenceLine,
   Tooltip,
   XAxis,
   YAxis,
@@ -14,6 +15,11 @@ import { BodyText } from "../BodyText/BodyText";
 import { Skeleton } from "../Skeleton/Skeleton";
 import { budgetBoardTypography } from "../theme";
 import { useBBUITheme, ensureBBUIMantineProvider } from "../shared/themeStyles";
+import {
+  chartBarMaxSize,
+  chartGridOpacity,
+  createStackedBarShape,
+} from "../shared/chartBars";
 import classes from "./NetCashFlowChart.module.css";
 
 export interface NetCashFlowChartData {
@@ -36,11 +42,19 @@ export interface NetCashFlowChartProps extends Omit<
   ariaLabel: string;
   data: NetCashFlowChartData[];
   emptyMessage?: ReactNode;
+  /** Formats y-axis ticks; defaults to `formatValue`. */
+  formatAxisValue?: (value: number) => string;
   formatValue: (value: number) => string;
   height?: number;
   isLoading?: boolean;
   seriesLabels: NetCashFlowChartSeriesLabels;
 }
+
+const barKeys = ["income", "spending"] as const;
+const barShapes = {
+  income: createStackedBarShape(barKeys, "income"),
+  spending: createStackedBarShape(barKeys, "spending"),
+};
 
 type SeriesKey = keyof NetCashFlowChartSeriesLabels;
 
@@ -70,6 +84,7 @@ export function NetCashFlowChart({
   className,
   data,
   emptyMessage = "No cash flow data available.",
+  formatAxisValue,
   formatValue,
   height = 400,
   isLoading = false,
@@ -88,12 +103,6 @@ export function NetCashFlowChart({
     validateData(data);
     return data;
   }, [data]);
-  const getFillOpacity = (seriesKey: SeriesKey, defaultOpacity: number) =>
-    activeSeriesKey === null
-      ? defaultOpacity
-      : activeSeriesKey === seriesKey
-        ? 0.8
-        : defaultOpacity;
   const getStrokeOpacity = (seriesKey: SeriesKey) =>
     activeSeriesKey === null || activeSeriesKey === seriesKey ? 1 : 0.25;
 
@@ -113,6 +122,7 @@ export function NetCashFlowChart({
     "--bbui-net-cash-flow-income": `var(--bb-color-success, ${colors.success})`,
     "--bbui-net-cash-flow-net": `var(--bb-color-text-primary, ${colors.textPrimary})`,
     "--bbui-net-cash-flow-spending": `var(--bb-color-error, ${colors.error})`,
+    "--bbui-net-cash-flow-surface": `var(--bb-color-surface, ${colors.surface})`,
     "--bbui-net-cash-flow-tooltip-border": `var(--bb-color-border-subtle, ${colors.borderSubtle})`,
     "--bbui-net-cash-flow-tooltip-surface": `var(--bb-color-surface-overlay, ${colors.surfaceOverlay})`,
   } as CSSProperties;
@@ -178,11 +188,11 @@ export function NetCashFlowChart({
             >
               <CartesianGrid
                 stroke="var(--bbui-net-cash-flow-border)"
-                strokeDasharray="3 3"
+                strokeOpacity={chartGridOpacity}
                 vertical={false}
               />
               <XAxis
-                axisLine={{ stroke: "var(--bbui-net-cash-flow-border)" }}
+                axisLine={false}
                 dataKey="month"
                 tick={{
                   fill: "var(--bbui-net-cash-flow-axis)",
@@ -199,7 +209,7 @@ export function NetCashFlowChart({
                   fontFamily: "var(--bbui-net-cash-flow-font-body)",
                   fontSize: "var(--mantine-font-size-xs, 0.75rem)",
                 }}
-                tickFormatter={formatValue}
+                tickFormatter={formatAxisValue ?? formatValue}
                 tickLine={false}
                 width={72}
               />
@@ -265,18 +275,17 @@ export function NetCashFlowChart({
                 cursor={{ fill: "var(--bbui-net-cash-flow-hover)" }}
                 wrapperStyle={{ outline: "none" }}
               />
+              <ReferenceLine stroke="var(--bbui-net-cash-flow-border)" y={0} />
               <Bar
                 {...(activeSeriesKey !== null && activeSeriesKey !== "income"
                   ? { className: classes.seriesDimmed }
                   : {})}
                 dataKey="income"
                 fill={seriesColors.income}
-                fillOpacity={getFillOpacity("income", 0.4)}
+                maxBarSize={chartBarMaxSize}
                 name={seriesLabels.income}
+                shape={barShapes.income}
                 stackId="cash-flow"
-                stroke={seriesColors.income}
-                strokeOpacity={1}
-                {...(activeSeriesKey === "income" ? { strokeWidth: 2 } : {})}
               />
               <Bar
                 {...(activeSeriesKey !== null && activeSeriesKey !== "spending"
@@ -284,19 +293,26 @@ export function NetCashFlowChart({
                   : {})}
                 dataKey="spending"
                 fill={seriesColors.spending}
-                fillOpacity={getFillOpacity("spending", 0.4)}
+                maxBarSize={chartBarMaxSize}
                 name={seriesLabels.spending}
+                shape={barShapes.spending}
                 stackId="cash-flow"
-                stroke={seriesColors.spending}
-                strokeOpacity={1}
-                {...(activeSeriesKey === "spending"
-                  ? { strokeWidth: 2 }
-                  : {})}
               />
               <Line
-                activeDot={{ r: 4 }}
+                activeDot={{
+                  fill: seriesColors.net,
+                  r: 5.5,
+                  stroke: "var(--bbui-net-cash-flow-surface)",
+                  strokeWidth: 2,
+                }}
                 dataKey="net"
-                dot={{ r: 3 }}
+                dot={{
+                  fill: seriesColors.net,
+                  fillOpacity: getStrokeOpacity("net"),
+                  r: 4.5,
+                  stroke: "var(--bbui-net-cash-flow-surface)",
+                  strokeWidth: 2,
+                }}
                 name={seriesLabels.net}
                 stroke={seriesColors.net}
                 strokeOpacity={getStrokeOpacity("net")}

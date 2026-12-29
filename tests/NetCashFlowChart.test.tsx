@@ -88,7 +88,7 @@ describe("NetCashFlowChart", () => {
     ).toHaveLength(chartData.length);
     expect(
       chart.querySelector(".recharts-line-dots .recharts-dot"),
-    ).toHaveAttribute("r", "3");
+    ).toHaveAttribute("r", "4.5");
     expect(screen.getByText("August 2026")).toBeInTheDocument();
     expect(screen.getByText("Income")).toBeInTheDocument();
     expect(screen.getByText("Spending")).toBeInTheDocument();
@@ -243,5 +243,18 @@ describe("NetCashFlowChart", () => {
     ).toThrow(RangeError);
 
     expect(() => renderChart({ height: 0 })).toThrow(RangeError);
+  });
+
+  it("formats axis ticks separately when requested", () => {
+    renderChart({ formatAxisValue: (value) => `axis ${value}` });
+
+    const ticks = Array.from(
+      screen
+        .getByTestId("net-cash-flow-chart")
+        .querySelectorAll(".recharts-yAxis-tick-labels text"),
+      (tick) => tick.textContent,
+    );
+    expect(ticks.length).toBeGreaterThan(1);
+    expect(ticks.every((tick) => tick?.startsWith("axis "))).toBe(true);
   });
 });

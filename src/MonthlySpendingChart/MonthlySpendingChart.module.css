@@ -13,6 +13,18 @@
   min-width: 0;
 }
 
+.averageLabel {
+  align-items: center;
+  display: flex;
+  gap: 0.5rem;
+  min-width: 0;
+}
+
+.averageSwatch {
+  border-top: 2px dashed var(--bbui-monthly-spending-chart-average);
+  flex: 0 0 1.25rem;
+}
+
 .chartViewport {
   min-width: 0;
   width: 100%;

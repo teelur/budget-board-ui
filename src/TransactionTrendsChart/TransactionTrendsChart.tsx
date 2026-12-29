@@ -15,6 +15,7 @@ import { Skeleton } from "../Skeleton/Skeleton";
 import { getBudgetBoardDataColor } from "../colors";
 import { budgetBoardTypography } from "../theme";
 import { ensureBBUIMantineProvider, useBBUITheme } from "../shared/themeStyles";
+import { chartGridOpacity } from "../shared/chartBars";
 import classes from "./TransactionTrendsChart.module.css";
 
 export interface TransactionTrendsChartData {
@@ -240,7 +241,8 @@ export function TransactionTrendsChart({
               {includeGrid && (
                 <CartesianGrid
                   stroke="var(--bbui-transaction-trends-chart-border)"
-                  strokeDasharray="3 3"
+                  strokeOpacity={chartGridOpacity}
+                  vertical={false}
                 />
               )}
               <XAxis

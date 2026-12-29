@@ -45,12 +45,21 @@ const formatCurrency = (value: number) =>
     style: "currency",
   }).format(value);
 
+const formatCompactCurrency = (value: number) =>
+  new Intl.NumberFormat("en-US", {
+    currency: "USD",
+    maximumFractionDigits: 1,
+    notation: "compact",
+    style: "currency",
+  }).format(value);
+
 export function ValueChartPage() {
   const [height, setHeight] = useState(400);
   const [isLoading, setIsLoading] = useState(false);
+  const [compactAxis, setCompactAxis] = useState(true);
   const playgroundCode = `<ValueChart
   ariaLabel="Values over time"
-  data={sampleData}
+  data={sampleData}${compactAxis ? "\n  formatAxisValue={formatCompactCurrency}" : ""}
   formatValue={formatCurrency}
   height={${height}}
   isLoading={${isLoading}}
@@ -93,6 +102,7 @@ export function ValueChartPage() {
         code={`<ValueChart
   ariaLabel="Values over time"
   data={sampleData}
+  formatAxisValue={formatCompactCurrency}
   formatValue={formatCurrency}
   series={series}
 />`}
@@ -104,6 +114,7 @@ export function ValueChartPage() {
           <ValueChart
             ariaLabel="Values over time"
             data={sampleData}
+            formatAxisValue={formatCompactCurrency}
             formatValue={formatCurrency}
             series={series}
           />
@@ -164,6 +175,13 @@ export function ValueChartPage() {
               value={height}
             />
             <Checkbox
+              checked={compactAxis}
+              label="Compact axis labels"
+              onChange={(event) =>
+                setCompactAxis(event.currentTarget.checked)
+              }
+            />
+            <Checkbox
               checked={isLoading}
               label="Show loading state"
               onChange={(event) => setIsLoading(event.currentTarget.checked)}
@@ -173,6 +191,9 @@ export function ValueChartPage() {
             <ValueChart
               ariaLabel="Values over time"
               data={sampleData}
+              {...(compactAxis
+                ? { formatAxisValue: formatCompactCurrency }
+                : {})}
               formatValue={formatCurrency}
               height={height}
               isLoading={isLoading}
@@ -266,6 +287,20 @@ export function ValueChartPage() {
                     <code>"Total"</code>
                   </td>
                   <td>Label for the sum of tooltip series values.</td>
+                </tr>
+                <tr>
+                  <td>
+                    <code>formatAxisValue</code>
+                  </td>
+                  <td>
+                    <code>(value: number) =&gt; string</code>
+                  </td>
+                  <td>
+                    <code>formatValue</code>
+                  </td>
+                  <td>
+                    Formats the y-axis ticks, for example with compact amounts.
+                  </td>
                 </tr>
                 <tr>
                   <td>

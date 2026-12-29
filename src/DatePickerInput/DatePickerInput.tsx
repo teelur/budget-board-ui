@@ -22,6 +22,7 @@ export function DatePickerInput<Type extends DatePickerType = "default">(
   const {
     className,
     classNames,
+    clearButtonProps,
     modalProps,
     popoverProps,
     ref,
@@ -37,6 +38,7 @@ export function DatePickerInput<Type extends DatePickerType = "default">(
       firstDayOfWeek={datePickerInputProps.firstDayOfWeek ?? 0}
       {...(ref === undefined ? {} : { ref })}
       className={className}
+      clearButtonProps={{ "aria-label": "Clear date", ...clearButtonProps }}
       classNames={mergeInputClassNames(classNames, {
         root: inputStyles.classes.root,
         input: inputStyles.classes.input,

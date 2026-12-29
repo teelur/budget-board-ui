@@ -96,7 +96,7 @@ export function ProgressPage() {
       </ComponentDemoSection>
 
       <ComponentDemoSection
-        description="Semantic fills follow the active Budget Board color palette in light and dark themes."
+        description="Semantic fills follow the active Budget Board color palette in light and dark themes. Warning and neutral use deeper tones so they stay visible against the track."
         id="progress-colors"
         title="Colors"
         code={progressColors
@@ -154,7 +154,7 @@ export function ProgressPage() {
       </ComponentDemoSection>
 
       <ComponentDemoSection
-        description="Sections represent consecutive parts of the total. Give each section an accessible name; use striped styling for a projected or secondary portion."
+        description="Sections represent consecutive parts of the total. Give each section an accessible name; use striped styling for a projected or secondary portion. Stripe animation stops when reduced motion is preferred."
         id="progress-sections"
         title="Sections"
         code={`<Progress
@@ -517,7 +517,7 @@ export function ProgressPage() {
                   <td>
                     <code>MantineSize | string | number</code>
                   </td>
-                  <td>Mantine default</td>
+                  <td>md (8px); xs–xl are 4, 6, 8, 10, and 12px</td>
                 </tr>
                 <tr>
                   <th>radius</th>

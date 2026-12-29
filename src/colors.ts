@@ -137,30 +137,31 @@ export const budgetBoardColors = {
 
 export type BudgetBoardColors = typeof budgetBoardColors;
 
+// Ordered so neighboring colors stay distinguishable with color vision deficiency.
 export const budgetBoardDataColors = {
   light: [
-    "#4c6ef5",
-    "#0b7285",
-    "#2f9e44",
-    "#5c940d",
-    "#b08900",
-    "#d9480f",
-    "#b26a50",
-    "#c92a2a",
-    "#c2255c",
-    "#7950f2",
+    "#26805a",
+    "#3d70bd",
+    "#cf6a1e",
+    "#a34c80",
+    "#b3830c",
+    "#c4506a",
+    "#0088a0",
+    "#6b8a10",
+    "#7b5cc8",
+    "#a0602a",
   ],
   dark: [
-    "#91a7ff",
-    "#66d9e8",
-    "#69db7c",
-    "#a9e34b",
-    "#ffe066",
-    "#ffa94d",
-    "#d58e72",
-    "#ff6b6b",
-    "#faa2c1",
-    "#b197fc",
+    "#36a878",
+    "#5a8bd8",
+    "#dd7a35",
+    "#c4659b",
+    "#bd8f1a",
+    "#e2657f",
+    "#18a0c0",
+    "#84a02a",
+    "#947ee6",
+    "#c07a3c",
   ],
 } as const;
 
