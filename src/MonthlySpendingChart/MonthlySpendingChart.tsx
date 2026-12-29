@@ -106,18 +106,35 @@ function SpendingBar({ average, formatValue, shapeProps }: SpendingBarProps) {
     zeroY !== undefined && totalY !== undefined
       ? Math.abs(zeroY - totalY)
       : rect.height;
+  const labelWidth = label.length * labelCharacterWidth;
+  const lineClearance = 3;
   let insideOffset = edgeOffset;
+  let outsideOffset = edgeOffset;
+  // Distance from the baseline to the start of a sideways label.
+  let uprightOffset = labelInset * 2;
 
   if (averageY !== undefined && totalY !== undefined) {
     const averageOffset = (averageY - totalY) * inward;
 
     // Move the label further inside when the average line would cross it.
     if (Math.abs(averageOffset - insideOffset) < labelHeight / 2 + 2) {
-      insideOffset = averageOffset + labelHeight / 2 + 3;
+      insideOffset = averageOffset + labelHeight / 2 + lineClearance;
+    }
+
+    if (Math.abs(-averageOffset - outsideOffset) < labelHeight / 2 + 2) {
+      outsideOffset = -averageOffset + labelHeight / 2 + lineClearance;
+    }
+
+    const averageFromBaseline = finalHeight - averageOffset;
+
+    if (
+      averageFromBaseline > uprightOffset - lineClearance &&
+      averageFromBaseline < uprightOffset + labelWidth + lineClearance
+    ) {
+      uprightOffset = averageFromBaseline + lineClearance * 2;
     }
   }
 
-  const labelWidth = label.length * labelCharacterWidth;
   const fitsAcross =
     labelWidth + labelInset <= rect.width &&
     insideOffset + labelHeight / 2 + 2 <= finalHeight;
@@ -125,14 +142,16 @@ function SpendingBar({ average, formatValue, shapeProps }: SpendingBarProps) {
   const fitsUpright =
     !fitsAcross &&
     rect.width >= labelHeight &&
-    labelWidth + labelInset * 4 <= finalHeight;
+    uprightOffset + labelWidth + labelInset * 2 <= finalHeight;
   const isInside = fitsAcross || fitsUpright;
   const outerY = isNegative ? rect.y + rect.height : rect.y;
   const baselineY = isNegative ? rect.y : rect.y + rect.height;
   const labelX = rect.x + rect.width / 2;
   const labelY = fitsUpright
-    ? baselineY - inward * labelInset * 2
-    : outerY + inward * (fitsAcross ? insideOffset : -edgeOffset);
+    ? baselineY - inward * uprightOffset
+    : fitsAcross
+      ? outerY + inward * insideOffset
+      : (totalY ?? outerY) - inward * outsideOffset;
 
   return (
     <g>

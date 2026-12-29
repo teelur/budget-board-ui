@@ -295,4 +295,52 @@ describe("MonthlySpendingChart", () => {
       );
     });
   });
+
+  it.each([100, 300])(
+    "keeps sideways amounts clear of a low average line at %i",
+    (average) => {
+      document.documentElement.dataset.chartWidth = "240";
+      renderChart({
+        average,
+        data: ["Jan", "Feb", "Mar", "Apr", "May"].map((month) => ({
+          month,
+          total: 1800,
+        })),
+      });
+
+      const averageY = Number(
+        screen
+          .getByTestId("monthly-spending-chart")
+          .querySelector(".recharts-reference-line line")
+          ?.getAttribute("y1"),
+      );
+
+      screen.getAllByText("$1,800").forEach((amount) => {
+        expect(amount.getAttribute("transform")).toContain("rotate(-90");
+        // The label reads upward from its y position, so it starts above the line.
+        expect(Number(amount.getAttribute("y"))).toBeLessThan(averageY);
+      });
+    },
+  );
+
+  it("keeps amounts outside short bars clear of the average line", () => {
+    renderChart({
+      average: 12,
+      data: [
+        { month: "Jan", total: 5 },
+        { month: "Feb", total: 200 },
+      ],
+    });
+
+    const averageY = Number(
+      screen
+        .getByTestId("monthly-spending-chart")
+        .querySelector(".recharts-reference-line line")
+        ?.getAttribute("y1"),
+    );
+
+    expect(
+      Math.abs(Number(screen.getByText("$5").getAttribute("y")) - averageY),
+    ).toBeGreaterThan(8);
+  });
 });

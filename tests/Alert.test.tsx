@@ -92,6 +92,21 @@ describe("Alert", () => {
     ).toBe("transparent");
   });
 
+  it("exposes the variant on the message that the text color rule excludes", () => {
+    render(
+      <>
+        <Alert variant="filled">Filled message</Alert>
+        <Alert variant="white">White message</Alert>
+      </>,
+    );
+
+    for (const variant of ["filled", "white"]) {
+      const message = screen.getByText(new RegExp(`${variant} message`, "i"));
+      expect(message).toHaveClass("mantine-Alert-message");
+      expect(message).toHaveAttribute("data-variant", variant);
+    }
+  });
+
   it("preserves Mantine props, styles API, close behavior, and refs", () => {
     const onClose = vi.fn();
     const ref = createRef<HTMLDivElement>();
