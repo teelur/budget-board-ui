@@ -86,10 +86,10 @@ export function SpendingCategoriesChartPage() {
         A responsive, theme-aware spending donut with nested category rings,
         a centered total, hover and keyboard details, and persistent labels
         beside each slice with a single angled leader and a short horizontal
-        tail on wide layouts. Category and subcategory slices use translucent
-        fills with full-strength outlines; subcategory tones are widely spaced
-        to make them easier to distinguish. Compact-layout swatches preserve
-        the same opacity treatment. Slice and label colors transition with the
+        tail on wide layouts. Category and subcategory slices use solid
+        fills separated by thin gaps; subcategory tones are widely spaced
+        to make them easier to distinguish. Compact-layout swatches use the
+        same solid colors. Slice and label colors transition with the
         theme, and labels stay visible while the rings animate. The rings
         animate on initial render and when the data changes; transitions
         respect reduced motion preferences. On compact layouts, hovering or
@@ -106,7 +106,7 @@ export function SpendingCategoriesChartPage() {
   data={sampleCategories}
   formatValue={formatCurrency}
 />`}
-        description="Subcategory values should add up to their parent category. Category and subcategory fills remain 40% opaque with full-strength parent-colored outlines. Child segments use up to five widely spaced tones of their parent color before cycling, and compact legend swatches preserve the same opacity treatment. Parent categories use the shared 10-color BBUI graph palette. Caller colors override the default tones."
+        description="Subcategory values should add up to their parent category. Category and subcategory slices are solid, separated by thin gaps. Child segments use up to five widely spaced tones of their parent color before cycling, and compact legend swatches use the same solid colors. Parent categories use the shared 10-color BBUI graph palette. Caller colors override the default tones."
         id="spending-categories-chart-basic"
         title="Basic usage"
       >

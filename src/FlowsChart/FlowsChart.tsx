@@ -8,6 +8,7 @@ import type {
   SankeyNodeProps,
   SankeyProps,
 } from "recharts";
+import { getBudgetBoardDataColor } from "../colors";
 import { BodyText } from "../BodyText/BodyText";
 import { Progress } from "../Progress/Progress";
 import { Skeleton } from "../Skeleton/Skeleton";
@@ -158,9 +159,7 @@ function getCategoryColor(name: string, colorScheme: "light" | "dark") {
     hash = Math.imul(hash ^ normalizedName.charCodeAt(index), 16777619);
   }
 
-  const hue = (hash >>> 0) % 360;
-  const lightness = colorScheme === "light" ? 26 : 74;
-  return `hsl(${hue} 72% ${lightness}%)`;
+  return getBudgetBoardDataColor(hash >>> 0, colorScheme);
 }
 
 function getNodeColors(
@@ -685,12 +684,10 @@ export function FlowsChart({
           <rect
             className={classes.nodeRect ?? ""}
             fill={nodeColor}
-            fillOpacity={0.16}
             height={nodeProps.height}
             rx={3}
-            stroke={nodeColor}
-            strokeOpacity={1}
-            strokeWidth={nodeProps.index === hoveredNodeIndex ? 2 : 1.25}
+            stroke="var(--bbui-flows-chart-axis)"
+            strokeWidth={nodeProps.index === hoveredNodeIndex ? 2 : 0}
             width={nodeProps.width}
             x={nodeProps.x}
             y={nodeProps.y}

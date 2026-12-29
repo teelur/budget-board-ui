@@ -336,6 +336,18 @@ export function TransactionTrendsChartPage() {
                 </tr>
                 <tr>
                   <td>
+                    <code>formatAxisValue</code>
+                  </td>
+                  <td>
+                    <code>(value: number) =&gt; string</code>
+                  </td>
+                  <td>
+                    <code>formatValue</code>
+                  </td>
+                  <td>Formats y-axis ticks, for example as "$60K".</td>
+                </tr>
+                <tr>
+                  <td>
                     <code>height</code>
                   </td>
                   <td>

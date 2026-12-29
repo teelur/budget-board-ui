@@ -92,15 +92,28 @@ describe("TransactionTrendsChart", () => {
     expect(chart.querySelectorAll(".recharts-area-curve")).toHaveLength(2);
     expect(
       chart.querySelectorAll(".recharts-area-dots .recharts-dot"),
-    ).toHaveLength(chartData.length * series.length);
-    expect(
-      chart.querySelector(".recharts-area-dots .recharts-dot"),
-    ).toHaveAttribute("r", "3");
+    ).toHaveLength(0);
     expect(chart.querySelector(".recharts-xAxis")).toBeInTheDocument();
     expect(chart.querySelector(".recharts-yAxis")).toBeInTheDocument();
     expect(chart.querySelector(".recharts-cartesian-grid")).toBeInTheDocument();
     expect(screen.getByText("March 2026")).toBeInTheDocument();
     expect(screen.getByText("April 2026")).toBeInTheDocument();
+  });
+
+  it("marks a lone data point and formats round axis ticks", () => {
+    renderChart({
+      data: chartData.slice(0, 1),
+      formatAxisValue: (value) => `axis ${value}`,
+    });
+
+    const chart = screen.getByRole("group", {
+      name: "Cumulative transaction totals by day",
+    });
+
+    expect(
+      chart.querySelectorAll(".recharts-area-dots .recharts-dot"),
+    ).toHaveLength(series.length);
+    expect(chart).toHaveTextContent("axis 0");
   });
 
   it("renders dashed line series and supports sharing an area series color", () => {

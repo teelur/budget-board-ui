@@ -343,7 +343,10 @@ describe("SpendingCategoriesChart", () => {
     expect(screen.getByText("Rent")).toBeInTheDocument();
     expect(
       chart.querySelector("ul span"),
-    ).toHaveAttribute("style", expect.stringContaining("40%"));
+    ).toHaveAttribute(
+      "style",
+      expect.stringContaining("background-color"),
+    );
   });
 
   it("highlights a compact legend slice and its parent category on hover or focus", () => {
@@ -368,19 +371,19 @@ describe("SpendingCategoriesChart", () => {
     const rent = subcategorySlicesAfterHover[0];
     const utilities = subcategorySlicesAfterHover[1];
 
-    expect(housing).toHaveAttribute("fill-opacity", "0.75");
-    expect(rent).toHaveAttribute("fill-opacity", "0.75");
-    expect(food).toHaveAttribute("fill-opacity", "0.12");
-    expect(utilities).toHaveAttribute("fill-opacity", "0.12");
+    expect(housing).toHaveAttribute("fill-opacity", "1");
+    expect(rent).toHaveAttribute("fill-opacity", "1");
+    expect(food).toHaveAttribute("fill-opacity", "0.25");
+    expect(utilities).toHaveAttribute("fill-opacity", "0.25");
 
     fireEvent.mouseLeave(rentLegend!);
-    expect(getSubcategorySlices()[0]).toHaveAttribute("fill-opacity", "0.4");
+    expect(getSubcategorySlices()[0]).toHaveAttribute("fill-opacity", "1");
 
     fireEvent.focus(rentLegend!);
-    expect(getSubcategorySlices()[0]).toHaveAttribute("fill-opacity", "0.75");
+    expect(getSubcategorySlices()[0]).toHaveAttribute("fill-opacity", "1");
 
     fireEvent.blur(rentLegend!);
-    expect(getSubcategorySlices()[0]).toHaveAttribute("fill-opacity", "0.4");
+    expect(getSubcategorySlices()[0]).toHaveAttribute("fill-opacity", "1");
   });
 
   it("uses Recharts hover and keyboard interactions for the accessible tooltip", async () => {
@@ -398,9 +401,11 @@ describe("SpendingCategoriesChart", () => {
     expect(screen.getByRole("tooltip")).toHaveTextContent("$650.00 (65.0%)");
 
     const tooltip = screen.getByRole("tooltip");
-    expect(rent).toHaveAttribute("stroke-width", "1.5");
+    expect(rent).toHaveAttribute(
+      "stroke",
+      "var(--bbui-chart-text-primary)",
+    );
     expect(rent).toHaveAttribute("aria-describedby", tooltip.id);
-    expect(rent).toHaveAttribute("fill-opacity", "0.58");
     expect(chart.querySelectorAll("svg text")).toHaveLength(4);
 
     fireEvent.mouseLeave(rent);
@@ -523,7 +528,7 @@ describe("SpendingCategoriesChart", () => {
     expect(darkCategoryRing).toHaveAttribute("d", lightPath);
   });
 
-  it("uses translucent fills with full-strength category-colored outlines", () => {
+  it("uses solid fills separated by surface-colored gaps", () => {
     document.documentElement.dataset.chartWidth = "500";
     const { container } = renderChart({
       data: [{ color: "#123456", name: "Home", value: 100 }],
@@ -537,21 +542,15 @@ describe("SpendingCategoriesChart", () => {
 
     expect(segments).toHaveLength(2);
     segments.forEach((segment) => {
-      expect(segment).toHaveAttribute("fill-opacity", "0.4");
-      expect(segment).toHaveAttribute("stroke", "#123456");
-      expect(segment).toHaveAttribute("stroke-opacity", "1");
-      expect(segment).toHaveAttribute("stroke-width", "1");
+      expect(segment).toHaveAttribute("fill", "#123456");
+      expect(segment).toHaveAttribute("fill-opacity", "1");
+      expect(segment).toHaveAttribute("stroke", "var(--bbui-chart-surface)");
+      expect(segment).toHaveAttribute("stroke-width", "2");
     });
 
-    const legendSwatch = screen.getByRole("list").querySelector("span");
-    expect(legendSwatch).toHaveAttribute(
-      "style",
-      expect.stringContaining("border: 1px solid rgb(18, 52, 86)"),
-    );
-    expect(legendSwatch).toHaveAttribute(
-      "style",
-      expect.stringContaining("40%"),
-    );
+    expect(screen.getByRole("list").querySelector("span")).toHaveStyle({
+      backgroundColor: "#123456",
+    });
   });
 
   it("uses five tonal shades for subcategories and wraps after five", () => {
@@ -589,7 +588,7 @@ describe("SpendingCategoriesChart", () => {
         ),
         (segment) => segment.getAttribute("fill-opacity"),
       ),
-    ).toEqual(Array(6).fill("0.4"));
+    ).toEqual(Array(6).fill("1"));
   });
 
   it("uses a contrasting tone target for dark-mode subcategories", () => {

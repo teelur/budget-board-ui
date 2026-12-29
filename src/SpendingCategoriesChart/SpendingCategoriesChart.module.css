@@ -60,7 +60,6 @@
 .tooltip {
   background: var(--bbui-chart-surface-overlay);
   border: 1px solid var(--bbui-chart-border-subtle);
-  border-inline-start: 3px solid var(--bbui-chart-tooltip-color);
   border-radius: var(--mantine-radius-sm, 0.25rem);
   box-shadow: 0 0.25rem 0.75rem rgb(0 0 0 / 14%);
   display: grid;
@@ -68,6 +67,19 @@
   max-width: min(18rem, calc(100% - 2rem));
   padding: 0.5rem 0.75rem;
   pointer-events: none;
+}
+
+.tooltipName {
+  align-items: center;
+  display: flex;
+  gap: 0.4rem;
+}
+
+.tooltipMarker {
+  background-color: var(--bbui-chart-tooltip-color);
+  border-radius: 0.1875rem;
+  flex: 0 0 0.65rem;
+  height: 0.65rem;
 }
 
 .tooltipTop {
@@ -99,7 +111,7 @@
 }
 
 .legendSwatch {
-  border-radius: 50%;
+  border-radius: 0.1875rem;
   flex: 0 0 0.65rem;
   height: 0.65rem;
 }

@@ -56,13 +56,8 @@
 }
 
 .legendSwatch {
-  background-color: color-mix(
-    in srgb,
-    var(--bbui-transaction-trends-chart-series-color) 30%,
-    transparent
-  );
-  border: 1px solid var(--bbui-transaction-trends-chart-series-color);
-  border-radius: 50%;
+  background-color: var(--bbui-transaction-trends-chart-series-color);
+  border-radius: 0.1875rem;
   flex: 0 0 0.65rem;
   height: 0.65rem;
 }

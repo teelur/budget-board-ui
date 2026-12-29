@@ -421,6 +421,7 @@ export function SpendingCategoriesChart({
     "--bbui-chart-font-body": `var(--bb-font-body, ${budgetBoardTypography.body})`,
     "--bbui-chart-border-subtle": `var(--bb-color-border-subtle, ${colors.borderSubtle})`,
     "--bbui-chart-focus-ring": `var(--bb-color-focus-ring, ${colors.focusRing})`,
+    "--bbui-chart-surface": `var(--bb-color-surface, ${colors.surface})`,
     "--bbui-chart-surface-overlay": `var(--bb-color-surface-overlay, ${colors.surfaceOverlay})`,
     "--bbui-chart-text-heading": `var(--bb-color-text-heading, ${colors.textHeading})`,
     "--bbui-chart-text-primary": `var(--bb-color-text-primary, ${colors.textPrimary})`,
@@ -463,27 +464,14 @@ export function SpendingCategoriesChart({
             segment.key.startsWith("subcategory-") ? "subcategory" : "category"
           }
           fill={segment.fill}
-          fillOpacity={
-            isDimmedByLegend
-              ? 0.12
-              : activeLegendSegment
-                ? 0.75
-                : props.isActive
-                  ? 0.58
-                  : 0.4
-          }
+          fillOpacity={isDimmedByLegend ? 0.25 : 1}
           role="img"
-          stroke={segment.color}
-          strokeOpacity={isDimmedByLegend ? 0.25 : 1}
-          strokeWidth={
-            isDimmedByLegend
-              ? 1
-              : activeLegendSegment
-                ? 2
-                : props.isActive
-                  ? 1.5
-                  : 1
+          stroke={
+            props.isActive
+              ? "var(--bbui-chart-text-primary)"
+              : "var(--bbui-chart-surface)"
           }
+          strokeWidth={2}
           tabIndex={0}
         />
         {label && (
@@ -617,9 +605,15 @@ export function SpendingCategoriesChart({
                           {segment.parentName}
                         </BodyText>
                       )}
-                      <BodyText size="sm" tone="primary">
-                        {segment.name}
-                      </BodyText>
+                      <div className={classes.tooltipName}>
+                        <span
+                          aria-hidden="true"
+                          className={classes.tooltipMarker}
+                        />
+                        <BodyText size="sm" tone="primary">
+                          {segment.name}
+                        </BodyText>
+                      </div>
                       <BodyText size="sm" tone="primary" fw={600}>
                         {`${formatValue(segment.value)} (${(segment.percent * 100).toFixed(1)}%)`}
                       </BodyText>
@@ -658,10 +652,7 @@ export function SpendingCategoriesChart({
                   <span
                     aria-hidden="true"
                     className={classes.legendSwatch}
-                    style={{
-                      backgroundColor: `color-mix(in srgb, ${segment.fill} 40%, transparent)`,
-                      border: `1px solid ${segment.color}`,
-                    }}
+                    style={{ backgroundColor: segment.fill }}
                   />
                   <BodyText size="xs" tone="secondary" fw={500}>
                     {segment.name}
