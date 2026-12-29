@@ -252,7 +252,7 @@ export function CardPage() {
       </ComponentDemoSection>
 
       <ComponentDemoSection
-        description="Card is the outer surface. Each Card.Section extends through the card's inset, then adds its own 0.5rem padding. The card grows to fit section content rather than clipping it at a smaller explicit height. Adjacent sections share one separator; the first and last sections keep the card's outer border clean. Use p, px, or py to change a section's content inset."
+        description="Card is the outer surface. Each Card.Section extends through the card's inset, then adds its own 0.75rem by 1rem padding. The card grows to fit section content rather than clipping it at a smaller explicit height. Adjacent sections share one separator; the first and last sections keep the card's outer border clean. Use p, px, or py to change a section's content inset."
         id="card-sections"
         title="Card sections"
         code={splitCardExample}
@@ -437,7 +437,9 @@ export function CardPage() {
                   <td>
                     Mantine Card props and polymorphic roots. Defaults to a
                     <code>surface</code> background, <code>border-subtle</code>
-                    border, and <code>0.5rem</code> padding. Consumer props
+                    border, <code>1rem</code> padding, <code>md</code> radius, and
+                    an <code>xs</code> shadow (none for <code>sunken</code>{" "}
+                    and <code>outline</code>). Consumer props
                     override these defaults. The <code>padding</code> prop also
                     controls the inset that sections extend through; scalar{" "}
                     <code>p</code> values keep that inset aligned.
@@ -465,8 +467,8 @@ export function CardPage() {
                   </td>
                   <td>
                     Use for each card content section. Defaults to{" "}
-                    <code>0.5rem</code>
-                    padding on all four sides. Sections extend to the card's
+                    <code>0.75rem</code> vertical and <code>1rem</code> horizontal
+                    padding. Sections extend to the card's
                     edges so their separators span the full width; each
                     section's content remains inset by its own padding. The
                     card's minimum height follows its content, so sections

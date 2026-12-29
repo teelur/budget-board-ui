@@ -258,6 +258,13 @@ export function MenuPage() {
                   </td>
                 </tr>
                 <tr>
+                  <th>radius / shadow</th>
+                  <td>
+                    <code>MantineRadius / MantineShadow</code>
+                  </td>
+                  <td>Both default to <code>md</code>.</td>
+                </tr>
+                <tr>
                   <th>Menu.Target / Menu.Dropdown</th>
                   <td>compound components</td>
                   <td>

@@ -242,6 +242,15 @@ export function PopoverPage() {
                   </td>
                 </tr>
                 <tr>
+                  <th>radius / shadow</th>
+                  <td>
+                    <code>MantineRadius</code> / <code>MantineShadow</code>
+                  </td>
+                  <td>
+                    Both default to <code>md</code>.
+                  </td>
+                </tr>
+                <tr>
                   <th>withArrow / arrowSize / arrowOffset</th>
                   <td>
                     <code>boolean</code> / <code>number</code> /{" "}

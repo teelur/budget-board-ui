@@ -37,30 +37,41 @@ const semanticColorKeys = [
   "textInverse",
   "contrast",
   "contrastContent",
+  "contrastEmphasis",
   "primary",
   "primaryContent",
+  "primaryEmphasis",
   "secondary",
   "secondaryContent",
+  "secondaryEmphasis",
   "accent",
   "accentContent",
+  "accentEmphasis",
   "muted",
   "mutedContent",
+  "mutedEmphasis",
   "neutral",
   "neutralContent",
+  "neutralEmphasis",
   "border",
   "borderSubtle",
   "borderStrong",
+  "borderInput",
   "buttonHoverBorder",
   "focusRing",
   "selection",
   "info",
   "infoContent",
+  "infoEmphasis",
   "success",
   "successContent",
+  "successEmphasis",
   "warning",
   "warningContent",
+  "warningEmphasis",
   "error",
   "errorContent",
+  "errorEmphasis",
 ] as const satisfies readonly BudgetBoardColorKey[];
 
 const fontKeys = [
@@ -212,6 +223,44 @@ describe("budgetBoardColors", () => {
     }
   });
 
+  it("keeps emphasis text readable on every raised surface in both modes", () => {
+    for (const colors of [budgetBoardColors.light, budgetBoardColors.dark]) {
+      for (const [baseKey] of buttonColorPairs) {
+        for (const surface of [
+          colors.page,
+          colors.surface,
+          colors.surfaceElevated,
+          colors.surfaceOverlay,
+        ]) {
+          expect(
+            contrastRatio(colors[`${baseKey}Emphasis`], surface),
+          ).toBeGreaterThanOrEqual(4.5);
+        }
+      }
+    }
+  });
+
+  it("keeps input borders visible against cards and their own fill", () => {
+    for (const colors of [budgetBoardColors.light, budgetBoardColors.dark]) {
+      for (const surface of [
+        colors.surface,
+        colors.surfaceOverlay,
+        colors.surfaceInput,
+      ]) {
+        expect(contrastRatio(colors.borderInput, surface)).toBeGreaterThanOrEqual(3);
+      }
+    }
+  });
+
+  it("replaces Mantine's default blue and pure black", () => {
+    for (const theme of [budgetBoardTheme, budgetBoardDarkTheme]) {
+      expect(theme.primaryColor).toBe("budgetBoard");
+      expect(theme.colors?.budgetBoard?.[7]).toBe(budgetBoardColors.light.primary);
+      expect(theme.colors?.budgetBoard?.[3]).toBe(budgetBoardColors.dark.primary);
+      expect(theme.black).toBe(budgetBoardColors.light.textPrimary);
+    }
+  });
+
   it("keeps navigation, selection, and focus colors accessible in both modes", () => {
     for (const colors of [budgetBoardColors.light, budgetBoardColors.dark]) {
       const readableTextColors = [
@@ -312,7 +361,7 @@ describe("budgetBoardColors", () => {
     expect(budgetBoardColors.light.navigationFocusRing).toBe("#f2c94c");
     expect(budgetBoardColors.light.appShellHeader).toBe("#f8f1e8");
     expect(budgetBoardColors.light.surfaceSunken).toBe("#e0d1c0");
-    expect(budgetBoardColors.light.surfaceInput).toBe("#f1e7db");
+    expect(budgetBoardColors.light.surfaceInput).toBe("#fffdf9");
     expect(budgetBoardColors.light.surfaceOverlay).toBe("#fff9f1");
     expect(budgetBoardColors.light.textHeading).toBe("#242321");
     expect(budgetBoardColors.light.contrast).toBe("#242321");
@@ -323,7 +372,7 @@ describe("budgetBoardColors", () => {
     expect(budgetBoardColors.dark.page).toBe("#1a1612");
     expect(budgetBoardColors.dark.surface).toBe("#24211d");
     expect(budgetBoardColors.dark.surfaceSunken).toBe("#211d18");
-    expect(budgetBoardColors.dark.surfaceInput).toBe("#29251f");
+    expect(budgetBoardColors.dark.surfaceInput).toBe("#1d1a16");
     expect(budgetBoardColors.dark.surfaceOverlay).toBe("#302b25");
     expect(budgetBoardColors.dark.textPrimary).toBe("#f2f0eb");
     expect(budgetBoardColors.dark.textMetadata).toBe("#c9c1b6");

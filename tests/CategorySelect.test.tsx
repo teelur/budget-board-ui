@@ -141,7 +141,7 @@ describe("CategorySelect", () => {
 
     const trigger = screen.getByRole("button", { name: "Category" });
     expectInlineStyles(trigger.closest(`.${inputStylesClasses.root}`), {
-      "--bbui-input-background": "var(--bb-color-surface-input, #f1e7db)",
+      "--bbui-input-background": "var(--bb-color-surface-input, #fffdf9)",
     });
 
     await user.click(trigger);

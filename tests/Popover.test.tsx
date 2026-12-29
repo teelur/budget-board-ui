@@ -27,7 +27,7 @@ describe("Popover", () => {
     expect(dropdown).toHaveClass(classes.dropdown);
     expect(
       dropdown.style.getPropertyValue("--bbui-popover-background"),
-    ).toBe("var(--bb-color-page, #e8dac9)");
+    ).toBe("var(--bb-color-surface-overlay, #fff9f1)");
     expect(dropdown.style.getPropertyValue("--bbui-popover-border")).toBe(
       "var(--bb-color-border-subtle, #d6c6b4)",
     );
@@ -60,7 +60,7 @@ describe("Popover", () => {
 
     expect(
       dropdown.style.getPropertyValue("--bbui-popover-background"),
-    ).toBe("var(--bb-color-page, #1a1612)");
+    ).toBe("var(--bb-color-surface-overlay, #302b25)");
     expect(dropdown.style.getPropertyValue("--bbui-popover-border")).toBe(
       "var(--bb-color-border-subtle, #514038)",
     );
@@ -100,7 +100,7 @@ describe("Popover", () => {
     expect(dropdown.style.opacity).toBe("0.8");
     expect(
       dropdown.style.getPropertyValue("--bbui-popover-background"),
-    ).toBe("var(--bb-color-page, #e8dac9)");
+    ).toBe("var(--bb-color-surface-overlay, #fff9f1)");
   });
 
   it("forwards Mantine open and close behavior", async () => {

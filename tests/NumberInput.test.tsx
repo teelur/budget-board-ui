@@ -28,7 +28,7 @@ describe("NumberInput", () => {
     expect(root).toHaveAttribute("data-budget-board-color-scheme", "light");
     expect(input).toHaveClass(classes.input);
     expect(root?.style.getPropertyValue("--bbui-input-background")).toBe(
-      "var(--bb-color-surface-input, #f1e7db)",
+      "var(--bb-color-surface-input, #fffdf9)",
     );
     expect(root?.style.getPropertyValue("--bbui-input-control-hover")).toBe(
       "var(--bb-color-surface-hover, #e6d9c9)",
@@ -165,10 +165,10 @@ describe("NumberInput", () => {
     expect(pageRoot).toHaveAttribute("data-budget-board-color-scheme", "light");
     expect(cardRoot).toHaveAttribute("data-budget-board-color-scheme", "light");
     expect(pageRoot?.style.getPropertyValue("--bbui-input-background")).toBe(
-      "var(--bb-color-surface-input, #f1e7db)",
+      "var(--bb-color-surface-input, #fffdf9)",
     );
     expect(cardRoot?.style.getPropertyValue("--bbui-input-background")).toBe(
-      "var(--bb-color-surface-input, #f1e7db)",
+      "var(--bb-color-surface-input, #fffdf9)",
     );
   });
 
@@ -184,7 +184,7 @@ describe("NumberInput", () => {
     expect(darkRoot).toHaveAttribute("data-budget-board-color-scheme", "dark");
     expect(screen.getByTestId("dark-amount")).toHaveClass(classes.input);
     expect(darkRoot?.style.getPropertyValue("--bbui-input-background")).toBe(
-      "var(--bb-color-surface-input, #29251f)",
+      "var(--bb-color-surface-input, #1d1a16)",
     );
   });
 });

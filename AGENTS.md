@@ -17,7 +17,7 @@ This repository publishes `@teelur/budget-board-ui`, a React component library b
 - Preserve accessible names, keyboard and focus behavior, disabled/loading states, and supported DOM attributes. Add or update focused tests for the behavior changed; test theme modes and consumer overrides when relevant.
 - Keep shared styling in its existing helper: input theme, wrapper, and field styles in `src/shared/inputStyles.ts` and `inputStyles.module.css`; combobox dropdown and option styling in `src/shared/comboboxStyles.ts` and `comboboxStyles.module.css`. Keep component-specific behavior and layout local.
 - Use `src/colors.ts` as the semantic color source. Prefer `budgetBoardColors` and `--bb-color-*` variables over repeated palette hex values; use `surfaceHover` for neutral hover surfaces and `selection` for selected surfaces.
-- Reuse color-mode and Mantine-provider helpers in `src/shared/themeStyles.ts` where applicable. Set component `--bbui-*` variables on the outer element shared by the affected descendants. Interactive control labels use `font-weight: 600`.
+- Reuse color-mode and Mantine-provider helpers in `src/shared/themeStyles.ts` where applicable. Set component `--bbui-*` variables on the outer element shared by the affected descendants. Interactive control labels use `font-weight: 600`; navigation link labels use `500`. Use `getEmphasisColor` from `src/shared/emphasisColor.ts` when a semantic color is used for text, icons, or outlines instead of a fill.
 
 ## Documentation
 

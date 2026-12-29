@@ -47,7 +47,7 @@ describe("DatePickerInput", () => {
     ).toHaveClass(classes.placeholder, "consumer-placeholder");
     expect(root).toHaveAttribute("data-budget-board-color-scheme", "light");
     expect(root?.style.getPropertyValue("--bbui-input-background")).toBe(
-      "var(--bb-color-surface-input, #f1e7db)",
+      "var(--bb-color-surface-input, #fffdf9)",
     );
     expect(root?.style.getPropertyValue("--bbui-input-placeholder")).toBe(
       "var(--bb-color-text-muted, #5e574f)",

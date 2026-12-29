@@ -94,11 +94,11 @@ describe("Badge", () => {
       "--bbui-badge-bg":
         "var(--budget-board-badge-success-light-background, color-mix(in srgb, var(--bb-color-success, #27803d) 14%, transparent))",
       "--bbui-badge-color":
-        "var(--budget-board-badge-success-light-color, var(--bb-color-success, #27803d))",
+        "var(--budget-board-badge-success-light-color, var(--bb-color-success-emphasis, #1e6530))",
     });
     expectInlineStyles(screen.getByText("Outline").parentElement, {
       "--bbui-badge-border":
-        "var(--budget-board-badge-info-outline-border, var(--bb-color-info, #1971c2))",
+        "var(--budget-board-badge-info-outline-border, var(--bb-color-info-emphasis, #14579a))",
     });
     expectInlineStyles(screen.getByText("Ghost").parentElement, {
       "--bbui-badge-bg": "transparent",
@@ -185,6 +185,22 @@ describe("Badge", () => {
     expect(screen.getByText("Custom").parentElement).toHaveStyle({
       "--bbui-badge-bg": "tomato",
     });
+  });
+
+  it("keeps the light neutral badge background solid", () => {
+    render(
+      <Badge color="neutral" variant="light">
+        Neutral
+      </Badge>,
+    );
+
+    expect(
+      screen
+        .getByText("Neutral")
+        .parentElement?.style.getPropertyValue("--bbui-badge-bg"),
+    ).toBe(
+      "var(--budget-board-badge-neutral-light-background, var(--bb-color-neutral, #e7e3da))",
+    );
   });
 
   it("works without a Mantine provider", () => {

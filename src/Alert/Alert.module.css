@@ -7,6 +7,13 @@
   font-weight: 600;
 }
 
+.root
+  :global(.mantine-Alert-message):not([data-variant="filled"]):not(
+    [data-variant="white"]
+  ) {
+  color: var(--bbui-alert-text);
+}
+
 .root :global(.mantine-Alert-message) {
   font-family: var(--bb-font-body, "IBM Plex Sans Variable", sans-serif);
 }

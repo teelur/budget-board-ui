@@ -23,11 +23,11 @@ const actionIconSizeLabels = {
   "compact-md": "Compact medium (32px)",
   "compact-lg": "Compact large (40px)",
   "compact-xl": "Compact extra large (48px)",
-  xs: "Extra small (28px)",
-  sm: "Small (32px)",
-  md: "Medium (40px)",
-  lg: "Large (48px)",
-  xl: "Extra large (56px)",
+  xs: "Extra small (30px)",
+  sm: "Small (36px)",
+  md: "Medium (42px)",
+  lg: "Large (50px)",
+  xl: "Extra large (60px)",
 } as const;
 
 const actionIconIcons = {
@@ -52,7 +52,7 @@ export function ActionIconPage() {
   const [selectedColor, setSelectedColor] =
     useState<(typeof buttonColors)[number]>("primary");
   const [selectedSize, setSelectedSize] =
-    useState<(typeof actionIconSizes)[number]>("md");
+    useState<(typeof actionIconSizes)[number]>("sm");
   const [selectedIcon, setSelectedIcon] = useState<ActionIconIcon>("settings");
   const [isPlaygroundLoading, setIsPlaygroundLoading] = useState(false);
   const [isPlaygroundDisabled, setIsPlaygroundDisabled] = useState(false);
@@ -442,7 +442,7 @@ ${playgroundProps.map((prop) => `  ${prop}`).join("\n")}
                   <td>
                     <code>{actionIconSizes.join(" | ")} | string | number</code>
                   </td>
-                  <td>md; numbers use pixels</td>
+                  <td>sm; numbers use pixels</td>
                 </tr>
                 <tr>
                   <th>variant</th>
@@ -474,7 +474,7 @@ ${playgroundProps.map((prop) => `  ${prop}`).join("\n")}
             <code>{`<ActionIcon
   aria-label="Edit transaction"
   color="primary"
-  size="md"
+  size="sm"
 >
   <Pencil size={16} />
 </ActionIcon>`}</code>

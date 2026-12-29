@@ -40,7 +40,7 @@ const TableRoot = forwardRef<HTMLTableElement, TableProps>(function TableRoot(
           : {}),
         ...(tableProps.stripedColor === undefined
           ? {
-              "--table-striped-color": `var(--bb-color-surface-sunken, ${colors.surfaceSunken})`,
+              "--table-striped-color": `color-mix(in srgb, var(--bb-color-surface-sunken, ${colors.surfaceSunken}) 35%, var(--bb-color-surface, ${colors.surface}))`,
             }
           : {}),
         ...(tableProps.highlightOnHoverColor === undefined

@@ -67,7 +67,7 @@ export function Button({
   leftSection,
   loading = false,
   rightSection,
-  size = "md",
+  size = "sm",
   style,
   type = "button",
   variant = "filled",

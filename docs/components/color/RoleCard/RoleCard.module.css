@@ -148,3 +148,69 @@
   font-size: inherit;
   margin: 0;
 }
+
+.semantic-role-light-input-border,
+.semantic-role-dark-input-border {
+  --semantic-role-fill: var(--bb-color-border-input);
+  --semantic-role-content: var(--bb-color-text-inverse);
+}
+
+.semantic-role-light-primary-emphasis,
+.semantic-role-dark-primary-emphasis {
+  --semantic-role-fill: var(--bb-color-primary-emphasis);
+  --semantic-role-content: var(--bb-color-text-inverse);
+}
+
+.semantic-role-light-secondary-emphasis,
+.semantic-role-dark-secondary-emphasis {
+  --semantic-role-fill: var(--bb-color-secondary-emphasis);
+  --semantic-role-content: var(--bb-color-text-inverse);
+}
+
+.semantic-role-light-accent-emphasis,
+.semantic-role-dark-accent-emphasis {
+  --semantic-role-fill: var(--bb-color-accent-emphasis);
+  --semantic-role-content: var(--bb-color-text-inverse);
+}
+
+.semantic-role-light-muted-emphasis,
+.semantic-role-dark-muted-emphasis {
+  --semantic-role-fill: var(--bb-color-muted-emphasis);
+  --semantic-role-content: var(--bb-color-text-inverse);
+}
+
+.semantic-role-light-neutral-emphasis,
+.semantic-role-dark-neutral-emphasis {
+  --semantic-role-fill: var(--bb-color-neutral-emphasis);
+  --semantic-role-content: var(--bb-color-text-inverse);
+}
+
+.semantic-role-light-contrast-emphasis,
+.semantic-role-dark-contrast-emphasis {
+  --semantic-role-fill: var(--bb-color-contrast-emphasis);
+  --semantic-role-content: var(--bb-color-text-inverse);
+}
+
+.semantic-role-light-info-emphasis,
+.semantic-role-dark-info-emphasis {
+  --semantic-role-fill: var(--bb-color-info-emphasis);
+  --semantic-role-content: var(--bb-color-text-inverse);
+}
+
+.semantic-role-light-success-emphasis,
+.semantic-role-dark-success-emphasis {
+  --semantic-role-fill: var(--bb-color-success-emphasis);
+  --semantic-role-content: var(--bb-color-text-inverse);
+}
+
+.semantic-role-light-warning-emphasis,
+.semantic-role-dark-warning-emphasis {
+  --semantic-role-fill: var(--bb-color-warning-emphasis);
+  --semantic-role-content: var(--bb-color-text-inverse);
+}
+
+.semantic-role-light-error-emphasis,
+.semantic-role-dark-error-emphasis {
+  --semantic-role-fill: var(--bb-color-error-emphasis);
+  --semantic-role-content: var(--bb-color-text-inverse);
+}

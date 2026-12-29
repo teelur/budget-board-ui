@@ -44,7 +44,7 @@
   align-content: center;
   background: var(--bb-color-page, #e8dac9);
   display: grid;
-  justify-items: center;
+  justify-items: safe center;
   min-height: 10rem;
   overflow: auto;
   padding: 1.25rem;

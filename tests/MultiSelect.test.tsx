@@ -176,7 +176,7 @@ describe("MultiSelect", () => {
 
     const input = screen.getByRole("combobox", { name: "Accounts" });
     expectInlineStyles(input.closest(`.${inputStylesClasses.root}`), {
-      "--bbui-input-background": "var(--bb-color-surface-input, #f1e7db)",
+      "--bbui-input-background": "var(--bb-color-surface-input, #fffdf9)",
     });
 
     await user.click(input);

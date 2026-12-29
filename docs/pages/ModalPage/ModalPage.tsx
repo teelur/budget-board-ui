@@ -230,6 +230,15 @@ export function ModalPage() {
                   </td>
                 </tr>
                 <tr>
+                  <th>radius</th>
+                  <td>
+                    <code>MantineRadius</code>
+                  </td>
+                  <td>
+                    Defaults to <code>md</code>.
+                  </td>
+                </tr>
+                <tr>
                   <th>p</th>
                   <td>
                     <code>MantineSpacing</code>

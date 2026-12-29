@@ -81,7 +81,7 @@ export function NavbarLink({
       : {
           "--bbui-navbar-link-text": `var(--bb-color-text-primary, ${colors.textPrimary})`,
           "--bbui-navbar-link-primary": `var(--bb-color-text-primary, ${colors.textPrimary})`,
-          "--bbui-navbar-link-hover": `var(--bb-color-surface-hover, ${colors.surfaceHover})`,
+          "--bbui-navbar-link-hover": `color-mix(in srgb, var(--bb-color-surface-hover, ${colors.surfaceHover}) 92%, var(--bb-color-text-primary, ${colors.textPrimary}))`,
           "--bbui-navbar-link-active": `var(--bb-color-selection, ${colors.selection})`,
           "--bbui-navbar-link-focus": `var(--bb-color-focus-ring, ${colors.focusRing})`,
           "--bbui-navbar-link-border": `var(--bb-color-border-subtle, ${colors.borderSubtle})`,
@@ -140,7 +140,7 @@ export function NavbarLink({
               c="inherit"
               className={classes.label}
               component="span"
-              fw={600}
+              fw={500}
               size={labelSize}
             >
               {label}
@@ -190,7 +190,7 @@ export function NavbarLink({
                 c="inherit"
                 className={classes.label}
                 component="span"
-                fw={600}
+                fw={500}
                 size="xs"
               >
                 {item.label}

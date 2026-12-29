@@ -1,4 +1,13 @@
+.root {
+  --mantine-color-error: var(--bbui-input-error);
+}
+
+.root :global(.mantine-InputWrapper-description) {
+  color: var(--bbui-input-control-color);
+}
+
 .root :global(.mantine-Input-wrapper):not([data-error]):not([data-success]) {
+  --input-section-color: var(--bbui-input-control-color);
   --input-bd: var(--bbui-input-border);
   --input-bd-focus: color-mix(
     in srgb,
@@ -30,7 +39,7 @@
 }
 
 .root .input:disabled {
-  background-color: var(--bbui-input-background);
+  background-color: var(--bbui-input-disabled-background);
   cursor: not-allowed;
   opacity: 0.55;
 }

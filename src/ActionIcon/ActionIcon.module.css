@@ -41,8 +41,8 @@
     :disabled
   ) {
   background: color-mix(in srgb, var(--bbui-button-bg) 10%, transparent);
-  border-color: var(--bbui-button-bg);
-  color: var(--bbui-button-bg);
+  border-color: var(--bbui-button-emphasis);
+  color: var(--bbui-button-emphasis);
 }
 
 .root:hover:not(:disabled):not(.selected),
@@ -98,23 +98,23 @@
 }
 
 .xs {
-  --bbui-action-icon-size: calc(1.75rem * var(--mantine-scale));
+  --bbui-action-icon-size: calc(1.875rem * var(--mantine-scale));
 }
 
 .sm {
-  --bbui-action-icon-size: calc(2rem * var(--mantine-scale));
+  --bbui-action-icon-size: calc(2.25rem * var(--mantine-scale));
 }
 
 .md {
-  --bbui-action-icon-size: calc(2.5rem * var(--mantine-scale));
+  --bbui-action-icon-size: calc(2.625rem * var(--mantine-scale));
 }
 
 .lg {
-  --bbui-action-icon-size: calc(3rem * var(--mantine-scale));
+  --bbui-action-icon-size: calc(3.125rem * var(--mantine-scale));
 }
 
 .xl {
-  --bbui-action-icon-size: calc(3.5rem * var(--mantine-scale));
+  --bbui-action-icon-size: calc(3.75rem * var(--mantine-scale));
 }
 
 .loading {

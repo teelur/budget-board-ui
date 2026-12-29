@@ -37,7 +37,9 @@ const StepperRoot = forwardRef<HTMLDivElement, StepperProps>(
     const component = (
       <MantineStepper
         {...props}
-        {...(autoContrast === undefined ? {} : { autoContrast })}
+        {...(autoContrast === undefined && color !== undefined
+          ? {}
+          : { autoContrast: autoContrast ?? false })}
         classNames={
           mergeClassNames(classNames, {
             content: classes.content,

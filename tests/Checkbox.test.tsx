@@ -20,7 +20,7 @@ describe("Checkbox", () => {
       "--checkbox-color": "var(--bb-color-primary, #2f5d4a)",
       "--checkbox-icon-color": "var(--bb-color-primary-content, #f4f1e8)",
       "--bbui-checkbox-surface-input":
-        "var(--bb-color-surface-input, #f1e7db)",
+        "var(--bb-color-surface-input, #fffdf9)",
       "--bbui-checkbox-border-subtle":
         "var(--bb-color-border-subtle, #d6c6b4)",
       "--bbui-checkbox-focus-ring":       "var(--bb-color-focus-ring, #2f5d4a)",
@@ -30,7 +30,7 @@ describe("Checkbox", () => {
         "var(--bb-color-text-primary, #242321)",
       "--bbui-checkbox-text-secondary":
         "var(--bb-color-text-secondary, #4f4a43)",
-      "--bbui-checkbox-error": "var(--bb-color-error, #c92a2a)",
+      "--bbui-checkbox-error": "var(--bb-color-error-emphasis, #a82020)",
     });
   });
 
@@ -111,7 +111,7 @@ describe("Checkbox", () => {
       "--checkbox-color": "var(--bb-color-primary, #9dccb3)",
       "--checkbox-icon-color": "var(--bb-color-primary-content, #1c3b2f)",
       "--bbui-checkbox-surface-input":
-        "var(--bb-color-surface-input, #29251f)",
+        "var(--bb-color-surface-input, #1d1a16)",
       "--bbui-checkbox-border-subtle":
         "var(--bb-color-border-subtle, #514038)",
       "--bbui-checkbox-focus-ring":       "var(--bb-color-focus-ring, #9dccb3)",
@@ -121,7 +121,7 @@ describe("Checkbox", () => {
         "var(--bb-color-text-primary, #f2f0eb)",
       "--bbui-checkbox-text-secondary":
         "var(--bb-color-text-secondary, #cec7bc)",
-      "--bbui-checkbox-error": "var(--bb-color-error, #ff6b6b)",
+      "--bbui-checkbox-error": "var(--bb-color-error-emphasis, var(--bb-color-error, #ff6b6b))",
     });
   });
 });

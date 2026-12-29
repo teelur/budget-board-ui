@@ -1,8 +1,9 @@
+import { getEmphasisColor } from "../src/shared/emphasisColor";
 import { render, screen } from "@testing-library/react";
 import { MantineProvider } from "@mantine/core";
 import { describe, expect, it } from "vitest";
 import { expectInlineStyles } from "./styleAssertions";
-import { budgetBoardDarkTheme } from "../src/theme";
+import { budgetBoardColors, budgetBoardDarkTheme } from "../src/theme";
 import {
   AmountText,
   getStatusColor,
@@ -64,10 +65,10 @@ describe("AmountText", () => {
     );
 
     expectInlineStyles(screen.getByTestId("without-threshold"), {
-      color: colors.good,
+      color: getEmphasisColor(budgetBoardColors.light, "success"),
     });
     expectInlineStyles(screen.getByTestId("with-threshold"), {
-      color: colors.warning,
+      color: getEmphasisColor(budgetBoardColors.light, "warning"),
     });
   });
 
@@ -110,7 +111,7 @@ describe("AmountText", () => {
     );
 
     expectInlineStyles(screen.getByText("Dark total"), {
-      color: "var(--bb-color-error, #ff6b6b)",
+      color: "var(--bb-color-error-emphasis, var(--bb-color-error, #ff6b6b))",
     });
   });
 
@@ -184,7 +185,7 @@ describe("AmountText", () => {
 
     expect(screen.getByTestId("negative")).toHaveTextContent("$12.50");
     expectInlineStyles(screen.getByTestId("negative"), {
-      color: colors.good,
+      color: getEmphasisColor(budgetBoardColors.light, "success"),
     });
     expect(screen.getByTestId("positive")).toHaveTextContent("-$12.50");
   });

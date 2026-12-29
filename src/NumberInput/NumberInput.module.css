@@ -3,7 +3,7 @@
 }
 
 .root .control {
-  border-inline-start-color: var(--bbui-input-border);
+  border-inline-start-color: var(--bbui-input-control-border);
   color: var(--bbui-input-control-color);
   transition:
     background-color 120ms ease,

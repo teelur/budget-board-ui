@@ -13,3 +13,7 @@
   color: var(--bbui-drawer-body);
   font-family: var(--bbui-drawer-body-font);
 }
+
+.header :global(.mantine-Drawer-close):focus-visible {
+  outline-color: var(--bbui-drawer-focus);
+}
