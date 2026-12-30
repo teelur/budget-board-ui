@@ -160,6 +160,14 @@ export { Select, type SelectProps } from "./Select/Select";
 
 export { Skeleton, type SkeletonProps } from "./Skeleton/Skeleton";
 
+export {
+  Slider,
+  sliderColors,
+  type SliderColor,
+  type SliderMark,
+  type SliderProps,
+} from "./Slider/Slider";
+
 export { Table, type TableData, type TableProps } from "./Table/Table";
 
 export { MultiSelect, type MultiSelectProps } from "./MultiSelect/MultiSelect";

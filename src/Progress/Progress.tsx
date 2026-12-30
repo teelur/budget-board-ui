@@ -9,6 +9,10 @@ import { useContext, type CSSProperties } from "react";
 import { budgetBoardColors } from "../colors";
 import type { BudgetBoardContentColorKey } from "../colors";
 import { buttonColors, type ButtonColor } from "../shared/buttonStyles";
+import {
+  getTrackBackground,
+  getTrackFillColor,
+} from "../shared/trackColors";
 import type { ProgressType } from "./progressTypes";
 import classes from "./Progress.module.css";
 
@@ -137,18 +141,8 @@ export function Progress({
   const colors = budgetBoardColors[colorScheme];
   const labelContentColor =
     colors[`${color}Content` as BudgetBoardContentColorKey];
-  const sectionColor = (sectionColor: ProgressColor) => {
-    // The plain warning and neutral fills are too close to the track to read.
-    if (sectionColor === "warning") {
-      return `color-mix(in srgb, var(--bb-color-warning, ${colors.warning}) 33%, var(--bb-color-warning-emphasis, ${colors.warningEmphasis}))`;
-    }
-
-    if (sectionColor === "neutral") {
-      return `var(--bb-color-border-input, ${colors.borderInput})`;
-    }
-
-    return `var(--bb-color-${sectionColor}, ${colors[sectionColor]})`;
-  };
+  const sectionColor = (sectionColor: ProgressColor) =>
+    getTrackFillColor(colors, sectionColor);
   // Only the last visible section gets a rounded end; earlier ones sit flush.
   const lastVisibleSection = sections.reduce(
     (lastIndex, section, index) => (section.value > 0 ? index + 1 : lastIndex),
@@ -180,7 +174,7 @@ export function Progress({
         radius={radius}
         style={[
           {
-            "--bbui-progress-track-bg": `color-mix(in srgb, var(--bb-color-border-subtle, ${colors.borderSubtle}) 40%, var(--bb-color-surface, ${colors.surface}))`,
+            "--bbui-progress-track-bg": getTrackBackground(colors),
             backgroundColor: "var(--bbui-progress-track-bg)",
           } as CSSProperties,
           style,
