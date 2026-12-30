@@ -57,7 +57,9 @@ export function SpotlightCardsPage() {
         surface; each MetricTile renders a label, value, and optional detail.
         Both components use semantic colors from the active BBUI profile. Set
         MetricTile to inverse inside SpotlightCard to use the tinted tile
-        treatment; standalone tiles use the standard surface palette.
+        treatment; standalone tiles use the standard surface palette. Set
+        variant to plain to drop the box when the tile already sits inside a
+        Card.
       </BodyText>
 
       <ComponentDemoSection
@@ -95,13 +97,15 @@ export function SpotlightCardsPage() {
   label="Highest spending month"
   value="March"
   detail="$2,840"
-/>`}
+/>
+<MetricTile label="Total interest" value="$1,028" variant="plain" />`}
       >
         <MetricTile
           label="Highest spending month"
           value="March"
           detail="$2,840"
         />
+        <MetricTile label="Total interest" value="$1,028" variant="plain" />
       </ComponentDemoSection>
     </section>
   );

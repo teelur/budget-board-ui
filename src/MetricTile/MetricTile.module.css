@@ -2,13 +2,18 @@
   display: grid;
   gap: 0.25rem;
   min-width: 0;
-  min-height: 7rem;
   margin: 0;
   border: 1px solid var(--bbui-metric-tile-border);
-  border-radius: var(--mantine-radius-md);
-  padding: var(--mantine-spacing-md);
+  border-radius: var(--mantine-radius-default);
+  padding: 0.5rem;
   background: var(--bbui-metric-tile-surface);
   color: var(--bbui-metric-tile-text);
+}
+
+.plain {
+  border: 0;
+  padding: 0;
+  background: transparent;
 }
 
 .label,

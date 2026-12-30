@@ -1,0 +1,25 @@
+.root.root {
+  padding: 0.4375rem 0.5rem;
+}
+
+.content {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.heading {
+  align-items: center;
+  display: flex;
+  gap: 0.375rem;
+}
+
+.icon {
+  display: inline-flex;
+}
+
+.icon svg {
+  height: 1rem;
+  width: 1rem;
+}

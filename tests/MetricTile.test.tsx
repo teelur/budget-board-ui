@@ -26,6 +26,19 @@ describe("MetricTile", () => {
     expect(screen.getByText("March")).toBeInTheDocument();
   });
 
+  it("drops the box for the plain variant", () => {
+    render(
+      <MetricTile
+        data-testid="tile"
+        label="Debt free"
+        value="Oct 2028"
+        variant="plain"
+      />,
+    );
+
+    expect(screen.getByTestId("tile")).toHaveClass(classes.plain);
+  });
+
   it("uses the active BBUI color profile", () => {
     render(
       <>

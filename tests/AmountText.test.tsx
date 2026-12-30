@@ -119,7 +119,7 @@ describe("AmountText", () => {
     render(<AmountText amount={100}>Default weight</AmountText>);
 
     expect(screen.getByText("Default weight")).toHaveStyle({
-      fontWeight: "600",
+      fontWeight: "500",
     });
   });
 

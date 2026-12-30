@@ -120,6 +120,8 @@ export { Menu, type MenuProps, type MenuStylesNames } from "./Menu/Menu";
 
 export { Drawer, type DrawerProps } from "./Drawer/Drawer";
 
+export { CardHeader } from "./CardHeader/CardHeader";
+export type { CardHeaderProps } from "./CardHeader/CardHeader";
 export {
   Card,
   type CardSeparatorThickness,

@@ -25,6 +25,7 @@ import { CategorySelectPage } from "./pages/CategorySelectPage/CategorySelectPag
 import { CategoryMultiSelectPage } from "./pages/CategoryMultiSelectPage/CategoryMultiSelectPage";
 import { ComboboxPage } from "./pages/ComboboxPage/ComboboxPage";
 import { CollapsibleCardPage } from "./pages/CollapsibleCardPage/CollapsibleCardPage";
+import { CardHeaderPage } from "./pages/CardHeaderPage/CardHeaderPage";
 import { CodePage } from "./pages/CodePage/CodePage";
 import { ColorThemePage } from "./pages/ColorThemePage/ColorThemePage";
 import { DateInputPage } from "./pages/DateInputPage/DateInputPage";
@@ -235,6 +236,7 @@ export function App() {
                 </a>
                 <a href="#app-shell">AppShell</a>
                 <a href="#card">Card</a>
+                <a href="#card-header">CardHeader</a>
                 <a href="#spotlight-cards">Spotlight Cards</a>
                 <a href="#collapsible-card">CollapsibleCard</a>
                 <a href="#divider">Divider</a>
@@ -438,6 +440,7 @@ export function App() {
                 </div>
                 <AppShellPage />
                 <CardPage />
+                <CardHeaderPage />
                 <SpotlightCardsPage />
                 <CollapsibleCardPage />
                 <DividerPage />
