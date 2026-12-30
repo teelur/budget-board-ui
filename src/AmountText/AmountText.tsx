@@ -172,7 +172,7 @@ export function AmountText({
     <Text
       {...textPropsWithColor}
       className={[textClasses.data, className].filter(Boolean).join(" ")}
-      fw={fw ?? 600}
+      fw={fw ?? 500}
     >
       {isSensitive
         ? sensitiveText

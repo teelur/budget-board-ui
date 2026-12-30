@@ -19,7 +19,7 @@ export interface MetricTileProps extends Omit<
   variant?: MetricTileVariant;
 }
 
-export type MetricTileVariant = "default" | "inverse";
+export type MetricTileVariant = "default" | "inverse" | "plain";
 
 function mergeClassName(...classNames: Array<string | undefined>) {
   return classNames.filter(Boolean).join(" ");
@@ -59,7 +59,11 @@ export function MetricTile({
   return (
     <dl
       {...props}
-      className={mergeClassName(classes.root, className)}
+      className={mergeClassName(
+        classes.root,
+        variant === "plain" ? classes.plain : undefined,
+        className,
+      )}
       style={tileStyle}
     >
       <BodyText
