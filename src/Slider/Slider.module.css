@@ -1,0 +1,57 @@
+/* Mantine reserves no room for the value label or mark labels. */
+.root:not([data-orientation="vertical"])[data-has-label-always-on] {
+  margin-block-start: 2.25rem;
+}
+
+.root:not([data-orientation="vertical"])[data-has-mark-labels] {
+  margin-block-end: 1.5rem;
+}
+
+.root .thumb {
+  background-color: var(--bbui-slider-surface);
+  border-color: var(--slider-color);
+  color: var(--slider-color);
+}
+
+.root .thumb:focus-visible {
+  outline: 2px solid var(--bbui-slider-focus);
+}
+
+/* Mantine hides a disabled thumb, which also hides its value. */
+.root .thumb[data-disabled] {
+  border-color: var(--bbui-slider-disabled);
+  cursor: not-allowed;
+  display: flex;
+}
+
+.root .bar[data-disabled]:not([data-inverted]) {
+  background-color: var(--bbui-slider-disabled);
+}
+
+.root .label {
+  background-color: var(--bbui-slider-surface);
+  border: 1px solid var(--bbui-slider-border);
+  color: var(--bbui-slider-text);
+  font-family: var(--bbui-slider-font);
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+
+.root .mark {
+  background-color: var(--bbui-slider-surface);
+  border-color: var(--slider-track-bg);
+}
+
+.root .mark[data-filled] {
+  border-color: var(--slider-color);
+}
+
+.root .mark[data-filled][data-disabled] {
+  border-color: var(--bbui-slider-disabled);
+}
+
+.root .markLabel {
+  color: var(--bbui-slider-muted);
+  font-family: var(--bbui-slider-font);
+  font-size: var(--mantine-font-size-xs);
+}

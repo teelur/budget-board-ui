@@ -55,6 +55,7 @@ import { MenuPage } from "./pages/MenuPage/MenuPage";
 import { SkeletonPage } from "./pages/SkeletonPage/SkeletonPage";
 import { SegmentedControlPage } from "./pages/SegmentedControlPage/SegmentedControlPage";
 import { SelectPage } from "./pages/SelectPage/SelectPage";
+import { SliderPage } from "./pages/SliderPage/SliderPage";
 import { SpendingCategoriesChartPage } from "./pages/SpendingCategoriesChartPage/SpendingCategoriesChartPage";
 import { TransactionTrendsChartPage } from "./pages/TransactionTrendsChartPage/TransactionTrendsChartPage";
 import { StepperPage } from "./pages/StepperPage/StepperPage";
@@ -220,6 +221,7 @@ export function App() {
                 <a href="#password-input">PasswordInput</a>
                 <a href="#pin-input">PinInput</a>
                 <a href="#select">Select</a>
+                <a href="#slider">Slider</a>
                 <a href="#tags-input">TagsInput</a>
                 <a href="#text-input">TextInput</a>
                 <a href="#textarea">Textarea</a>
@@ -418,6 +420,7 @@ export function App() {
                 <PasswordInputPage />
                 <PinInputPage />
                 <SelectPage />
+                <SliderPage />
                 <TagsInputPage />
                 <TextInputPage />
                 <TextareaPage />
